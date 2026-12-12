@@ -19,7 +19,7 @@ jobs:
       profile: tofu
       tofu_ci: true
       tofu_working_directories: '["."]'
-      tofu_engines: '["tofu", "terraform"]'
+      tofu_engines: '["tofu"]'  # azbuilder/terrakube is published only in the OpenTofu registry
       tofu_test: true
       tofu_security_scan: true
       tofu_docs_check: true
