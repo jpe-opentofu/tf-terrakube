@@ -36,6 +36,17 @@ resource "terrakube_workspace_cli" "slack_apps" {
   iac_version     = var.tofu_version
 }
 
+data "terrakube_workspace" "slack_apps" {
+  name         = "slack-apps"
+  organization = var.organization_name
+}
+
+# The slack-apps workspace was created outside this state; adopt it instead of creating a second one.
+import {
+  to = terrakube_workspace_cli.slack_apps
+  id = "${terrakube_organization.org.id},${data.terrakube_workspace.slack_apps.id}"
+}
+
 data "vault_kv_secret_v2" "terrakube_local_workspaces" {
   mount = "config"
   name  = "terrakube/local-workspaces"
