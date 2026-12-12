@@ -208,8 +208,9 @@ tofu test
 bash scripts/check-terrakube-workspace-names.sh
 ```
 
-The tests use mocked providers and neutral data-source values. They check fixed workspace names, IaC type and version,
-and workspace-to-role mapping without reading live secrets or contacting Terrakube.
+The tests plan an empty fixture module and read this stack's source text, because the provider configuration depends
+on an ephemeral secret read that mock providers cannot serve. They check that every workspace runs OpenTofu at
+`var.tofu_version` and that each workspace's OpenBao role follows its name, without reading secrets or contacting Terrakube.
 
 ## Cutover and rollback
 

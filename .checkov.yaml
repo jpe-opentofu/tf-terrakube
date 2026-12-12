@@ -1,7 +1,2 @@
 framework:
   - terraform
-# internal module sources float on major tags vN by policy; tflint terraform_module_pinned_source enforces a non-branch ref
-# This root declares no module sources today; keep the shared policy consistent if one is added.
-skip-check:
-  - CKV_TF_1
-  - CKV_TF_2

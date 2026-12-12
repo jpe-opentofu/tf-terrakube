@@ -6,11 +6,14 @@ run "workspaces_run_the_fleet_tofu_version" {
   }
 
   assert {
-    condition = (
-      length(regexall("iac_type\\s*=\\s*\"tofu\"", file("${path.module}/../../../workspaces.tf"))) ==
-      length(regexall("iac_version\\s*=\\s*var\\.tofu_version", file("${path.module}/../../../workspaces.tf")))
-    ) && length(regexall("iac_type\\s*=\\s*\"terraform\"", file("${path.module}/../../../workspaces.tf"))) == 0
-    error_message = "Every declared workspace must run OpenTofu at var.tofu_version."
+    condition = alltrue(flatten([
+      for f in fileset("${path.module}/../../..", "*.tf") : [
+        for block in slice(split("resource \"terrakube_workspace_cli\"", file("${path.module}/../../../${f}")), 1, length(split("resource \"terrakube_workspace_cli\"", file("${path.module}/../../../${f}")))) :
+        can(regex("iac_type\\s*=\\s*\"tofu\"", split("\n}\n", block)[0])) &&
+        can(regex("iac_version\\s*=\\s*var\\.tofu_version", split("\n}\n", block)[0]))
+      ]
+    ]))
+    error_message = "Every terrakube_workspace_cli block must set iac_type = \"tofu\" and iac_version = var.tofu_version."
   }
 }
 
