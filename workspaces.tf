@@ -108,6 +108,15 @@ resource "terrakube_workspace_cli" "tofu_unifi" {
   iac_version     = var.tofu_version
 }
 
+resource "terrakube_workspace_cli" "tf_cloudflare" {
+  organization_id = terrakube_organization.org.id
+  name            = "tf-cloudflare"
+  description     = "Cloudflare infrastructure as code"
+  execution_mode  = "remote"
+  iac_type        = "tofu"
+  iac_version     = var.tofu_version
+}
+
 resource "terrakube_workspace_cli" "tofu_aws_production" {
   organization_id = terrakube_organization.org.id
   name            = "tofu-aws-production"
@@ -161,6 +170,7 @@ locals {
     slack-apps                  = terrakube_workspace_cli.slack_apps.id
     github-org-secrets          = terrakube_workspace_cli.github_org_secrets.id
     tofu-unifi                  = terrakube_workspace_cli.tofu_unifi.id
+    tf-cloudflare               = terrakube_workspace_cli.tf_cloudflare.id
     tofu-aws-production         = terrakube_workspace_cli.tofu_aws_production.id
     tofu-runs-on                = terrakube_workspace_cli.tofu_runs_on.id
     tofu-proxmox                = terrakube_workspace_cli.tofu_proxmox.id
