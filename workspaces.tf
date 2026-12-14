@@ -173,6 +173,15 @@ resource "terrakube_workspace_cli" "tofu_proxmox_servarr_config" {
   iac_version     = var.tofu_version
 }
 
+resource "terrakube_workspace_cli" "tf_smarthome" {
+  organization_id = terrakube_organization.org.id
+  name            = "tf-smarthome"
+  description     = "Home-automation guests"
+  execution_mode  = "remote"
+  iac_type        = "tofu"
+  iac_version     = var.tofu_version
+}
+
 locals {
   workspace_ids = merge({
     iac-platform                = terrakube_workspace_cli.iac_platform.id
@@ -187,6 +196,7 @@ locals {
     tofu-proxmox                = terrakube_workspace_cli.tofu_proxmox.id
     tofu-proxmox-aws-infra      = terrakube_workspace_cli.tofu_proxmox_aws_infra.id
     tofu-proxmox-servarr-config = terrakube_workspace_cli.tofu_proxmox_servarr_config.id
+    tf-smarthome                = terrakube_workspace_cli.tf_smarthome.id
     }, {
     for org, workspace in terrakube_workspace_cli.tofu_github_org : "tofu-github-${org}" => workspace.id
   })
