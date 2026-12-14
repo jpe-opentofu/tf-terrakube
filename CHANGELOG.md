@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.1.0...v0.2.0) (2026-12-14)
+
+
+### Features
+
+* **workspaces:** add tf-cloudflare workspace ([#4](https://github.com/jpe-opentofu/tf-terrakube/issues/4)) ([db223f1](https://github.com/jpe-opentofu/tf-terrakube/commit/db223f14b48db7b9bb4274bf1626a048e099185a))
+* **workspaces:** add the tf-smarthome workspace ([#6](https://github.com/jpe-opentofu/tf-terrakube/issues/6)) ([0395568](https://github.com/jpe-opentofu/tf-terrakube/commit/0395568060ad593dbff58826ec3b09dbc18b2520))
+
+
+### Bug Fixes
+
+* adopt the existing slack-apps workspace instead of creating it ([#3](https://github.com/jpe-opentofu/tf-terrakube/issues/3)) ([f7471c7](https://github.com/jpe-opentofu/tf-terrakube/commit/f7471c737afafd8a8690d82b4c248aad6c31aa65))
+
 ## 0.1.0 (2026-12-12)
 
 
