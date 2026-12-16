@@ -1,14 +1,14 @@
 # One CLI-driven workspace per consuming repo. CLI-driven = the repo's own
 # `tofu` (locally or in CI) talks to Terrakube via its cloud block; runs
 # execute remotely on the executor; state lives in Terrakube (RustFS bucket).
-# VCS-driven workspaces are deliberately not used: Terrakube is internal-only
-# (no inbound webhooks) — GitHub Actions on self-hosted runners trigger runs.
+# Optional VCS deployment workspaces are defined in workspaces-deployment-units.tf;
+# GitHub Actions triggers their jobs without requiring inbound webhooks.
 #
 # Fully-declarative note (drift audit): terrakube_workspace_cli exposes exactly
 # four settable attributes — description, execution_mode, iac_type, iac_version
 # — and all four are declared below for every workspace. branch, folder,
 # default_template and allow_remote_apply live ONLY on terrakube_workspace_vcs
-# (the intentionally-unused VCS resource), so for CLI workspaces they are
+# (used by the optional deployment module), so for CLI workspaces they are
 # Terrakube-managed values, not configuration: every workspace reports the
 # fixed `remote-content` branch sentinel and empty folder/template. There is
 # therefore no git-branch setting to pin here — a CLI workspace plans against
@@ -183,7 +183,9 @@ resource "terrakube_workspace_cli" "tf_smarthome" {
 }
 
 locals {
-  workspace_ids = merge({
+  workspace_ids = merge(local.existing_workspace_ids, module.deployment_workspaces.workspace_ids)
+
+  existing_workspace_ids = merge({
     iac-platform                = terrakube_workspace_cli.iac_platform.id
     iac-platform-semaphore      = terrakube_workspace_cli.iac_platform_semaphore.id
     tofu-github                 = terrakube_workspace_cli.tofu_github.id
