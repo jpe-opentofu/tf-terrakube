@@ -70,3 +70,39 @@ variable "clerk_workspaces" {
   type        = list(string)
   default     = []
 }
+
+variable "deployment_units" {
+  description = "Optional deployment units keyed by selector key; an empty map creates no deployment resources. Validated by the deployment-units module."
+  type = map(object({
+    root      = string
+    workspace = string
+    stage     = number
+    requires  = optional(set(string), [])
+  }))
+  default  = {}
+  nullable = false
+}
+
+variable "deployment_repository" {
+  description = "HTTPS repository clone URL for deployment units, supplied at runtime."
+  type        = string
+  default     = ""
+}
+
+variable "deployment_branch" {
+  description = "Default repository branch for deployment units."
+  type        = string
+  default     = "main"
+}
+
+variable "deployment_vcs_id" {
+  description = "Existing Terrakube VCS connection ID for deployment units, when required."
+  type        = string
+  default     = null
+}
+
+variable "deployment_approval_team" {
+  description = "Existing approval team authorized to release saved deployment plans."
+  type        = string
+  default     = ""
+}

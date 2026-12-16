@@ -1,6 +1,6 @@
 # Terrakube workspace manager
 
-This OpenTofu root manages a Terrakube organization, its CLI workspaces, workspace variables, access teams, and approved job templates.
+This OpenTofu root manages a Terrakube organization, CLI and optional VCS workspaces, workspace variables, access teams, and approved job templates.
 
 ## Workspace and state ownership
 
@@ -12,6 +12,53 @@ The stack declares fixed CLI workspaces for this management root and its consume
 also manages two data-driven families: `tofu-github-<org>` and local workspaces supplied at runtime. These CLI
 workspaces have no repository URL, branch, or working-directory setting. Each repository selects its workspace through
 its `cloud` block.
+
+## Scoped deployment units
+
+`deployment_units` defaults to `{}`. Leaving it empty adds no workspace or template and preserves existing workspace
+resources. Configure units through runtime inputs, using the same selector keys, roots, workspace names, stages, and
+prerequisites as the calling deployment workflow:
+
+```hcl
+deployment_repository    = "https://github.com/example/apps.git"
+deployment_approval_team = "example-apply-team"
+deployment_units = {
+  biz_docker = {
+    root      = "deployments/biz/docker"
+    workspace = "apps-biz-docker"
+    stage     = 0
+  }
+  biz_apps = {
+    root      = "deployments/biz/apps"
+    workspace = "apps-biz-apps"
+    stage     = 1
+    requires  = ["biz_docker"]
+  }
+}
+```
+
+Keys use lowercase snake case, workspace names use lowercase kebab case, and roots are repository-relative paths without
+dot segments. Roots and workspace names must be unique; names cannot overlap existing managed workspaces. Stage is `0`
+or `1`. Only stage 1 units may declare `requires`, and every prerequisite must name a configured stage 0 unit. The workflow
+enforces ordering; these values do not create dependencies between Terrakube jobs on their own.
+
+`deployment_branch` defaults to `main`. Set `deployment_vcs_id` to an existing connection when repository cloning needs
+authentication. Each unit gets a remote OpenTofu VCS workspace with its own `folder`, state, and the fleet engine version.
+The workspaces join the existing non-secret workload identity variable configuration. Provision the corresponding
+workload roles, VCS connection, and plan/apply team permissions separately; this module creates none of those credentials.
+
+The reusable `modules/deployment-units` module creates a dedicated plan, approval, and apply template. Its apply step sets
+`requireSavedPlan: true`. Supply an existing, explicitly named approval team through `deployment_approval_team`.
+`deployment_apply_template_name` is the action's `TERRAKUBE_TEMPLATE` value; `deployment_unit_workspaces` returns workspace IDs
+alongside the supplied mapping. The template ID is also exported for API consumers.
+
+The [official action's v2 contract][action-v2]
+requires Terrakube 2.34.0 or later. Plan with an explicit root, workspace, and commit; after GitHub environment approval,
+apply the same job ID, template, workspace, and commit. Keep the plan identity outside the approval team. Commit-pinned
+jobs need the workspace's configured-branch apply restriction left unset; the workflow and federated identity must
+enforce the deployment branch. The module disables CLI remote apply and requires approval for direct apply starts.
+
+[action-v2]: https://github.com/terrakube-io/terrakube-action-github/blob/24949fa3198871bc89baf25c3433ed9414489514/README.md
 
 ## Engines and providers
 
@@ -69,7 +116,13 @@ The following providers are used by this module:
 
 ## Modules
 
-No modules.
+The following Modules are called:
+
+### deployment\_workspaces
+
+Source: ./modules/deployment-units
+
+Version:
 
 ## Resources
 
@@ -115,6 +168,55 @@ Description: Workspaces the clerk team may manage; an empty list disables the te
 Type: `list(string)`
 
 Default: `[]`
+
+### deployment\_approval\_team
+
+Description: Existing approval team authorized to release saved deployment plans.
+
+Type: `string`
+
+Default: `""`
+
+### deployment\_branch
+
+Description: Default repository branch for deployment units.
+
+Type: `string`
+
+Default: `"main"`
+
+### deployment\_repository
+
+Description: HTTPS repository clone URL for deployment units, supplied at runtime.
+
+Type: `string`
+
+Default: `""`
+
+### deployment\_units
+
+Description: Optional deployment units keyed by selector key; an empty map creates no deployment resources. Validated by the deployment-units module.
+
+Type:
+
+```hcl
+map(object({
+    root      = string
+    workspace = string
+    stage     = number
+    requires  = optional(set(string), [])
+  }))
+```
+
+Default: `{}`
+
+### deployment\_vcs\_id
+
+Description: Existing Terrakube VCS connection ID for deployment units, when required.
+
+Type: `string`
+
+Default: `null`
 
 ### desired\_state\_ref
 
@@ -176,6 +278,18 @@ Description: Job template id for the clerk-approved plan and apply workflow
 
 Description: Org-qualified name of the clerk team
 
+### deployment\_apply\_template\_id
+
+Description: Template ID for deployment-unit API consumers.
+
+### deployment\_apply\_template\_name
+
+Description: Template name for the official Terrakube action TEMPLATE input.
+
+### deployment\_unit\_workspaces
+
+Description: Deployment-unit mapping with workspace IDs.
+
 ### desired\_state\_apply\_template\_id
 
 Description: Job template id for the desired-state gated apply workflow input
@@ -209,9 +323,13 @@ tofu test
 bash scripts/check-terrakube-workspace-names.sh
 ```
 
-The tests plan an empty fixture module and read this stack's source text, because the provider configuration depends
+The existing workspace tests plan an empty fixture module and read this stack's source text, because the provider configuration depends
 on an ephemeral secret read that mock providers cannot serve. They check that every workspace runs OpenTofu at
 `var.tofu_version` and that each workspace's OpenBao role follows its name, without reading secrets or contacting Terrakube.
+
+Deployment-unit tests plan the reusable module with a mocked Terrakube provider. They cover the empty default, root and
+workspace wiring, the saved-plan approval flow, and rejected mappings. These checks validate configuration; they do not
+prove a live Terrakube run or an applied infrastructure change.
 
 ## Cutover and rollback
 
