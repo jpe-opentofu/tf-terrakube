@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.2.0...v0.3.0) (2026-12-16)
+
+
+### Features
+
+* **workspaces:** support optional deployment units with gated saved plans ([#7](https://github.com/jpe-opentofu/tf-terrakube/issues/7)) ([f27d8cb](https://github.com/jpe-opentofu/tf-terrakube/commit/f27d8cb05c3d413d468545553442aba8b63e9725))
+
 ## [0.2.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.1.0...v0.2.0) (2026-12-14)
 
 
