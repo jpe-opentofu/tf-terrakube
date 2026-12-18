@@ -56,6 +56,55 @@ variable "deployment_units" {
   }
 }
 
+variable "catalog_areas" {
+  description = "Catalog-backed area workspaces keyed by area name. An entry matching a deployment unit reuses that unit."
+  type = map(object({
+    tofu_repo = string
+    tofu_root = string
+    workspace = string
+  }))
+  default  = {}
+  nullable = false
+
+  validation {
+    condition = (
+      alltrue([
+        for area, unit in var.catalog_areas :
+        can(regex("^[a-z][a-z0-9_]*$", area)) &&
+        !contains(keys(var.deployment_units), "catalog_${area}") &&
+        (
+          can(regex("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", trimspace(unit.tofu_repo))) ||
+          can(regex("^https://github[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+([.]git)?$", trimspace(unit.tofu_repo)))
+        ) &&
+        can(regex("^[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*$", unit.tofu_root)) &&
+        can(regex("^[a-z][a-z0-9-]*$", unit.workspace)) &&
+        (
+          contains([for existing in values(var.deployment_units) : existing.workspace], unit.workspace) ||
+          !contains(var.existing_workspace_names, unit.workspace)
+        )
+      ]) &&
+      length(distinct([for unit in values(var.catalog_areas) : unit.workspace])) == length(var.catalog_areas) &&
+      length(distinct([for unit in values(var.catalog_areas) : unit.tofu_root])) == length(var.catalog_areas) &&
+      alltrue([
+        for catalog_unit in values(var.catalog_areas) : alltrue([
+          for deployment_unit in values(var.deployment_units) :
+          (catalog_unit.workspace != deployment_unit.workspace && catalog_unit.tofu_root != deployment_unit.root) ||
+          (
+            catalog_unit.workspace == deployment_unit.workspace &&
+            catalog_unit.tofu_root == deployment_unit.root &&
+            var.deployment_repository == (
+              startswith(trimspace(catalog_unit.tofu_repo), "https://")
+              ? (endswith(trimspace(catalog_unit.tofu_repo), ".git") ? trimspace(catalog_unit.tofu_repo) : "${trimspace(catalog_unit.tofu_repo)}.git")
+              : "https://github.com/${trimsuffix(trimspace(catalog_unit.tofu_repo), ".git")}.git"
+            )
+          )
+        ])
+      ])
+    )
+    error_message = "Catalog areas require valid area ids, GitHub repositories, roots and workspace names. Area workspace/root collisions must exactly reuse an existing unit."
+  }
+}
+
 variable "deployment_repository" {
   description = "HTTPS repository clone URL, without credentials; required when deployment units are configured."
   type        = string
@@ -90,7 +139,7 @@ variable "deployment_approval_team" {
   default     = ""
 
   validation {
-    condition     = length(var.deployment_units) == 0 || trimspace(var.deployment_approval_team) != ""
+    condition     = length(var.deployment_units) + length(var.catalog_areas) == 0 || trimspace(var.deployment_approval_team) != ""
     error_message = "Configured deployment units require an explicit existing approval team; configure its permissions separately."
   }
 }

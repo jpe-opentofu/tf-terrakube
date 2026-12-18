@@ -1,7 +1,7 @@
 output "deployment_units" {
-  description = "Deployment-unit mapping with the provisioned workspace IDs."
+  description = "Deployment-unit and catalog-area mapping with provisioned workspace IDs."
   value = {
-    for key, unit in var.deployment_units : key => merge(unit, {
+    for key, unit in local.deployment_units : key => merge(unit, {
       workspace_id = terrakube_workspace_vcs.unit[key].id
     })
   }

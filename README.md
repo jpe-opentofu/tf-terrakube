@@ -1,6 +1,6 @@
 # Terrakube workspace manager
 
-This OpenTofu root manages a Terrakube organization, CLI and optional VCS workspaces, workspace variables, access teams, and approved job templates.
+This OpenTofu root manages a Terrakube organization, CLI workspaces, catalog-backed VCS deployment workspaces, workspace variables, access teams, and approved job templates.
 
 ## Workspace and state ownership
 
@@ -15,24 +15,42 @@ its `cloud` block.
 
 ## Scoped deployment units
 
-`deployment_units` defaults to `{}`. Leaving it empty adds no workspace or template and preserves existing workspace
-resources. Configure units through runtime inputs, using the same selector keys, roots, workspace names, stages, and
+The root declares the `biz_docker` deployment unit by default:
+
+| Unit | Repository | Root | Workspace |
+| --- | --- | --- | --- |
+| `biz_docker` | `jpe-opentofu/tf-homelab-apps` | `deployments/biz/docker` | `tf-homelab-apps-biz-docker` |
+
+`catalog_areas` defaults to `{}`. Supply catalog-backed area entries with a GitHub repository slug or HTTPS clone URL,
+the repository-relative OpenTofu root, and the workspace name. An entry for an existing unit reuses that workspace; an
+additional area creates a deployment workspace from its mapping:
+
+```hcl
+catalog_areas = {
+  biz = {
+    tofu_repo = "jpe-opentofu/tf-homelab-apps"
+    tofu_root = "deployments/biz/docker"
+    workspace = "tf-homelab-apps-biz-docker"
+  }
+  # Other areas use the same shape and are discovered from this map.
+}
+```
+
+The protected application catalog resolves `all` to its enabled apps, `area/<area>` to apps in one area, and
+`app/<area>/<app>` to one app. The resulting infrastructure unit resolves through `catalog_areas` to its repository,
+root, and workspace. Keep catalog IDs and this map aligned; no area list is embedded in this root.
+
+`deployment_units` can also be overridden at runtime, using the same selector keys, roots, workspace names, stages, and
 prerequisites as the calling deployment workflow:
 
 ```hcl
-deployment_repository    = "https://github.com/example/apps.git"
-deployment_approval_team = "example-apply-team"
+deployment_repository    = "https://github.com/jpe-opentofu/tf-homelab-apps.git"
+deployment_approval_team = "TERRAFORM_CLI"
 deployment_units = {
   biz_docker = {
     root      = "deployments/biz/docker"
-    workspace = "apps-biz-docker"
+    workspace = "tf-homelab-apps-biz-docker"
     stage     = 0
-  }
-  biz_apps = {
-    root      = "deployments/biz/apps"
-    workspace = "apps-biz-apps"
-    stage     = 1
-    requires  = ["biz_docker"]
   }
 }
 ```
@@ -42,8 +60,9 @@ dot segments. Roots and workspace names must be unique; names cannot overlap exi
 or `1`. Only stage 1 units may declare `requires`, and every prerequisite must name a configured stage 0 unit. The workflow
 enforces ordering; these values do not create dependencies between Terrakube jobs on their own.
 
-`deployment_branch` defaults to `main`. Set `deployment_vcs_id` to an existing connection when repository cloning needs
-authentication. Each unit gets a remote OpenTofu VCS workspace with its own `folder`, state, and the fleet engine version.
+`deployment_branch` defaults to `main`; the existing `TERRAFORM_CLI` team approves applies by default. Set
+`deployment_vcs_id` to an existing connection when repository cloning needs authentication. Each unit gets a remote
+OpenTofu VCS workspace with its own repository, `folder`, state, and the fleet engine version.
 The workspaces join the existing non-secret workload identity variable configuration. Provision the corresponding
 workload roles, VCS connection, and plan/apply team permissions separately; this module creates none of those credentials.
 
@@ -161,6 +180,22 @@ Type: `string`
 
 Default: `"terrakube-admins"`
 
+### catalog\_areas
+
+Description: Catalog-backed area workspace mappings. Additional entries create deployment workspaces and supply data for all, area, and app scope selection.
+
+Type:
+
+```hcl
+map(object({
+    tofu_repo = string
+    tofu_root = string
+    workspace = string
+  }))
+```
+
+Default: `{}`
+
 ### clerk\_workspaces
 
 Description: Workspaces the clerk team may manage; an empty list disables the team and its template.
@@ -175,7 +210,7 @@ Description: Existing approval team authorized to release saved deployment plans
 
 Type: `string`
 
-Default: `""`
+Default: `"TERRAFORM_CLI"`
 
 ### deployment\_branch
 
@@ -187,15 +222,15 @@ Default: `"main"`
 
 ### deployment\_repository
 
-Description: HTTPS repository clone URL for deployment units, supplied at runtime.
+Description: HTTPS repository clone URL for the default deployment unit.
 
 Type: `string`
 
-Default: `""`
+Default: `"https://github.com/jpe-opentofu/tf-homelab-apps.git"`
 
 ### deployment\_units
 
-Description: Optional deployment units keyed by selector key; an empty map creates no deployment resources. Validated by the deployment-units module.
+Description: Deployment units keyed by selector key. Includes the shared Biz Docker infrastructure workspace by default. Validated by the deployment-units module.
 
 Type:
 
@@ -208,7 +243,17 @@ map(object({
   }))
 ```
 
-Default: `{}`
+Default:
+
+```json
+{
+  "biz_docker": {
+    "root": "deployments/biz/docker",
+    "stage": 0,
+    "workspace": "tf-homelab-apps-biz-docker"
+  }
+}
+```
 
 ### deployment\_vcs\_id
 
