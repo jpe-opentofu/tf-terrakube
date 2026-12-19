@@ -287,7 +287,7 @@ Default: `"1.12.2"`
 
 ### workspace\_variables
 
-Description: Terraform input variables for deployment workspaces, keyed by workspace name, then variable name; validated by the deployment-units module. Set from the private workspace inputs of this stack, never in committed files.
+Description: Terraform variables per deployment workspace, keyed by workspace then variable name. Set from private workspace inputs, never committed.
 
 Type:
 
