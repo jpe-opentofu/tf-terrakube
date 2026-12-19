@@ -47,13 +47,12 @@ import {
   id = "${terrakube_organization.org.id},${data.terrakube_workspace.slack_apps.id}"
 }
 
-data "vault_kv_secret_v2" "terrakube_local_workspaces" {
-  mount = "config"
-  name  = "terrakube/local-workspaces"
+data "vault_generic_secret" "terrakube_local_workspaces" {
+  path = "config/terrakube/local-workspaces"
 }
 
 locals {
-  terrakube_local_workspaces = toset(jsondecode(nonsensitive(data.vault_kv_secret_v2.terrakube_local_workspaces.data_json)).workspaces)
+  terrakube_local_workspaces = toset(jsondecode(nonsensitive(data.vault_generic_secret.terrakube_local_workspaces.data_json)).workspaces)
 }
 
 data "terrakube_workspace" "local" {

@@ -1,11 +1,10 @@
 # Root-module inputs of the tofu-github workspace, declared here instead of set by hand.
-data "vault_kv_secret_v2" "github_orgs" {
-  mount = "config"
-  name  = "github/orgs"
+data "vault_generic_secret" "github_orgs" {
+  path = "config/github/orgs"
 }
 
 locals {
-  tofu_github_orgs = toset(jsondecode(nonsensitive(data.vault_kv_secret_v2.github_orgs.data_json)).orgs)
+  tofu_github_orgs = toset(jsondecode(nonsensitive(data.vault_generic_secret.github_orgs.data_json)).orgs)
 
   tofu_github_inputs = {
     github_owner = {

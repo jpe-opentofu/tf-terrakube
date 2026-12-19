@@ -42,6 +42,11 @@ and workspace names cannot overlap existing ones. Stages are `0` or `1`; stage 1
 uses its own repository and root and joins the shared OpenBao identity variables. Provision workload roles, VCS access,
 and team permissions separately.
 
+Each unit workspace's Terraform variables come from `workspace_variables` merged over the OpenBao KV v2 record
+`config/terrakube/workspace-variables`. Its `workspaces` field is a JSON object keyed by workspace, then variable name,
+with the same entry shape; a committed entry wins over a stored one. The record keeps environment values out of this
+repository; store only non-secret values there.
+
 The reusable module exports a plan, approval, and saved-plan apply template (`requireSavedPlan: true`), its name and ID,
 and the provisioned workspace IDs.
 
@@ -123,8 +128,9 @@ The following resources are used by this module:
 
 - [terrakube_workspace.local](https://registry.terraform.io/providers/azbuilder/terrakube/latest/docs/data-sources/workspace) (data source)
 - [terrakube_workspace.slack_apps](https://registry.terraform.io/providers/azbuilder/terrakube/latest/docs/data-sources/workspace) (data source)
-- [vault_kv_secret_v2.github_orgs](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/kv_secret_v2) (data source)
-- [vault_kv_secret_v2.terrakube_local_workspaces](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/kv_secret_v2) (data source)
+- [vault_generic_secret.github_orgs](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) (data source)
+- [vault_generic_secret.terrakube_local_workspaces](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) (data source)
+- [vault_generic_secret.workspace_variables](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) (data source)
 
 ## Required Inputs
 
