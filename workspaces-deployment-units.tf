@@ -13,6 +13,19 @@ locals {
   }
 }
 
+module "cli_workspace_variables" {
+  source = "./modules/cli-workspace-variables"
+
+  organization_id = terrakube_organization.org.id
+  workspace_ids = {
+    iac-platform-semaphore = terrakube_workspace_cli.iac_platform_semaphore.id
+  }
+  workspace_variables = local.workspace_variables
+  reserved_variable_names = {
+    iac-platform-semaphore = ["openbao_address", "recurring_jobs_enabled"]
+  }
+}
+
 module "deployment_workspaces" {
   source = "./modules/deployment-units"
 
@@ -25,5 +38,5 @@ module "deployment_workspaces" {
   deployment_branch        = var.deployment_branch
   deployment_vcs_id        = var.deployment_vcs_id
   deployment_approval_team = var.deployment_approval_team
-  workspace_variables      = local.workspace_variables
+  workspace_variables      = module.cli_workspace_variables.deployment_workspace_variables
 }

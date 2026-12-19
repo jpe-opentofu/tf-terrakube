@@ -51,3 +51,22 @@ run "deployment_workspaces_join_shared_openbao_identity_variables" {
     error_message = "Deployment workspace IDs must merge into the fleet map used by every shared OpenBao identity variable."
   }
 }
+
+run "cli_workspace_variables_are_removed_before_deployment_module_input" {
+  command = plan
+
+  module {
+    source = "./tests/fixtures/noop"
+  }
+
+  assert {
+    condition = can(regex(
+      "workspace_ids\\s*=\\s*\\{\\s*iac-platform-semaphore\\s*=\\s*terrakube_workspace_cli\\.iac_platform_semaphore\\.id\\s*\\}",
+      file("${path.module}/../../../workspaces-deployment-units.tf")
+      )) && can(regex(
+      "workspace_variables\\s*=\\s*module\\.cli_workspace_variables\\.deployment_workspace_variables",
+      file("${path.module}/../../../workspaces-deployment-units.tf")
+    ))
+    error_message = "Only explicitly mapped CLI workspaces receive their variables, and deployment-units gets the filtered map."
+  }
+}
