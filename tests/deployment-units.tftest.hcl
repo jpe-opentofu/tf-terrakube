@@ -233,3 +233,57 @@ run "reject_repository_credentials" {
   }
   expect_failures = [var.deployment_repository]
 }
+
+run "workspace_variables_reach_their_workspace" {
+  command = plan
+
+  module {
+    source = "./modules/deployment-units"
+  }
+
+  variables {
+    deployment_repository    = "https://github.com/example/deployments.git"
+    deployment_approval_team = "TERRAFORM_CLI"
+    deployment_units = {
+      example = { root = "deployments/example", workspace = "example-workspace", stage = 0 }
+    }
+    workspace_variables = {
+      example-workspace = {
+        deployment_section = { value = "example_section" }
+        vlan_key           = { value = "example", sensitive = true }
+      }
+    }
+  }
+
+  assert {
+    condition = (
+      length(terrakube_workspace_variable.unit) == 2 &&
+      terrakube_workspace_variable.unit["example-workspace:deployment_section"].value == "example_section" &&
+      terrakube_workspace_variable.unit["example-workspace:deployment_section"].category == "TERRAFORM" &&
+      !terrakube_workspace_variable.unit["example-workspace:deployment_section"].hcl &&
+      terrakube_workspace_variable.unit["example-workspace:vlan_key"].sensitive
+    )
+    error_message = "Each declared input must become a Terraform variable on its own workspace."
+  }
+}
+
+run "reject_variables_for_undeclared_workspace" {
+  command = plan
+
+  module {
+    source = "./modules/deployment-units"
+  }
+
+  variables {
+    deployment_repository    = "https://github.com/example/deployments.git"
+    deployment_approval_team = "TERRAFORM_CLI"
+    deployment_units = {
+      example = { root = "deployments/example", workspace = "example-workspace", stage = 0 }
+    }
+    workspace_variables = {
+      other-workspace = { deployment_section = { value = "example_section" } }
+    }
+  }
+
+  expect_failures = [var.workspace_variables]
+}

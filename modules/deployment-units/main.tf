@@ -70,3 +70,25 @@ resource "terrakube_workspace_vcs" "unit" {
   require_approve_to_apply = true
   global_remote_state      = false
 }
+
+locals {
+  unit_key_by_workspace = { for key, unit in local.deployment_units : unit.workspace => key }
+  workspace_variables = merge([
+    for workspace, inputs in var.workspace_variables : {
+      for name, input in inputs : "${workspace}:${name}" => merge(input, { workspace = workspace, name = name })
+    }
+  ]...)
+}
+
+resource "terrakube_workspace_variable" "unit" {
+  for_each = local.workspace_variables
+
+  organization_id = var.organization_id
+  workspace_id    = terrakube_workspace_vcs.unit[local.unit_key_by_workspace[each.value.workspace]].id
+  key             = each.value.name
+  value           = each.value.value
+  description     = each.value.description
+  category        = "TERRAFORM"
+  sensitive       = each.value.sensitive
+  hcl             = each.value.hcl
+}

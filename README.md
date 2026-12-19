@@ -285,6 +285,23 @@ Type: `string`
 
 Default: `"1.12.2"`
 
+### workspace\_variables
+
+Description: Terraform input variables for deployment workspaces, keyed by workspace name, then variable name; validated by the deployment-units module. Set from the private workspace inputs of this stack, never in committed files.
+
+Type:
+
+```hcl
+map(map(object({
+    value       = string
+    hcl         = optional(bool, false)
+    sensitive   = optional(bool, false)
+    description = optional(string, "")
+  })))
+```
+
+Default: `{}`
+
 ## Outputs
 
 The following outputs are exported:

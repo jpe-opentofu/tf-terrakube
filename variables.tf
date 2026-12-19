@@ -123,3 +123,15 @@ variable "deployment_approval_team" {
   type        = string
   default     = "TERRAFORM_CLI"
 }
+
+variable "workspace_variables" {
+  description = "Terraform input variables for deployment workspaces, keyed by workspace name, then variable name; validated by the deployment-units module. Set from the private workspace inputs of this stack, never in committed files."
+  type = map(map(object({
+    value       = string
+    hcl         = optional(bool, false)
+    sensitive   = optional(bool, false)
+    description = optional(string, "")
+  })))
+  default  = {}
+  nullable = false
+}
