@@ -261,7 +261,9 @@ run "workspace_variables_reach_their_workspace" {
       terrakube_workspace_variable.unit["example-workspace:deployment_section"].value == "example_section" &&
       terrakube_workspace_variable.unit["example-workspace:deployment_section"].category == "TERRAFORM" &&
       !terrakube_workspace_variable.unit["example-workspace:deployment_section"].hcl &&
-      terrakube_workspace_variable.unit["example-workspace:vlan_key"].sensitive
+      terrakube_workspace_variable.unit["example-workspace:vlan_key"].sensitive &&
+      terrakube_workspace_variable.unit["example-workspace:vlan_key"].value == null &&
+      terrakube_workspace_variable.unit["example-workspace:vlan_key"].value_wo_version == 1
     )
     error_message = "Each declared input must become a Terraform variable on its own workspace."
   }

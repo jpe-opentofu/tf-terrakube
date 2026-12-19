@@ -297,6 +297,8 @@ map(map(object({
     hcl         = optional(bool, false)
     sensitive   = optional(bool, false)
     description = optional(string, "")
+    # Bump to rewrite a sensitive value; sensitive values are write-only.
+    value_version = optional(number, 1)
   })))
 ```
 
