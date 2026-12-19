@@ -145,14 +145,11 @@ variable "deployment_approval_team" {
 }
 
 variable "workspace_variables" {
-  description = "Terraform input variables keyed by deployment workspace name, then variable name. Supply environment-specific values from a private source; none belong in committed configuration."
+  description = "Non-secret Terraform input variables keyed by deployment workspace name, then variable name. Supply environment-specific values from a private source; none belong in committed configuration. Secrets come from OpenBao, never from these inputs."
   type = map(map(object({
     value       = string
     hcl         = optional(bool, false)
-    sensitive   = optional(bool, false)
     description = optional(string, "")
-    # Bump to rewrite a sensitive value; sensitive values are write-only.
-    value_version = optional(number, 1)
   })))
   default  = {}
   nullable = false

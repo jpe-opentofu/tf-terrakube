@@ -287,7 +287,7 @@ Default: `"1.12.2"`
 
 ### workspace\_variables
 
-Description: Terraform variables per deployment workspace, keyed by workspace then variable name. Set from private workspace inputs, never committed.
+Description: Non-secret Terraform variables per workspace, keyed by workspace then variable name; set privately, never committed. Secrets come from OpenBao.
 
 Type:
 
@@ -295,10 +295,7 @@ Type:
 map(map(object({
     value       = string
     hcl         = optional(bool, false)
-    sensitive   = optional(bool, false)
     description = optional(string, "")
-    # Bump to rewrite a sensitive value; sensitive values are write-only.
-    value_version = optional(number, 1)
   })))
 ```
 

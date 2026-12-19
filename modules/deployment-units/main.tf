@@ -86,12 +86,9 @@ resource "terrakube_workspace_variable" "unit" {
   organization_id = var.organization_id
   workspace_id    = terrakube_workspace_vcs.unit[local.unit_key_by_workspace[each.value.workspace]].id
   key             = each.value.name
-  # Sensitive values are write-only, so they never reach plan or state.
-  value            = each.value.sensitive ? null : each.value.value
-  value_wo         = each.value.sensitive ? each.value.value : null
-  value_wo_version = each.value.sensitive ? each.value.value_version : null
-  description      = each.value.description
-  category         = "TERRAFORM"
-  sensitive        = each.value.sensitive
-  hcl              = each.value.hcl
+  value           = each.value.value
+  description     = each.value.description
+  category        = "TERRAFORM"
+  sensitive       = false
+  hcl             = each.value.hcl
 }
