@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.3.0...v0.4.0) (2026-12-19)
+
+
+### Features
+
+* **terrakube:** add catalog-backed apps workspaces ([#9](https://github.com/jpe-opentofu/tf-terrakube/issues/9)) ([7846fc5](https://github.com/jpe-opentofu/tf-terrakube/commit/7846fc50fa0c569055e46c56a6dec7c6c0d32961))
+
 ## [0.3.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.2.0...v0.3.0) (2026-12-16)
 
 
