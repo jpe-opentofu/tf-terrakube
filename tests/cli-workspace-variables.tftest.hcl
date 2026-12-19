@@ -71,3 +71,25 @@ run "reject_semaphore_reserved_variables" {
 
   expect_failures = [terrakube_workspace_variable.cli]
 }
+
+run "reject_invalid_variable_names" {
+  command = plan
+
+  module {
+    source = "./modules/cli-workspace-variables"
+  }
+
+  variables {
+    organization_id = "00000000-0000-0000-0000-000000000001"
+    workspace_ids = {
+      iac-platform-semaphore = "00000000-0000-0000-0000-000000000002"
+    }
+    workspace_variables = {
+      iac-platform-semaphore = {
+        "not-an-identifier" = { value = "x" }
+      }
+    }
+  }
+
+  expect_failures = [terrakube_workspace_variable.cli]
+}

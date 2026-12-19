@@ -32,6 +32,10 @@ resource "terrakube_workspace_variable" "cli" {
 
   lifecycle {
     precondition {
+      condition     = can(regex("^[A-Za-z_][A-Za-z0-9_]*$", each.value.name))
+      error_message = "Variable \"${each.value.name}\" in workspace \"${each.value.workspace}\" is not a valid identifier."
+    }
+    precondition {
       condition     = !contains(try(var.reserved_variable_names[each.value.workspace], toset([])), each.value.name)
       error_message = "Variable \"${each.value.name}\" in workspace \"${each.value.workspace}\" is managed separately and cannot be set through workspace_variables."
     }
