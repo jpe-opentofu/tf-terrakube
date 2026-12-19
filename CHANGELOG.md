@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.5.0...v0.6.0) (2026-12-19)
+
+
+### Features
+
+* **deployment-units:** read workspace variables from OpenBao ([#13](https://github.com/jpe-opentofu/tf-terrakube/issues/13)) ([1140958](https://github.com/jpe-opentofu/tf-terrakube/commit/1140958b746eae44d175dca494f9b85e1913299c))
+
 ## [0.5.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.4.0...v0.5.0) (2026-12-19)
 
 
