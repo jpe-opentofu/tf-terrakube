@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.6.0...v0.7.0) (2026-12-19)
+
+
+### Features
+
+* **workspaces:** feed stored variables to the Semaphore CLI workspace ([#15](https://github.com/jpe-opentofu/tf-terrakube/issues/15)) ([38fe454](https://github.com/jpe-opentofu/tf-terrakube/commit/38fe454d85fd29ed962d446632fa2258815a8d5a))
+
 ## [0.6.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.5.0...v0.6.0) (2026-12-19)
 
 
