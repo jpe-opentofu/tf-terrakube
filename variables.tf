@@ -125,7 +125,7 @@ variable "deployment_approval_team" {
 }
 
 variable "workspace_variables" {
-  description = "Non-secret Terraform variables per workspace, keyed by workspace then variable name; set privately, never committed. Secrets come from OpenBao."
+  description = "Non-secret variables per workspace for deployment and CLI workspaces; private values come from OpenBao."
   type = map(map(object({
     value       = string
     hcl         = optional(bool, false)

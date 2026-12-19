@@ -111,6 +111,12 @@ The following providers are used by this module:
 
 The following Modules are called:
 
+### cli\_workspace\_variables
+
+Source: ./modules/cli-workspace-variables
+
+Version:
+
 ### deployment\_workspaces
 
 Source: ./modules/deployment-units
@@ -288,7 +294,7 @@ Default: `"1.12.2"`
 
 ### workspace\_variables
 
-Description: Non-secret Terraform variables per workspace, keyed by workspace then variable name; set privately, never committed. Secrets come from OpenBao.
+Description: Non-secret variables per workspace for deployment and CLI workspaces; private values come from OpenBao.
 
 Type:
 
@@ -366,6 +372,8 @@ on an ephemeral secret read that mock providers cannot serve. They check that ev
 Deployment-unit tests plan the reusable module with a mocked Terrakube provider. They cover the empty default, root and
 workspace wiring, the saved-plan approval flow, and rejected mappings. These checks validate configuration; they do not
 prove a live Terrakube run or an applied infrastructure change.
+
+CLI workspace variable tests check input routing and reserved names.
 
 ## Cutover and rollback
 
