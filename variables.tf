@@ -125,7 +125,7 @@ variable "deployment_approval_team" {
 }
 
 variable "workspace_variables" {
-  description = "Non-secret workspace variables. Feeds deployment workspaces and the iac-platform-semaphore CLI workspace; private values belong in OpenBao."
+  description = "Non-secret variables per workspace for deployment and CLI workspaces; private values come from OpenBao."
   type = map(map(object({
     value       = string
     hcl         = optional(bool, false)
