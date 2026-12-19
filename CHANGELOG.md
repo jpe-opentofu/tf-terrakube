@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.4.0...v0.5.0) (2026-12-19)
+
+
+### Features
+
+* **deployment-units:** set Terraform variables on each unit workspace ([#11](https://github.com/jpe-opentofu/tf-terrakube/issues/11)) ([f2e6e30](https://github.com/jpe-opentofu/tf-terrakube/commit/f2e6e30c67558a4d05aa13054d69e4157b45e37b))
+
 ## [0.4.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.3.0...v0.4.0) (2026-12-19)
 
 
