@@ -1,3 +1,18 @@
+# Private, non-secret workspace inputs live in OpenBao KV mount `config`, path
+# `terrakube/workspace-variables`, field `workspaces`: a JSON object keyed by
+# workspace, then variable name. Committed `workspace_variables` entries win.
+data "vault_generic_secret" "workspace_variables" {
+  path = "config/terrakube/workspace-variables"
+}
+
+locals {
+  stored_workspace_variables = jsondecode(nonsensitive(data.vault_generic_secret.workspace_variables.data_json)).workspaces
+  workspace_variables = {
+    for workspace in setunion(keys(local.stored_workspace_variables), keys(var.workspace_variables)) :
+    workspace => merge(try(local.stored_workspace_variables[workspace], {}), try(var.workspace_variables[workspace], {}))
+  }
+}
+
 module "deployment_workspaces" {
   source = "./modules/deployment-units"
 
@@ -10,5 +25,5 @@ module "deployment_workspaces" {
   deployment_branch        = var.deployment_branch
   deployment_vcs_id        = var.deployment_vcs_id
   deployment_approval_team = var.deployment_approval_team
-  workspace_variables      = var.workspace_variables
+  workspace_variables      = local.workspace_variables
 }

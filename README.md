@@ -123,8 +123,9 @@ The following resources are used by this module:
 
 - [terrakube_workspace.local](https://registry.terraform.io/providers/azbuilder/terrakube/latest/docs/data-sources/workspace) (data source)
 - [terrakube_workspace.slack_apps](https://registry.terraform.io/providers/azbuilder/terrakube/latest/docs/data-sources/workspace) (data source)
-- [vault_kv_secret_v2.github_orgs](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/kv_secret_v2) (data source)
-- [vault_kv_secret_v2.terrakube_local_workspaces](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/kv_secret_v2) (data source)
+- [vault_generic_secret.github_orgs](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) (data source)
+- [vault_generic_secret.local_workspaces](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) (data source)
+- [vault_generic_secret.workspace_variables](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) (data source)
 
 ## Required Inputs
 
