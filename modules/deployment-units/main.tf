@@ -9,10 +9,34 @@ terraform {
   }
 }
 
+locals {
+  deployment_units = merge(
+    {
+      for key, unit in var.deployment_units : key => merge(unit, {
+        repository = var.deployment_repository
+      })
+    },
+    {
+      for area, unit in var.catalog_areas : "catalog_${area}" => {
+        root      = unit.tofu_root
+        workspace = unit.workspace
+        stage     = 0
+        requires  = toset([])
+        repository = (
+          startswith(trimspace(unit.tofu_repo), "https://")
+          ? (endswith(trimspace(unit.tofu_repo), ".git") ? trimspace(unit.tofu_repo) : "${trimspace(unit.tofu_repo)}.git")
+          : "https://github.com/${trimsuffix(trimspace(unit.tofu_repo), ".git")}.git"
+        )
+      }
+      if !contains([for existing in values(var.deployment_units) : existing.workspace], unit.workspace)
+    }
+  )
+}
+
 # The native action checks this exact flow and resumes the same job after
 # approval. requireSavedPlan prevents an apply from generating a new plan.
 resource "terrakube_organization_template" "apply" {
-  count = length(var.deployment_units) > 0 ? 1 : 0
+  count = length(local.deployment_units) > 0 ? 1 : 0
 
   organization_id = var.organization_id
   name            = "Deployment unit plan and apply"
@@ -28,12 +52,12 @@ resource "terrakube_organization_template" "apply" {
 }
 
 resource "terrakube_workspace_vcs" "unit" {
-  for_each = var.deployment_units
+  for_each = local.deployment_units
 
   organization_id = var.organization_id
   name            = each.value.workspace
   description     = "Deployment unit ${each.key} (stage ${each.value.stage})"
-  repository      = var.deployment_repository
+  repository      = each.value.repository
   branch          = var.deployment_branch
   folder          = each.value.root
   vcs_id          = var.deployment_vcs_id

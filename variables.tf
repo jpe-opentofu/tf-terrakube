@@ -72,21 +72,38 @@ variable "clerk_workspaces" {
 }
 
 variable "deployment_units" {
-  description = "Optional deployment units keyed by selector key; an empty map creates no deployment resources. Validated by the deployment-units module."
+  description = "Deployment units keyed by selector. Defaults to the Biz Docker workspace; validated by the deployment-units module."
   type = map(object({
     root      = string
     workspace = string
     stage     = number
     requires  = optional(set(string), [])
   }))
+  default = {
+    biz_docker = {
+      root      = "deployments/biz/docker"
+      workspace = "tf-homelab-apps-biz-docker"
+      stage     = 0
+    }
+  }
+  nullable = false
+}
+
+variable "catalog_areas" {
+  description = "Catalog-backed area workspace mappings. Additional entries create deployment workspaces and supply data for all, area, and app scope selection."
+  type = map(object({
+    tofu_repo = string
+    tofu_root = string
+    workspace = string
+  }))
   default  = {}
   nullable = false
 }
 
 variable "deployment_repository" {
-  description = "HTTPS repository clone URL for deployment units, supplied at runtime."
+  description = "HTTPS repository clone URL for the default deployment unit."
   type        = string
-  default     = ""
+  default     = "https://github.com/jpe-opentofu/tf-homelab-apps.git"
 }
 
 variable "deployment_branch" {
@@ -104,5 +121,5 @@ variable "deployment_vcs_id" {
 variable "deployment_approval_team" {
   description = "Existing approval team authorized to release saved deployment plans."
   type        = string
-  default     = ""
+  default     = "TERRAFORM_CLI"
 }

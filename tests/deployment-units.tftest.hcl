@@ -26,11 +26,22 @@ run "scoped_saved_plan" {
   }
 
   variables {
-    deployment_repository    = "https://github.com/example/apps.git"
-    deployment_approval_team = "github-actions-apply"
+    deployment_repository    = "https://github.com/jpe-opentofu/tf-homelab-apps.git"
+    deployment_approval_team = "TERRAFORM_CLI"
     deployment_units = {
-      biz_docker = { root = "deployments/biz/docker", workspace = "apps-biz-docker", stage = 0 }
-      biz_apps   = { root = "deployments/biz/apps", workspace = "apps-biz-apps", stage = 1, requires = ["biz_docker"] }
+      biz_docker = { root = "deployments/biz/docker", workspace = "tf-homelab-apps-biz-docker", stage = 0 }
+    }
+    catalog_areas = {
+      biz = {
+        tofu_repo = "https://github.com/jpe-opentofu/tf-homelab-apps.git"
+        tofu_root = "deployments/biz/docker"
+        workspace = "tf-homelab-apps-biz-docker"
+      }
+      synthetic = {
+        tofu_repo = "jpe-opentofu/tf-homelab-apps-synthetic"
+        tofu_root = "deployments/synthetic/docker"
+        workspace = "tf-homelab-apps-synthetic-docker"
+      }
     }
   }
 
@@ -38,7 +49,7 @@ run "scoped_saved_plan" {
     condition = (
       length(terrakube_workspace_vcs.unit) == 2 &&
       terrakube_workspace_vcs.unit["biz_docker"].folder == "deployments/biz/docker" &&
-      terrakube_workspace_vcs.unit["biz_docker"].name == "apps-biz-docker" &&
+      terrakube_workspace_vcs.unit["biz_docker"].name == "tf-homelab-apps-biz-docker" &&
       terrakube_workspace_vcs.unit["biz_docker"].repository == var.deployment_repository &&
       terrakube_workspace_vcs.unit["biz_docker"].branch == "main" &&
       terrakube_workspace_vcs.unit["biz_docker"].iac_type == "tofu" &&
@@ -52,8 +63,19 @@ run "scoped_saved_plan" {
 
   assert {
     condition = (
+      terrakube_workspace_vcs.unit["catalog_synthetic"].folder == "deployments/synthetic/docker" &&
+      terrakube_workspace_vcs.unit["catalog_synthetic"].name == "tf-homelab-apps-synthetic-docker" &&
+      terrakube_workspace_vcs.unit["catalog_synthetic"].repository == "https://github.com/jpe-opentofu/tf-homelab-apps-synthetic.git" &&
+      output.deployment_units["catalog_synthetic"].workspace_id == terrakube_workspace_vcs.unit["catalog_synthetic"].id &&
+      contains(keys(output.workspace_ids), "tf-homelab-apps-synthetic-docker")
+    )
+    error_message = "Synthetic catalog areas must create a workspace from their repo/root/name and appear in module outputs."
+  }
+
+  assert {
+    condition = (
       [for step in yamldecode(terrakube_organization_template.apply[0].content).flow : step.type] == ["terraformPlan", "approval", "terraformApply"] &&
-      yamldecode(terrakube_organization_template.apply[0].content).flow[1].team == "github-actions-apply" &&
+      yamldecode(terrakube_organization_template.apply[0].content).flow[1].team == "TERRAFORM_CLI" &&
       yamldecode(terrakube_organization_template.apply[0].content).flow[2].requireSavedPlan &&
       output.apply_template_name == "Deployment unit plan and apply"
     )

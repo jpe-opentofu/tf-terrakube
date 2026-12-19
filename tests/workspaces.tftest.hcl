@@ -32,3 +32,22 @@ run "workspace_roles_follow_workspace_names" {
     error_message = "Each workspace's OpenBao role must be terrakube-<workspace>, shared by the tofu-github-<org> family."
   }
 }
+
+run "deployment_workspaces_join_shared_openbao_identity_variables" {
+  command = plan
+
+  module {
+    source = "./tests/fixtures/noop"
+  }
+
+  assert {
+    condition = can(regex(
+      "workspace_ids\\s*=\\s*merge\\(local\\.existing_workspace_ids, module\\.deployment_workspaces\\.workspace_ids\\)",
+      file("${path.module}/../../../workspaces.tf")
+      )) && length(regexall(
+      "for_each\\s*=\\s*local\\.workspace_ids",
+      file("${path.module}/../../../workspaces-openbao.tf")
+    )) == 5
+    error_message = "Deployment workspace IDs must merge into the fleet map used by every shared OpenBao identity variable."
+  }
+}
