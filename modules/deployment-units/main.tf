@@ -73,7 +73,7 @@ resource "terrakube_workspace_vcs" "unit" {
 
 locals {
   unit_key_by_workspace = { for key, unit in local.deployment_units : unit.workspace => key }
-  workspace_variables = merge([
+  workspace_variables = merge({}, [
     for workspace, inputs in var.workspace_variables : {
       for name, input in inputs : "${workspace}:${name}" => merge(input, { workspace = workspace, name = name })
     }
