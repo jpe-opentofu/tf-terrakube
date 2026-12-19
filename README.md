@@ -285,6 +285,22 @@ Type: `string`
 
 Default: `"1.12.2"`
 
+### workspace\_variables
+
+Description: Non-secret Terraform variables per workspace, keyed by workspace then variable name; set privately, never committed. Secrets come from OpenBao.
+
+Type:
+
+```hcl
+map(map(object({
+    value       = string
+    hcl         = optional(bool, false)
+    description = optional(string, "")
+  })))
+```
+
+Default: `{}`
+
 ## Outputs
 
 The following outputs are exported:

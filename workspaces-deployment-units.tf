@@ -10,4 +10,5 @@ module "deployment_workspaces" {
   deployment_branch        = var.deployment_branch
   deployment_vcs_id        = var.deployment_vcs_id
   deployment_approval_team = var.deployment_approval_team
+  workspace_variables      = var.workspace_variables
 }

@@ -143,3 +143,23 @@ variable "deployment_approval_team" {
     error_message = "Configured deployment units require an explicit existing approval team; configure its permissions separately."
   }
 }
+
+variable "workspace_variables" {
+  description = "Non-secret Terraform input variables keyed by deployment workspace name, then variable name. Supply environment-specific values from a private source; none belong in committed configuration. Secrets come from OpenBao, never from these inputs."
+  type = map(map(object({
+    value       = string
+    hcl         = optional(bool, false)
+    description = optional(string, "")
+  })))
+  default  = {}
+  nullable = false
+
+  validation {
+    condition = alltrue([
+      for workspace, inputs in var.workspace_variables :
+      contains(concat([for unit in values(var.deployment_units) : unit.workspace], [for unit in values(var.catalog_areas) : unit.workspace]), workspace) &&
+      alltrue([for name in keys(inputs) : can(regex("^[A-Za-z_][A-Za-z0-9_]*$", name))])
+    ])
+    error_message = "Each workspace must be a declared deployment unit or catalog area workspace, and each variable name must be a valid identifier."
+  }
+}
