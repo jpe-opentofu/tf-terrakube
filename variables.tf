@@ -72,7 +72,7 @@ variable "clerk_workspaces" {
 }
 
 variable "deployment_units" {
-  description = "Deployment units keyed by selector key. Includes the shared Biz Docker infrastructure workspace by default. Validated by the deployment-units module."
+  description = "Deployment units keyed by selector. Defaults to the Biz Docker workspace; validated by the deployment-units module."
   type = map(object({
     root      = string
     workspace = string
