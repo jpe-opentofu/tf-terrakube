@@ -5,21 +5,21 @@ mock_provider "vault" {}
 override_data {
   target = data.vault_generic_secret.github_orgs
   values = {
-    data_json = jsonencode({ orgs = ["JacobPEvans-ai"] })
+    data_json = "{\"orgs\":[\"JacobPEvans-ai\"]}"
   }
 }
 
 override_data {
   target = data.vault_generic_secret.local_workspaces
   values = {
-    data_json = jsonencode({ workspaces = [] })
+    data_json = "{\"workspaces\":[]}"
   }
 }
 
 override_data {
   target = data.vault_generic_secret.workspace_variables
   values = {
-    data_json = jsonencode({ workspaces = {} })
+    data_json = "{\"workspaces\":{}}"
   }
 }
 
