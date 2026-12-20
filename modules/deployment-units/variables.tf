@@ -3,6 +3,12 @@ variable "organization_id" {
   type        = string
 }
 
+variable "project_id" {
+  description = "Terrakube project ID assigned to every deployment workspace."
+  type        = string
+  default     = null
+}
+
 variable "tofu_version" {
   description = "OpenTofu version used by the deployment workspaces."
   type        = string
