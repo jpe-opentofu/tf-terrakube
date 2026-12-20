@@ -72,8 +72,8 @@ locals {
 module "executor_agent_selection" {
   source = "./modules/executor-agent-selection"
 
-  managed_workspace_names   = local.managed_workspace_names
-  proxmox_workspace_names   = module.proxmox_workspace_selection.names
+  managed_workspace_names    = local.managed_workspace_names
+  proxmox_workspace_names    = module.proxmox_workspace_selection.names
   cloud_saas_workspace_names = local.cloud_saas_workspace_names
 }
 

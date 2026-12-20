@@ -121,6 +121,12 @@ Source: ./modules/deployment-units
 
 Version:
 
+### executor\_agent\_selection
+
+Source: ./modules/executor-agent-selection
+
+Version:
+
 ### proxmox\_workspace\_selection
 
 Source: ./modules/proxmox-workspace-selection
