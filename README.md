@@ -127,6 +127,12 @@ Source: ./modules/executor-agent-selection
 
 Version:
 
+### openbao\_collection
+
+Source: ./modules/openbao-collection
+
+Version:
+
 ### proxmox\_workspace\_selection
 
 Source: ./modules/proxmox-workspace-selection
