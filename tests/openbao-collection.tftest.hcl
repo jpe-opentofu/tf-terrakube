@@ -3,8 +3,13 @@ mock_provider "terrakube" {}
 run "shared_openbao_settings_use_one_collection" {
   command = plan
 
+  module {
+    source = "./modules/openbao-collection"
+  }
+
   variables {
-    terrakube_endpoint         = "https://terrakube.example.test"
+    organization_id            = "00000000-0000-0000-0000-000000000001"
+    workspace_ids              = { test = "00000000-0000-0000-0000-000000000002" }
     openbao_address            = "https://openbao.example.test"
     openbao_workload_audience  = "test-workload-audience"
     openbao_workload_auth_path = "test-auth"
@@ -32,7 +37,7 @@ run "shared_openbao_settings_use_one_collection" {
       terrakube_collection_item.openbao_auth_path.category == "ENV" &&
       !terrakube_collection_item.openbao_auth_path.sensitive &&
       !terrakube_collection_item.openbao_auth_path.hcl &&
-      length(terrakube_collection_reference.openbao) == length(local.workspace_ids)
+      length(terrakube_collection_reference.openbao) == length(var.workspace_ids)
     )
     error_message = "The shared OpenBao collection must expose the configured non-secret ENV items and reference every workspace."
   }
