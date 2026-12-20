@@ -15,7 +15,7 @@ output "workspace_ids" {
 
 output "desired_state_apply_template_id" {
   description = "Job template id for the desired-state gated apply workflow input"
-  value       = try(terrakube_organization_template.this["desired_state_apply"].id, null)
+  value       = try(module.organization_templates.template_ids["desired_state_apply"], null)
 }
 
 output "clerk_team_name" {
@@ -25,7 +25,7 @@ output "clerk_team_name" {
 
 output "clerk_plan_apply_template_id" {
   description = "Job template id for the clerk-approved plan and apply workflow"
-  value       = try(terrakube_organization_template.this["clerk_plan_apply"].id, null)
+  value       = try(module.organization_templates.template_ids["clerk_plan_apply"], null)
 }
 
 output "deployment_unit_workspaces" {
