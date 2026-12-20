@@ -31,7 +31,7 @@ run "workspace_roles_follow_workspace_names" {
       )) == 1 && length(regexall(
       "startswith\\(each\\.key, \"tofu-github-\"\\) \\? \"terrakube-tofu-github\"",
       file("${path.module}/../../../workspaces-openbao.tf")
-      )) == 1
+    )) == 1
     error_message = "The pack repository workspace must use its dedicated OpenBao role while the org workspaces keep their shared role."
   }
 }
