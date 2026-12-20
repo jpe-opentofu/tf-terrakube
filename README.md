@@ -330,7 +330,7 @@ The following outputs are exported:
 
 ### clerk\_plan\_apply\_template\_id
 
-Description: Clerk-approved plan and apply job template ID.
+Description: Job template id for the clerk-approved plan and apply workflow
 
 ### clerk\_team\_name
 
@@ -338,7 +338,7 @@ Description: Org-qualified name of the clerk team
 
 ### deployment\_apply\_template\_id
 
-Description: Deployment-unit API template ID.
+Description: Template ID for deployment-unit API consumers.
 
 ### deployment\_apply\_template\_name
 
@@ -346,11 +346,11 @@ Description: Template name for the official Terrakube action TEMPLATE input.
 
 ### deployment\_unit\_workspaces
 
-Description: Deployment-unit workspace mapping.
+Description: Deployment-unit mapping with workspace IDs.
 
 ### desired\_state\_apply\_template\_id
 
-Description: Desired-state gated apply job template ID.
+Description: Job template id for the desired-state gated apply workflow input
 
 ### organization\_id
 
@@ -362,7 +362,7 @@ Description: Workspace id for the tofu-github consumer
 
 ### workspace\_ids
 
-Description: Workspace IDs keyed by Terrakube workspace name.
+Description: Workspace ids keyed by the fleet-wide Terrakube workspace name
 <!-- END_TF_DOCS -->
 
 ## Run and approve
