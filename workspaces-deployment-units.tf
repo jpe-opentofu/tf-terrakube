@@ -30,6 +30,7 @@ module "deployment_workspaces" {
   source = "./modules/deployment-units"
 
   organization_id          = terrakube_organization.org.id
+  project_id               = terrakube_project.apps.id
   tofu_version             = var.tofu_version
   existing_workspace_names = concat(keys(local.existing_workspace_ids), tolist(local.terrakube_local_workspaces))
   deployment_units         = var.deployment_units

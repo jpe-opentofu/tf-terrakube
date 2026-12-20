@@ -62,6 +62,7 @@ resource "terrakube_workspace_vcs" "unit" {
   folder          = each.value.root
   vcs_id          = var.deployment_vcs_id
   template_id     = terrakube_organization_template.apply[0].id
+  project_id      = var.project_id
   execution_mode  = "remote"
   agent_id        = try(var.executor_agent_ids[var.workspace_agent_keys[each.value.workspace]], null)
   iac_type        = "tofu"

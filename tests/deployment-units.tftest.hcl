@@ -37,6 +37,7 @@ run "scoped_saved_plan" {
   variables {
     deployment_repository    = "https://github.com/jpe-opentofu/tf-homelab-apps.git"
     deployment_approval_team = "TERRAFORM_CLI"
+    project_id               = "apps-project"
     deployment_units = {
       biz_docker = { root = "deployments/biz/docker", workspace = "tf-homelab-apps-biz-docker", stage = 0 }
     }
@@ -60,6 +61,7 @@ run "scoped_saved_plan" {
       terrakube_workspace_vcs.unit["biz_docker"].folder == "deployments/biz/docker" &&
       terrakube_workspace_vcs.unit["biz_docker"].name == "tf-homelab-apps-biz-docker" &&
       terrakube_workspace_vcs.unit["biz_docker"].repository == var.deployment_repository &&
+      terrakube_workspace_vcs.unit["biz_docker"].project_id == var.project_id &&
       terrakube_workspace_vcs.unit["biz_docker"].branch == "main" &&
       terrakube_workspace_vcs.unit["biz_docker"].agent_id == "executor-3-id" &&
       terrakube_workspace_vcs.unit["biz_docker"].iac_type == "tofu" &&
@@ -76,6 +78,7 @@ run "scoped_saved_plan" {
       terrakube_workspace_vcs.unit["catalog_synthetic"].folder == "deployments/synthetic/docker" &&
       terrakube_workspace_vcs.unit["catalog_synthetic"].name == "tf-homelab-apps-synthetic-docker" &&
       terrakube_workspace_vcs.unit["catalog_synthetic"].repository == "https://github.com/jpe-opentofu/tf-homelab-apps-synthetic.git" &&
+      terrakube_workspace_vcs.unit["catalog_synthetic"].project_id == var.project_id &&
       terrakube_workspace_vcs.unit["catalog_synthetic"].agent_id == "executor-3-id" &&
       output.deployment_units["catalog_synthetic"].workspace_id == terrakube_workspace_vcs.unit["catalog_synthetic"].id &&
       contains(keys(output.workspace_ids), "tf-homelab-apps-synthetic-docker")
