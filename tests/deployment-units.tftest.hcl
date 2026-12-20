@@ -95,7 +95,7 @@ run "scoped_saved_plan" {
 }
 
 run "requires_creates_workspace_run_trigger" {
-  command = plan
+  command = apply
 
   module {
     source = "./modules/deployment-units"
@@ -110,18 +110,11 @@ run "requires_creates_workspace_run_trigger" {
     }
   }
 
-  override_resource {
-    target = terrakube_workspace_vcs.unit
-    values = {
-      id = "known-workspace-id"
-    }
-  }
-
   assert {
     condition = (
       length(terrakube_workspace_run_trigger.dependency) == 1 &&
-      terrakube_workspace_run_trigger.dependency["core:app"].source_workspace_id == "known-workspace-id" &&
-      terrakube_workspace_run_trigger.dependency["core:app"].destination_workspace_id == "known-workspace-id" &&
+      terrakube_workspace_run_trigger.dependency["core:app"].source_workspace_id == terrakube_workspace_vcs.unit["core"].id &&
+      terrakube_workspace_run_trigger.dependency["core:app"].destination_workspace_id == terrakube_workspace_vcs.unit["app"].id &&
       terrakube_workspace_run_trigger.dependency["core:app"].enabled
     )
     error_message = "Each declared prerequisite must trigger its dependent workspace after a successful apply."
