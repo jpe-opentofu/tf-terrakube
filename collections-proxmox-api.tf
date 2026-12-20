@@ -1,35 +1,20 @@
-locals {
-  proxmox_cli_workspace_names = toset([
+module "proxmox_workspace_selection" {
+  source = "./modules/proxmox-workspace-selection"
+
+  cli_workspace_names = toset([
     "tofu-proxmox",
     "tofu-proxmox-aws-infra",
     "tofu-proxmox-servarr-config",
   ])
+  deployment_repository = var.deployment_repository
+  deployment_units      = var.deployment_units
+  catalog_areas         = var.catalog_areas
+}
 
-  proxmox_deployment_workspace_names = toset(concat(
-    [
-      for _, unit in var.deployment_units : unit.workspace
-      if(
-        can(regex("(^|/)(tofu-proxmox|tf-proxmox[^/]*)(\\.git)?$", trimspace(var.deployment_repository))) ||
-        can(regex("^(tofu-proxmox|tf-proxmox[^/]*)$", basename(unit.root)))
-      )
-    ],
-    [
-      for _, unit in var.catalog_areas : unit.workspace
-      if(
-        can(regex("(^|/)(tofu-proxmox|tf-proxmox[^/]*)(\\.git)?$", trimspace(unit.tofu_repo))) ||
-        can(regex("^(tofu-proxmox|tf-proxmox[^/]*)$", basename(unit.tofu_root)))
-      )
-    ],
-  ))
-
-  proxmox_workspace_names = setunion(
-    local.proxmox_cli_workspace_names,
-    local.proxmox_deployment_workspace_names,
-  )
-
+locals {
   proxmox_workspace_ids = {
     for name, id in local.workspace_ids : name => id
-    if contains(local.proxmox_workspace_names, name)
+    if contains(module.proxmox_workspace_selection.names, name)
   }
 }
 

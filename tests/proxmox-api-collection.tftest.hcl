@@ -1,74 +1,99 @@
-mock_provider "terrakube" {}
-
-mock_provider "vault" {}
-
-override_data {
-  target = data.vault_generic_secret.github_orgs
-  values = {
-    data_json = "{\"orgs\":[\"JacobPEvans-ai\"]}"
-  }
-}
-
-override_data {
-  target = data.vault_generic_secret.local_workspaces
-  values = {
-    data_json = "{\"workspaces\":[]}"
-  }
-}
-
-override_data {
-  target = data.vault_generic_secret.workspace_variables
-  values = {
-    data_json = "{\"workspaces\":{}}"
-  }
-}
-
-variables {
-  terrakube_endpoint = "https://"
-  openbao_address    = "https://"
-  catalog_areas = {
-    proxmox = {
-      tofu_repo = "jpe-opentofu/tf-proxmox-platform"
-      tofu_root = "deployments/proxmox"
-      workspace = "tf-proxmox-platform"
-    }
-    application = {
-      tofu_repo = "jpe-opentofu/tf-app-platform"
-      tofu_root = "deployments/application"
-      workspace = "tf-app-platform"
-    }
-  }
-}
-
-run "proxmox_api_collection_has_only_proxmox_workspaces" {
+run "selects_cli_and_proxmox_deployment_workspaces" {
   command = plan
 
+  module {
+    source = "./modules/proxmox-workspace-selection"
+  }
+
+  variables {
+    cli_workspace_names = [
+      "tofu-proxmox",
+      "tofu-proxmox-aws-infra",
+      "tofu-proxmox-servarr-config",
+    ]
+    deployment_repository = "https://github.com/jpe-opentofu/tofu-proxmox.git"
+    deployment_units = {
+      proxmox = {
+        root      = "deployments/base"
+        workspace = "tofu-proxmox-base"
+        stage     = 0
+      }
+    }
+    catalog_areas = {
+      proxmox = {
+        tofu_repo = "jpe-opentofu/tf-homelab-apps"
+        tofu_root = "deployments/tf-proxmox-guests-apps"
+        workspace = "tf-proxmox-guests-apps"
+      }
+      github = {
+        tofu_repo = "jpe-opentofu/tofu-github"
+        tofu_root = "deployments/tofu-github"
+        workspace = "tofu-github-catalog"
+      }
+    }
+  }
+
   assert {
-    condition     = terrakube_collection.proxmox_api.name == "proxmox-api"
-    error_message = "The Proxmox API collection must be named proxmox-api."
+    condition = output.names == toset([
+      "tofu-proxmox",
+      "tofu-proxmox-aws-infra",
+      "tofu-proxmox-servarr-config",
+      "tofu-proxmox-base",
+      "tf-proxmox-guests-apps",
+    ])
+    error_message = "Selection must include exactly the three CLI names, the Proxmox repository deployment, and the Proxmox guests catalog workspace."
+  }
+
+  assert {
+    condition     = !contains(output.names, "tofu-github-catalog")
+    error_message = "Catalog areas on tofu-github must not be selected."
+  }
+}
+
+run "excludes_deployment_workspaces_from_another_repository" {
+  command = plan
+
+  module {
+    source = "./modules/proxmox-workspace-selection"
+  }
+
+  variables {
+    cli_workspace_names = [
+      "tofu-proxmox",
+      "tofu-proxmox-aws-infra",
+      "tofu-proxmox-servarr-config",
+    ]
+    deployment_repository = "https://github.com/jpe-opentofu/tofu-github.git"
+    deployment_units = {
+      github = {
+        root      = "deployments/github"
+        workspace = "tofu-github-deployment"
+        stage     = 0
+      }
+    }
+    catalog_areas = {
+      github = {
+        tofu_repo = "jpe-opentofu/tofu-github"
+        tofu_root = "deployments/tofu-github"
+        workspace = "tofu-github-catalog"
+      }
+    }
+  }
+
+  assert {
+    condition = output.names == toset([
+      "tofu-proxmox",
+      "tofu-proxmox-aws-infra",
+      "tofu-proxmox-servarr-config",
+    ])
+    error_message = "A deployment unit from another repository and a tofu-github catalog area must be excluded."
   }
 
   assert {
     condition = (
-      terrakube_collection_item.proxmox_api_plan.key == "TF_CLI_ARGS_plan" &&
-      terrakube_collection_item.proxmox_api_plan.value == "-parallelism=2" &&
-      terrakube_collection_item.proxmox_api_plan.category == "ENV" &&
-      terrakube_collection_item.proxmox_api_plan.sensitive == false &&
-      terrakube_collection_item.proxmox_api_apply.key == "TF_CLI_ARGS_apply" &&
-      terrakube_collection_item.proxmox_api_apply.value == "-parallelism=2" &&
-      terrakube_collection_item.proxmox_api_apply.category == "ENV" &&
-      terrakube_collection_item.proxmox_api_apply.sensitive == false
+      !contains(output.names, "tofu-github-deployment") &&
+      !contains(output.names, "tofu-github-catalog")
     )
-    error_message = "Plan and apply collection items must have the expected key, value, ENV category, and non-sensitive setting."
-  }
-
-  assert {
-    condition = toset(keys(terrakube_collection_reference.proxmox_api)) == toset([
-      "tofu-proxmox",
-      "tofu-proxmox-aws-infra",
-      "tofu-proxmox-servarr-config",
-      "tf-proxmox-platform",
-    ])
-    error_message = "Collection references must include the three Proxmox CLI workspaces and the Proxmox deployment workspace only."
+    error_message = "Non-Proxmox deployment and catalog workspaces must not be selected."
   }
 }
