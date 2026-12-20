@@ -5,13 +5,13 @@ variable "organization_name" {
 }
 
 variable "admin_group" {
-  description = "Admin team slug, qualified by the organization name to match TERRAKUBE_ADMIN_GROUP."
+  description = "Organization-qualified admin team slug matching TERRAKUBE_ADMIN_GROUP."
   type        = string
   default     = "terrakube-admins"
 }
 
 variable "tofu_version" {
-  description = "OpenTofu version every workspace runs (single fleet-wide pin; bump deliberately)."
+  description = "OpenTofu version pinned across all workspaces."
   type        = string
   default     = "1.12.2"
 
@@ -22,7 +22,7 @@ variable "tofu_version" {
 }
 
 variable "terrakube_endpoint" {
-  description = "HTTPS URL of the Terrakube API, supplied at apply time because the real domain is not committed."
+  description = "HTTPS URL of the Terrakube API, supplied at apply time."
   type        = string
 
   validation {
@@ -32,7 +32,7 @@ variable "terrakube_endpoint" {
 }
 
 variable "openbao_address" {
-  description = "Internal HTTPS address of OpenBao, supplied at apply time because the real domain is not committed."
+  description = "Internal HTTPS address of OpenBao, supplied at apply time."
   type        = string
 
   validation {
@@ -42,19 +42,19 @@ variable "openbao_address" {
 }
 
 variable "openbao_workload_audience" {
-  description = "Audience bound by every OpenBao JWT role for Terrakube job identity."
+  description = "Audience for Terrakube job identity in every OpenBao JWT role."
   type        = string
   default     = "openbao.workload.identity"
 }
 
 variable "openbao_workload_auth_path" {
-  description = "OpenBao JWT auth mount path used for login, such as `auth/<path>/login`."
+  description = "OpenBao JWT auth mount path, such as `auth/<path>/login`."
   type        = string
   default     = "terrakube"
 }
 
 variable "desired_state_repo" {
-  description = "Repository whose GitHub Actions OIDC token is trusted; empty disables the team, credential, and template."
+  description = "Repository trusted for GitHub Actions OIDC; empty disables its team, credential, and template."
   type        = string
   default     = ""
 }
@@ -66,13 +66,13 @@ variable "desired_state_ref" {
 }
 
 variable "clerk_workspaces" {
-  description = "Workspaces the clerk team may manage; an empty list disables the team and its template."
+  description = "Workspaces the clerk team manages; empty disables its team and template."
   type        = list(string)
   default     = []
 }
 
 variable "deployment_units" {
-  description = "Deployment units keyed by selector. Defaults to the Biz Docker workspace; validated by the deployment-units module."
+  description = "Deployment units keyed by selector; defaults to Biz Docker and is validated by its module."
   type = map(object({
     root      = string
     workspace = string
@@ -90,7 +90,7 @@ variable "deployment_units" {
 }
 
 variable "catalog_areas" {
-  description = "Catalog-backed area workspace mappings. Additional entries create deployment workspaces and supply data for all, area, and app scope selection."
+  description = "Catalog area workspace mappings; extra entries create deployment workspaces and supply all, area, and app selectors."
   type = map(object({
     tofu_repo = string
     tofu_root = string
@@ -113,19 +113,19 @@ variable "deployment_branch" {
 }
 
 variable "deployment_vcs_id" {
-  description = "Existing Terrakube VCS connection ID for deployment units, when required."
+  description = "Terrakube VCS connection ID for deployment units, if required."
   type        = string
   default     = null
 }
 
 variable "deployment_approval_team" {
-  description = "Existing approval team authorized to release saved deployment plans."
+  description = "Approval team authorized to release saved plans."
   type        = string
   default     = "TERRAFORM_CLI"
 }
 
 variable "workspace_variables" {
-  description = "Non-secret variables per workspace for deployment and CLI workspaces; private values come from OpenBao."
+  description = "Non-secret deployment and CLI workspace variables; private values come from OpenBao."
   type = map(map(object({
     value       = string
     hcl         = optional(bool, false)

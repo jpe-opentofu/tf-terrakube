@@ -155,13 +155,13 @@ The following input variables are required:
 
 ### openbao\_address
 
-Description: Internal HTTPS address of OpenBao, supplied at apply time because the real domain is not committed.
+Description: Internal HTTPS address of OpenBao, supplied at apply time.
 
 Type: `string`
 
 ### terrakube\_endpoint
 
-Description: HTTPS URL of the Terrakube API, supplied at apply time because the real domain is not committed.
+Description: HTTPS URL of the Terrakube API, supplied at apply time.
 
 Type: `string`
 
@@ -171,7 +171,7 @@ The following input variables are optional (have default values):
 
 ### admin\_group
 
-Description: Admin team slug, qualified by the organization name to match TERRAKUBE\_ADMIN\_GROUP.
+Description: Organization-qualified admin team slug matching TERRAKUBE\_ADMIN\_GROUP.
 
 Type: `string`
 
@@ -179,7 +179,7 @@ Default: `"terrakube-admins"`
 
 ### catalog\_areas
 
-Description: Catalog-backed area workspace mappings. Additional entries create deployment workspaces and supply data for all, area, and app scope selection.
+Description: Catalog area workspace mappings; extra entries create deployment workspaces and supply all, area, and app selectors.
 
 Type:
 
@@ -195,7 +195,7 @@ Default: `{}`
 
 ### clerk\_workspaces
 
-Description: Workspaces the clerk team may manage; an empty list disables the team and its template.
+Description: Workspaces the clerk team manages; empty disables its team and template.
 
 Type: `list(string)`
 
@@ -203,7 +203,7 @@ Default: `[]`
 
 ### deployment\_approval\_team
 
-Description: Existing approval team authorized to release saved deployment plans.
+Description: Approval team authorized to release saved plans.
 
 Type: `string`
 
@@ -227,7 +227,7 @@ Default: `"https://github.com/jpe-opentofu/tf-homelab-apps.git"`
 
 ### deployment\_units
 
-Description: Deployment units keyed by selector. Defaults to the Biz Docker workspace; validated by the deployment-units module.
+Description: Deployment units keyed by selector; defaults to Biz Docker and is validated by its module.
 
 Type:
 
@@ -254,7 +254,7 @@ Default:
 
 ### deployment\_vcs\_id
 
-Description: Existing Terrakube VCS connection ID for deployment units, when required.
+Description: Terrakube VCS connection ID for deployment units, if required.
 
 Type: `string`
 
@@ -270,7 +270,7 @@ Default: `"refs/heads/main"`
 
 ### desired\_state\_repo
 
-Description: Repository whose GitHub Actions OIDC token is trusted; empty disables the team, credential, and template.
+Description: Repository trusted for GitHub Actions OIDC; empty disables its team, credential, and template.
 
 Type: `string`
 
@@ -278,7 +278,7 @@ Default: `""`
 
 ### openbao\_workload\_audience
 
-Description: Audience bound by every OpenBao JWT role for Terrakube job identity.
+Description: Audience for Terrakube job identity in every OpenBao JWT role.
 
 Type: `string`
 
@@ -286,7 +286,7 @@ Default: `"openbao.workload.identity"`
 
 ### openbao\_workload\_auth\_path
 
-Description: OpenBao JWT auth mount path used for login, such as `auth/<path>/login`.
+Description: OpenBao JWT auth mount path, such as `auth/<path>/login`.
 
 Type: `string`
 
@@ -302,7 +302,7 @@ Default: `"dryvist"`
 
 ### tofu\_version
 
-Description: OpenTofu version every workspace runs (single fleet-wide pin; bump deliberately).
+Description: OpenTofu version pinned across all workspaces.
 
 Type: `string`
 
@@ -310,7 +310,7 @@ Default: `"1.12.2"`
 
 ### workspace\_variables
 
-Description: Non-secret variables per workspace for deployment and CLI workspaces; private values come from OpenBao.
+Description: Non-secret deployment and CLI workspace variables; private values come from OpenBao.
 
 Type:
 
@@ -330,7 +330,7 @@ The following outputs are exported:
 
 ### clerk\_plan\_apply\_template\_id
 
-Description: Job template id for the clerk-approved plan and apply workflow
+Description: Clerk-approved plan and apply job template ID.
 
 ### clerk\_team\_name
 
@@ -338,7 +338,7 @@ Description: Org-qualified name of the clerk team
 
 ### deployment\_apply\_template\_id
 
-Description: Template ID for deployment-unit API consumers.
+Description: Deployment-unit API template ID.
 
 ### deployment\_apply\_template\_name
 
@@ -346,11 +346,11 @@ Description: Template name for the official Terrakube action TEMPLATE input.
 
 ### deployment\_unit\_workspaces
 
-Description: Deployment-unit mapping with workspace IDs.
+Description: Deployment-unit workspace mapping.
 
 ### desired\_state\_apply\_template\_id
 
-Description: Job template id for the desired-state gated apply workflow input
+Description: Desired-state gated apply job template ID.
 
 ### organization\_id
 
@@ -362,7 +362,7 @@ Description: Workspace id for the tofu-github consumer
 
 ### workspace\_ids
 
-Description: Workspace ids keyed by the fleet-wide Terrakube workspace name
+Description: Workspace IDs keyed by Terrakube workspace name.
 <!-- END_TF_DOCS -->
 
 ## Run and approve
