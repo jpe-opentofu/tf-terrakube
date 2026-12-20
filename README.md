@@ -373,7 +373,8 @@ The existing workspace tests plan an empty fixture module and read this stack's 
 on an ephemeral secret read that mock providers cannot serve. They check that every workspace runs OpenTofu at
 `var.tofu_version` and that each workspace's OpenBao role follows its name, without reading secrets or contacting Terrakube.
 
-Deployment-unit tests use a mocked Terrakube provider to cover defaults, workspace wiring, saved-plan approval, and rejected mappings. They validate configuration, not live runs or applied infrastructure.
+Deployment-unit tests use a mocked Terrakube provider to cover defaults, workspace wiring, saved-plan approval, and rejected
+mappings. They validate configuration, not live runs or applied infrastructure.
 
 CLI workspace variable tests check input routing and reserved names.
 
