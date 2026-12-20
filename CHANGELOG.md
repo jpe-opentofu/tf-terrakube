@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.9.0...v0.10.0) (2026-12-20)
+
+
+### Features
+
+* add guarded run templates and drift schedules ([#23](https://github.com/jpe-opentofu/tf-terrakube/issues/23)) ([068c30e](https://github.com/jpe-opentofu/tf-terrakube/commit/068c30e5becc19792b8af2c12e338808b0ea1126))
+* wire deployment unit workspace dependencies ([#24](https://github.com/jpe-opentofu/tf-terrakube/issues/24)) ([e4a0013](https://github.com/jpe-opentofu/tf-terrakube/commit/e4a0013e3ca78e8058baf9eb3ee0637c2fc25ee0))
+
 ## [0.9.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.8.0...v0.9.0) (2026-12-20)
 
 
