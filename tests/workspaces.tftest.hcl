@@ -47,8 +47,28 @@ run "deployment_workspaces_join_shared_openbao_identity_variables" {
       )) && length(regexall(
       "for_each\\s*=\\s*local\\.workspace_ids",
       file("${path.module}/../../../workspaces-openbao.tf")
-    )) == 5
-    error_message = "Deployment workspace IDs must merge into the fleet map used by every shared OpenBao identity variable."
+    )) == 1
+    error_message = "Deployment workspace IDs must merge into the fleet map used by the workspace-specific OpenBao role."
+  }
+}
+
+run "shared_openbao_settings_use_one_collection" {
+  command = plan
+
+  module {
+    source = "./tests/fixtures/noop"
+  }
+
+  assert {
+    condition = (
+      length(regexall("resource\\s+\"terrakube_collection_item\"", file("${path.module}/../../../collections-openbao.tf"))) == 4 &&
+      can(regex("key\\s*=\\s*\"ENABLE_DYNAMIC_CREDENTIALS_VAULT\"", file("${path.module}/../../../collections-openbao.tf"))) &&
+      can(regex("key\\s*=\\s*\"WORKLOAD_IDENTITY_VAULT_AUDIENCE\"", file("${path.module}/../../../collections-openbao.tf"))) &&
+      can(regex("key\\s*=\\s*\"VAULT_ADDR\"", file("${path.module}/../../../collections-openbao.tf"))) &&
+      can(regex("key\\s*=\\s*\"WORKLOAD_IDENTITY_VAULT_AUTH_PATH\"", file("${path.module}/../../../collections-openbao.tf"))) &&
+      can(regex("for_each\\s*=\\s*local\\.workspace_ids", file("${path.module}/../../../collections-openbao.tf")))
+    )
+    error_message = "Shared non-secret OpenBao settings must be collection items referenced by every workspace."
   }
 }
 
