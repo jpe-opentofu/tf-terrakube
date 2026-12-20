@@ -6,11 +6,15 @@ resource "terrakube_workspace_variable" "openbao_role" {
   organization_id = terrakube_organization.org.id
   workspace_id    = each.value
   key             = "WORKLOAD_IDENTITY_VAULT_ROLE"
-  value           = startswith(each.key, "tofu-github-") ? "terrakube-tofu-github" : "terrakube-${each.key}"
-  description     = "Least-privilege OpenBao JWT role for this workspace"
-  category        = "ENV"
-  sensitive       = false
-  hcl             = false
+  value = (
+    each.key == "tofu-github-jpe-cribl-packs" ? "terrakube-tofu-github-jpe-cribl-packs" :
+    startswith(each.key, "tofu-github-") ? "terrakube-tofu-github" :
+    "terrakube-${each.key}"
+  )
+  description = "Least-privilege OpenBao JWT role for this workspace"
+  category    = "ENV"
+  sensitive   = false
+  hcl         = false
 }
 
 # The semaphore workspace's root module takes openbao_address as a TERRAFORM
