@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.10.0...v0.11.0) (2026-12-20)
+
+
+### Features
+
+* share OpenBao settings through a variable collection ([#22](https://github.com/jpe-opentofu/tf-terrakube/issues/22)) ([34c4ef2](https://github.com/jpe-opentofu/tf-terrakube/commit/34c4ef22519c6b1466a3aaf750c768e15eeaca1a))
+
 ## [0.10.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.9.0...v0.10.0) (2026-12-20)
 
 
