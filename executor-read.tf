@@ -5,24 +5,32 @@ resource "terrakube_team" "executor_read" {
   role            = "read"
 }
 
-# Terrakube team tokens use minute precision; one minute is the shortest
-# duration supported by the provider resource.
+# Rotate on the first apply after 25 days, before the 30-day token expires.
+resource "time_rotating" "executor_read" {
+  rotation_days = 25
+}
+
 resource "terrakube_team_token" "executor_read" {
   description = "Read-only delegated executor token"
   team_name   = terrakube_team.executor_read.name
-  days        = 0
+  days        = 30
   hours       = 0
-  minutes     = 1
+  minutes     = 0
+
+  lifecycle {
+    replace_triggered_by = [time_rotating.executor_read]
+  }
 }
 
-# Store the token alongside the main Terrakube token under its read-only path.
+# Store the token in the platform zone under its read-only path.
 resource "vault_kv_secret_v2" "executor_read_token" {
-  mount = "secret"
-  name  = "platform/terrakube/main/ro"
+  mount = "platform"
+  name  = "terrakube/main/ro"
 
   data_json_wo = sensitive(jsonencode({
-    TERRAKUBE_TOKEN = terrakube_team_token.executor_read.value
+    token = terrakube_team_token.executor_read.value
   }))
 
-  data_json_wo_version = 1
+  # Write-only values need a version change to publish each rotated token.
+  data_json_wo_version = time_rotating.executor_read.unix
 }
