@@ -127,6 +127,12 @@ Source: ./modules/executor-agent-selection
 
 Version:
 
+### organization\_templates
+
+Source: ./modules/organization-templates
+
+Version:
+
 ### proxmox\_workspace\_selection
 
 Source: ./modules/proxmox-workspace-selection
