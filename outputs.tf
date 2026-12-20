@@ -9,12 +9,12 @@ output "tofu_github_workspace_id" {
 }
 
 output "workspace_ids" {
-  description = "Workspace IDs keyed by Terrakube workspace name."
+  description = "Workspace ids keyed by the fleet-wide Terrakube workspace name"
   value       = local.workspace_ids
 }
 
 output "desired_state_apply_template_id" {
-  description = "Desired-state gated apply job template ID."
+  description = "Job template id for the desired-state gated apply workflow input"
   value       = try(terrakube_organization_template.this["desired_state_apply"].id, null)
 }
 
@@ -24,12 +24,12 @@ output "clerk_team_name" {
 }
 
 output "clerk_plan_apply_template_id" {
-  description = "Clerk-approved plan and apply job template ID."
+  description = "Job template id for the clerk-approved plan and apply workflow"
   value       = try(terrakube_organization_template.this["clerk_plan_apply"].id, null)
 }
 
 output "deployment_unit_workspaces" {
-  description = "Deployment-unit workspace mapping."
+  description = "Deployment-unit mapping with workspace IDs."
   value       = module.deployment_workspaces.deployment_units
 }
 
@@ -39,6 +39,6 @@ output "deployment_apply_template_name" {
 }
 
 output "deployment_apply_template_id" {
-  description = "Deployment-unit API template ID."
+  description = "Template ID for deployment-unit API consumers."
   value       = module.deployment_workspaces.apply_template_id
 }
