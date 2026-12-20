@@ -123,6 +123,12 @@ Source: ./modules/deployment-units
 
 Version:
 
+### proxmox\_workspace\_selection
+
+Source: ./modules/proxmox-workspace-selection
+
+Version:
+
 ## Resources
 
 The following resources are used by this module:
