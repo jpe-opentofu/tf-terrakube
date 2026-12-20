@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.11.0...v0.12.0) (2026-12-20)
+
+
+### Features
+
+* **projects:** group Terrakube workspaces into projects ([#21](https://github.com/jpe-opentofu/tf-terrakube/issues/21)) ([3777034](https://github.com/jpe-opentofu/tf-terrakube/commit/37770345bb180200796cac14585f5c9227440bd5))
+
 ## [0.11.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.10.0...v0.11.0) (2026-12-20)
 
 
