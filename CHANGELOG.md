@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.7.0...v0.8.0) (2026-12-20)
+
+
+### Features
+
+* run Proxmox workspaces at parallelism 2 ([#17](https://github.com/jpe-opentofu/tf-terrakube/issues/17)) ([83f77b6](https://github.com/jpe-opentofu/tf-terrakube/commit/83f77b626f4629b7d8258f666db3943989ff3451))
+
 ## [0.7.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.6.0...v0.7.0) (2026-12-19)
 
 
