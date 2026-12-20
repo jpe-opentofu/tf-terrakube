@@ -25,6 +25,13 @@ override_data {
 run "root_templates_and_drift_schedules_are_defined" {
   command = plan
 
+  plan_options {
+    target = [
+      terrakube_organization_template.this,
+      terrakube_workspace_schedule.drift,
+    ]
+  }
+
   variables {
     terrakube_endpoint = "https://terrakube.example.invalid"
     openbao_address    = "https://openbao.example.invalid"
