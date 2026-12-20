@@ -21,6 +21,58 @@ locals {
       EOF
       )
     }
+    plan_pr = {
+      name        = "plan-pr"
+      description = "Running Terraform plan for a pull request"
+      content     = <<-EOF
+        flow:
+          - type: "terraformPlan"
+            name: "Plan"
+            step: 100
+      EOF
+    }
+    apply_no_destroy = {
+      name        = "apply-no-destroy"
+      description = "Plan, reject delete actions, then apply the saved plan"
+      content     = <<-EOF
+        flow:
+          - type: "terraformPlan"
+            name: "Plan"
+            step: 100
+          - type: "customScripts"
+            name: "Reject delete actions"
+            step: 150
+            commands:
+              - runtime: "BASH"
+                priority: 100
+                after: true
+                script: |
+                  set -euo pipefail
+                  cd "$workingDirectory"
+                  if ! tofu show -json terraformLibrary.tfPlan | jq -e '[.resource_changes[]?.change.actions[]? | select(. == "delete")] | length == 0' >/dev/null; then
+                    echo "Plan contains a delete action; apply is blocked."
+                    exit 1
+                  fi
+                  echo "Plan contains no delete actions."
+          - type: "approval"
+            name: "Approve Apply"
+            step: 175
+            team: "TERRAFORM_CLI"
+          - type: "terraformApply"
+            name: "Apply"
+            step: 200
+      EOF
+    }
+    drift = {
+      name        = "drift"
+      description = "Running a scheduled Terraform plan for drift detection"
+      content     = <<-EOF
+        flow:
+          - type: "terraformPlan"
+            name: "Plan"
+            step: 100
+      EOF
+    }
     plan_and_apply = {
       name        = "Plan and apply"
       description = "Running Terraform plan and apply"
@@ -184,6 +236,14 @@ resource "terrakube_organization_template" "this" {
       error_message = "Every terraformApply/terraformDestroy step in this template's flow must be immediately preceded by an approval step."
     }
   }
+}
+
+resource "terrakube_workspace_schedule" "drift" {
+  for_each = local.workspace_ids
+
+  workspace_id = each.value
+  template_id  = terrakube_organization_template.this["drift"].id
+  schedule     = "0 17 5 ? * MON *"
 }
 
 import {

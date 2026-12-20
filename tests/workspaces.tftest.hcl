@@ -70,3 +70,24 @@ run "cli_workspace_variables_are_removed_before_deployment_module_input" {
     error_message = "Only explicitly mapped CLI workspaces receive their variables, and deployment-units gets the filtered map."
   }
 }
+
+run "run_templates_and_drift_schedules_are_defined" {
+  command = plan
+
+  module {
+    source = "./tests/fixtures/noop"
+  }
+
+  assert {
+    condition = (
+      strcontains(file("${path.module}/../../../templates.tf"), "plan_pr = {") &&
+      strcontains(file("${path.module}/../../../templates.tf"), "apply_no_destroy = {") &&
+      strcontains(file("${path.module}/../../../templates.tf"), "drift = {") &&
+      strcontains(file("${path.module}/../../../templates.tf"), "tofu show -json terraformLibrary.tfPlan") &&
+      strcontains(file("${path.module}/../../../templates.tf"), "select(. == \"delete\")") &&
+      strcontains(file("${path.module}/../../../templates.tf"), "resource \"terrakube_workspace_schedule\" \"drift\"") &&
+      strcontains(file("${path.module}/../../../templates.tf"), "schedule     = \"0 17 5 ? * MON *\"")
+    )
+    error_message = "Plan-only templates, the no-delete guard, and weekly drift schedules must be present."
+  }
+}
