@@ -74,11 +74,27 @@ resource "terrakube_workspace_vcs" "unit" {
 
 locals {
   unit_key_by_workspace = { for key, unit in local.deployment_units : unit.workspace => key }
+  dependency_edges = merge({}, [
+    for destination_key, unit in local.deployment_units : {
+      for source_key in unit.requires : "${source_key}__${destination_key}" => {
+        source_key      = source_key
+        destination_key = destination_key
+      }
+    }
+  ]...)
   workspace_variables = merge({}, [
     for workspace, inputs in var.workspace_variables : {
       for name, input in inputs : "${workspace}:${name}" => merge(input, { workspace = workspace, name = name })
     }
   ]...)
+}
+
+resource "terrakube_workspace_run_trigger" "dependency" {
+  for_each = local.dependency_edges
+
+  source_workspace_id      = terrakube_workspace_vcs.unit[each.value.source_key].id
+  destination_workspace_id = terrakube_workspace_vcs.unit[each.value.destination_key].id
+  enabled                  = true
 }
 
 resource "terrakube_workspace_variable" "unit" {

@@ -94,6 +94,33 @@ run "scoped_saved_plan" {
   }
 }
 
+run "requires_creates_workspace_run_trigger" {
+  command = plan
+
+  module {
+    source = "./modules/deployment-units"
+  }
+
+  variables {
+    deployment_repository    = "https://github.com/example/deployments.git"
+    deployment_approval_team = "TERRAFORM_CLI"
+    deployment_units = {
+      core = { root = "deployments/core", workspace = "core-workspace", stage = 0 }
+      app  = { root = "deployments/app", workspace = "app-workspace", stage = 1, requires = ["core"] }
+    }
+  }
+
+  assert {
+    condition = (
+      length(terrakube_workspace_run_trigger.dependency) == 1 &&
+      terrakube_workspace_run_trigger.dependency["core__app"].source_workspace_id == terrakube_workspace_vcs.unit["core"].id &&
+      terrakube_workspace_run_trigger.dependency["core__app"].destination_workspace_id == terrakube_workspace_vcs.unit["app"].id &&
+      terrakube_workspace_run_trigger.dependency["core__app"].enabled
+    )
+    error_message = "Each declared prerequisite must trigger its dependent workspace after a successful apply."
+  }
+}
+
 run "proxmox_workspace_uses_executor_one" {
   command = plan
 
