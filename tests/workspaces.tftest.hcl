@@ -47,8 +47,24 @@ run "deployment_workspaces_join_shared_openbao_identity_variables" {
       )) && length(regexall(
       "for_each\\s*=\\s*local\\.workspace_ids",
       file("${path.module}/../../../workspaces-openbao.tf")
-    )) == 5
-    error_message = "Deployment workspace IDs must merge into the fleet map used by every shared OpenBao identity variable."
+    )) == 1
+    error_message = "Deployment workspace IDs must merge into the fleet map used by the workspace-specific OpenBao role."
+  }
+}
+
+run "openbao_collection_receives_the_full_workspace_id_map" {
+  command = plan
+
+  module {
+    source = "./tests/fixtures/noop"
+  }
+
+  assert {
+    condition = can(regex(
+      "module\\s+\\\"variable_collection_openbao\\\"\\s*\\{[^}]*workspace_ids\\s*=\\s*local\\.workspace_ids",
+      file("${path.module}/../../../collections-openbao.tf")
+    ))
+    error_message = "The OpenBao collection module must receive the full local.workspace_ids map."
   }
 }
 
