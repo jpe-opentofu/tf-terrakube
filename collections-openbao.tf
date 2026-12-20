@@ -39,6 +39,9 @@ resource "terrakube_collection_item" "openbao_address" {
   hcl             = false
 }
 
+# Terrakube defaults the login mount to auth/jwt/login; the OpenBao JWT method
+# is mounted at 'terrakube', so every workspace must override the path or the
+# token exchange 404s and the run gets no VAULT_TOKEN.
 resource "terrakube_collection_item" "openbao_auth_path" {
   organization_id = terrakube_organization.org.id
   collection_id   = terrakube_collection.openbao.id

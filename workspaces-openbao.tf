@@ -13,9 +13,6 @@ resource "terrakube_workspace_variable" "openbao_role" {
   hcl             = false
 }
 
-# Terrakube defaults the login mount to auth/jwt/login; the OpenBao JWT method
-# is mounted at 'terrakube', so every workspace must override the path or the
-# token exchange 404s and the run gets no VAULT_TOKEN.
 # The semaphore workspace's root module takes openbao_address as a TERRAFORM
 # variable and derives every endpoint from it. Terrakube does not forward a CLI
 # -var or a local TF_VAR_* to a remote run, so the value must exist on the
