@@ -127,21 +127,15 @@ Source: ./modules/executor-agent-selection
 
 Version:
 
-### openbao\_collection
-
-Source: ./modules/openbao-collection
-
-Version:
-
-### organization\_templates
-
-Source: ./modules/organization-templates
-
-Version:
-
 ### proxmox\_workspace\_selection
 
 Source: ./modules/proxmox-workspace-selection
+
+Version:
+
+### variable\_collection\_openbao
+
+Source: ./modules/openbao-collection
 
 Version:
 

@@ -1,5 +1,5 @@
 # These non-secret OpenBao settings are identical for every Terrakube workspace.
-module "openbao_collection" {
+module "variable_collection_openbao" {
   source = "./modules/openbao-collection"
 
   organization_id            = terrakube_organization.org.id
