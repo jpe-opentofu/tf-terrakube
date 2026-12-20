@@ -12,7 +12,7 @@ locals {
     "tofu-unifi",
   ])
 
-  workspace_names              = setunion(
+  workspace_names = setunion(
     local.existing_cli_workspace_names,
     module.proxmox_workspace_selection.names,
     toset([for org in local.tofu_github_orgs : "tofu-github-${org}"]),
@@ -20,16 +20,16 @@ locals {
     local.deployment_workspace_names,
   )
 
-  deployment_workspace_names   = setunion(
+  deployment_workspace_names = setunion(
     toset([for _, unit in var.deployment_units : unit.workspace]),
     toset([for _, unit in var.catalog_areas : unit.workspace]),
   )
 
-  managed_workspace_names      = local.workspace_names
+  managed_workspace_names = local.workspace_names
 
   # Static cloud/SaaS workspaces and name families route separately; all other
   # managed workspaces use the platform, network, and apps executor.
-  cloud_saas_workspace_names   = toset([
+  cloud_saas_workspace_names = toset([
     for name in local.managed_workspace_names : name
     if contains(toset([
       "github-org-secrets",
@@ -37,7 +37,7 @@ locals {
       "tf-cloudflare",
       "tofu-aws-production",
       "tofu-runs-on",
-    ]), name) || anytrue([
+      ]), name) || anytrue([
       for prefix in [
         "tofu-github",
         "github-",
@@ -55,7 +55,7 @@ locals {
         "runs-on-",
         "tofu-runs-on",
       ] : startswith(name, prefix)
-    ]) || anytrue([
+      ]) || anytrue([
       for pattern in [
         "^tofu-aws-",
         "^tofu-cloud-",
@@ -66,7 +66,7 @@ locals {
     ])
   ])
 
-  workspace_agent_key_by_name  = module.executor_agent_selection.workspace_agent_key_by_name
+  workspace_agent_key_by_name = module.executor_agent_selection.workspace_agent_key_by_name
 }
 
 module "executor_agent_selection" {
