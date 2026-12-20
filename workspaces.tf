@@ -93,6 +93,17 @@ resource "terrakube_workspace_cli" "tofu_github_org" {
   iac_version     = var.tofu_version
 }
 
+resource "terrakube_workspace_cli" "tofu_github_jpe_cribl_packs" {
+  organization_id = terrakube_organization.org.id
+  project_id      = terrakube_project.github.id
+  name            = "tofu-github-jpe-cribl-packs"
+  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name["tofu-github-jpe-cribl-packs"]].id
+  description     = "Create-only GitHub pack repositories in the jpe-cribl organization"
+  execution_mode  = "remote"
+  iac_type        = "tofu"
+  iac_version     = var.tofu_version
+}
+
 # Self-hosting workspace: this directory's own state migrates here once the
 # instance is healthy (see providers.tf bootstrap note).
 resource "terrakube_workspace_cli" "iac_platform" {
@@ -217,6 +228,7 @@ locals {
     iac-platform                = terrakube_workspace_cli.iac_platform.id
     iac-platform-semaphore      = terrakube_workspace_cli.iac_platform_semaphore.id
     tofu-github                 = terrakube_workspace_cli.tofu_github.id
+    tofu-github-jpe-cribl-packs = terrakube_workspace_cli.tofu_github_jpe_cribl_packs.id
     slack-apps                  = terrakube_workspace_cli.slack_apps.id
     github-org-secrets          = terrakube_workspace_cli.github_org_secrets.id
     tofu-unifi                  = terrakube_workspace_cli.tofu_unifi.id
