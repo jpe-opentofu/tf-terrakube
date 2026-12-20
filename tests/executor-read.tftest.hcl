@@ -49,7 +49,7 @@ run "executor_team_is_read_only_and_token_is_stored_write_only" {
   }
 
   assert {
-    condition = !strcontains(file("${path.module}/../../../outputs.tf"), "executor_read")
+    condition     = !strcontains(file("${path.module}/../../../outputs.tf"), "executor_read")
     error_message = "The generated team token must not be exposed as a root output."
   }
 }
