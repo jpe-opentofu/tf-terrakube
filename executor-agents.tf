@@ -1,12 +1,4 @@
 locals {
-  # Keep the Proxmox CLI and deployment selection aligned with the collection
-  # selector so every workspace sharing the Proxmox API uses one executor.
-  executor_proxmox_cli_workspace_names = toset([
-    "tofu-proxmox",
-    "tofu-proxmox-aws-infra",
-    "tofu-proxmox-servarr-config",
-  ])
-
   existing_cli_workspace_names = toset([
     "github-org-secrets",
     "iac-platform",
@@ -22,7 +14,7 @@ locals {
 
   workspace_names = setunion(
     local.existing_cli_workspace_names,
-    local.proxmox_cli_workspace_names,
+    module.proxmox_workspace_selection.names,
     toset([for org in local.tofu_github_orgs : "tofu-github-${org}"]),
     local.terrakube_local_workspaces,
     local.deployment_workspace_names,
@@ -31,28 +23,6 @@ locals {
   deployment_workspace_names = setunion(
     toset([for _, unit in var.deployment_units : unit.workspace]),
     toset([for _, unit in var.catalog_areas : unit.workspace]),
-  )
-
-  executor_proxmox_deployment_workspace_names = toset(concat(
-    [
-      for _, unit in var.deployment_units : unit.workspace
-      if(
-        can(regex("(^|/)(tofu-proxmox|tf-proxmox[^/]*)(\\.git)?$", trimspace(var.deployment_repository))) ||
-        can(regex("^(tofu-proxmox|tf-proxmox[^/]*)$", basename(unit.root)))
-      )
-    ],
-    [
-      for _, unit in var.catalog_areas : unit.workspace
-      if(
-        can(regex("(^|/)(tofu-proxmox|tf-proxmox[^/]*)(\\.git)?$", trimspace(unit.tofu_repo))) ||
-        can(regex("^(tofu-proxmox|tf-proxmox[^/]*)$", basename(unit.tofu_root)))
-      )
-    ],
-  ))
-
-  executor_proxmox_workspace_names = setunion(
-    local.executor_proxmox_cli_workspace_names,
-    local.executor_proxmox_deployment_workspace_names,
   )
 
   managed_workspace_names = local.workspace_names
@@ -96,13 +66,15 @@ locals {
     ])
   ])
 
-  workspace_agent_key_by_name = {
-    for name in local.managed_workspace_names : name => (
-      contains(local.executor_proxmox_workspace_names, name) ? "executor-1" :
-      contains(local.cloud_saas_workspace_names, name) ? "executor-2" :
-      "executor-3"
-    )
-  }
+  workspace_agent_key_by_name = module.executor_agent_selection.workspace_agent_key_by_name
+}
+
+module "executor_agent_selection" {
+  source = "./modules/executor-agent-selection"
+
+  managed_workspace_names   = local.managed_workspace_names
+  proxmox_workspace_names   = module.proxmox_workspace_selection.names
+  cloud_saas_workspace_names = local.cloud_saas_workspace_names
 }
 
 # Terrakube appends /api/v1/terraform-rs to each stored agent base URL.
