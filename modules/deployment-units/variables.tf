@@ -49,6 +49,18 @@ variable "deployment_units" {
     condition = alltrue([
       for key, unit in var.deployment_units : alltrue([
         for dependency in unit.requires :
+        contains(keys(var.deployment_units), dependency) &&
+        dependency != key &&
+        !try(contains(var.deployment_units[dependency].requires, key), false)
+      ])
+    ])
+    error_message = "Every prerequisite must name a different existing unit, and dependency pairs must not form a cycle."
+  }
+
+  validation {
+    condition = alltrue([
+      for key, unit in var.deployment_units : alltrue([
+        for dependency in unit.requires :
         unit.stage == 1 && try(var.deployment_units[dependency].stage == 0, false)
       ])
     ])

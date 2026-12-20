@@ -76,7 +76,7 @@ locals {
   unit_key_by_workspace = { for key, unit in local.deployment_units : unit.workspace => key }
   dependency_edges = merge({}, [
     for destination_key, unit in local.deployment_units : {
-      for source_key in unit.requires : "${source_key}__${destination_key}" => {
+      for source_key in unit.requires : "${source_key}:${destination_key}" => {
         source_key      = source_key
         destination_key = destination_key
       }

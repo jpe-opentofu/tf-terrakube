@@ -110,12 +110,19 @@ run "requires_creates_workspace_run_trigger" {
     }
   }
 
+  override_resource {
+    target = terrakube_workspace_vcs.unit
+    values = {
+      id = "known-workspace-id"
+    }
+  }
+
   assert {
     condition = (
       length(terrakube_workspace_run_trigger.dependency) == 1 &&
-      terrakube_workspace_run_trigger.dependency["core__app"].source_workspace_id == terrakube_workspace_vcs.unit["core"].id &&
-      terrakube_workspace_run_trigger.dependency["core__app"].destination_workspace_id == terrakube_workspace_vcs.unit["app"].id &&
-      terrakube_workspace_run_trigger.dependency["core__app"].enabled
+      terrakube_workspace_run_trigger.dependency["core:app"].source_workspace_id == "known-workspace-id" &&
+      terrakube_workspace_run_trigger.dependency["core:app"].destination_workspace_id == "known-workspace-id" &&
+      terrakube_workspace_run_trigger.dependency["core:app"].enabled
     )
     error_message = "Each declared prerequisite must trigger its dependent workspace after a successful apply."
   }
@@ -199,7 +206,7 @@ run "reject_existing_workspace" {
   expect_failures = [var.deployment_units]
 }
 
-run "reject_unknown_dependency" {
+run "reject_missing_dependency" {
   command = plan
   module {
     source = "./modules/deployment-units"
@@ -209,6 +216,37 @@ run "reject_unknown_dependency" {
     deployment_approval_team = "github-actions-apply"
     deployment_units = {
       invalid = { root = "deployments/first", workspace = "apps-first", stage = 1, requires = ["missing"] }
+    }
+  }
+  expect_failures = [var.deployment_units]
+}
+
+run "reject_self_dependency" {
+  command = plan
+  module {
+    source = "./modules/deployment-units"
+  }
+  variables {
+    deployment_repository    = "https://github.com/example/apps.git"
+    deployment_approval_team = "github-actions-apply"
+    deployment_units = {
+      self = { root = "deployments/self", workspace = "apps-self", stage = 1, requires = ["self"] }
+    }
+  }
+  expect_failures = [var.deployment_units]
+}
+
+run "reject_mutual_dependency" {
+  command = plan
+  module {
+    source = "./modules/deployment-units"
+  }
+  variables {
+    deployment_repository    = "https://github.com/example/apps.git"
+    deployment_approval_team = "github-actions-apply"
+    deployment_units = {
+      first  = { root = "deployments/first", workspace = "apps-first", stage = 1, requires = ["second"] }
+      second = { root = "deployments/second", workspace = "apps-second", stage = 1, requires = ["first"] }
     }
   }
   expect_failures = [var.deployment_units]
