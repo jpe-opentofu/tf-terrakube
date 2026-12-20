@@ -1,5 +1,4 @@
 mock_provider "terrakube" {}
-mock_provider "vault" {}
 
 run "shared_openbao_settings_use_one_collection" {
   command = plan
