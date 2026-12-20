@@ -35,3 +35,26 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Check workspace names
         run: bash scripts/check-terrakube-workspace-names.sh
+      - name: Check the apply-no-destroy guard
+        run: |
+          set -euo pipefail
+          fixtures=(create-only.json update-only.json delete.json replace.json)
+          expected_statuses=(0 0 1 1)
+          for index in "${!fixtures[@]}"; do
+            fixture="tests/fixtures/plan-json/${fixtures[$index]}"
+            expected="${expected_statuses[$index]}"
+            actual=0
+            if bash templates/scripts/plan-has-no-deletes.sh < "$fixture"; then
+              actual=0
+            else
+              actual=$?
+            fi
+            if [[ "$actual" -ne "$expected" ]]; then
+              echo "${fixtures[$index]} returned $actual; expected $expected"
+              exit 1
+            fi
+          done
+          if bash templates/scripts/plan-has-no-deletes.sh </dev/null; then
+            echo "The guard accepted empty plan input"
+            exit 1
+          fi

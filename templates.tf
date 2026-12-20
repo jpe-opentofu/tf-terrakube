@@ -49,11 +49,9 @@ locals {
                 script: |
                   set -euo pipefail
                   cd "$workingDirectory"
-                  if ! tofu show -json terraformLibrary.tfPlan | jq -e '[.resource_changes[]?.change.actions[]? | select(. == "delete")] | length == 0' >/dev/null; then
-                    echo "Plan contains a delete action; apply is blocked."
-                    exit 1
-                  fi
-                  echo "Plan contains no delete actions."
+                  tofu show -json terraformLibrary.tfPlan | bash -c '
+                  ${indent(18, file("${path.module}/templates/scripts/plan-has-no-deletes.sh"))}
+                  '
           - type: "approval"
             name: "Approve Apply"
             step: 175
