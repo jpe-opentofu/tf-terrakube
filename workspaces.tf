@@ -4,23 +4,25 @@
 # Optional VCS deployment workspaces are defined in workspaces-deployment-units.tf;
 # GitHub Actions triggers their jobs without requiring inbound webhooks.
 #
-# Fully-declarative note (drift audit): terrakube_workspace_cli exposes exactly
-# four settable attributes — description, execution_mode, iac_type, iac_version
-# — and all four are declared below for every workspace. branch, folder,
-# default_template and allow_remote_apply live ONLY on terrakube_workspace_vcs
-# (used by the optional deployment module), so for CLI workspaces they are
-# Terrakube-managed values, not configuration: every workspace reports the
-# fixed `remote-content` branch sentinel and empty folder/template. There is
+# Fully-declarative note (drift audit): terrakube_workspace_cli exposes five
+# settable attributes — agent_id, description, execution_mode, iac_type, and
+# iac_version — and every managed CLI workspace declares all five. branch,
+# folder, default_template and allow_remote_apply live only on
+# terrakube_workspace_vcs (used by the optional deployment module), so for CLI
+# workspaces they are Terrakube-managed values, not configuration: every
+# workspace reports the fixed `remote-content` branch sentinel and empty
+# folder/template. There is
 # therefore no git-branch setting to pin here — a CLI workspace plans against
 # whatever content its own repo's CI uploads, not a tracked branch. Any per-
 # workspace remote-apply flag is likewise set through the VCS resource only and
-# cannot be codified while the CLI model (and the ~> 0.22 provider pin in
-# providers.tf) is in force; revisit if a workspace migrates to VCS-driven.
+# cannot be codified while the CLI model is in force; revisit if a workspace
+# migrates to VCS-driven.
 
 # Existing consumer: dryvist/tofu-github (org governance as code).
 resource "terrakube_workspace_cli" "tofu_github" {
   organization_id = terrakube_organization.org.id
   name            = "tofu-github"
+  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name["tofu-github"]].id
   description     = "GitHub org governance as code (rulesets, labels, repo settings)"
   execution_mode  = "remote"
   iac_type        = "tofu"
@@ -30,6 +32,7 @@ resource "terrakube_workspace_cli" "tofu_github" {
 resource "terrakube_workspace_cli" "slack_apps" {
   organization_id = terrakube_organization.org.id
   name            = "slack-apps"
+  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name["slack-apps"]].id
   description     = "Slack app manifests as code"
   execution_mode  = "remote"
   iac_type        = "tofu"
@@ -67,6 +70,7 @@ resource "terrakube_workspace_cli" "local" {
 
   organization_id = terrakube_organization.org.id
   name            = each.key
+  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name[each.key]].id
   description     = "Locally executed workspace"
   execution_mode  = "local"
   iac_type        = "tofu"
@@ -78,6 +82,7 @@ resource "terrakube_workspace_cli" "tofu_github_org" {
 
   organization_id = terrakube_organization.org.id
   name            = "tofu-github-${each.key}"
+  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name["tofu-github-${each.key}"]].id
   description     = "GitHub org governance as code (rulesets, labels, repo settings)"
   execution_mode  = "remote"
   iac_type        = "tofu"
@@ -89,6 +94,7 @@ resource "terrakube_workspace_cli" "tofu_github_org" {
 resource "terrakube_workspace_cli" "iac_platform" {
   organization_id = terrakube_organization.org.id
   name            = "iac-platform"
+  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name["iac-platform"]].id
   description     = "Terrakube workspaces-as-code for this instance (self-hosted state)"
   execution_mode  = "remote"
   iac_type        = "tofu"
@@ -103,6 +109,7 @@ resource "terrakube_workspace_cli" "iac_platform" {
 resource "terrakube_workspace_cli" "iac_platform_semaphore" {
   organization_id = terrakube_organization.org.id
   name            = "iac-platform-semaphore"
+  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name["iac-platform-semaphore"]].id
   description     = "Semaphore project, repositories, inventories, templates and schedules"
   execution_mode  = "remote"
   iac_type        = "tofu"
@@ -112,6 +119,7 @@ resource "terrakube_workspace_cli" "iac_platform_semaphore" {
 resource "terrakube_workspace_cli" "tofu_unifi" {
   organization_id = terrakube_organization.org.id
   name            = "tofu-unifi"
+  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name["tofu-unifi"]].id
   description     = "UniFi network configuration and policy"
   execution_mode  = "remote"
   iac_type        = "tofu"
@@ -121,6 +129,7 @@ resource "terrakube_workspace_cli" "tofu_unifi" {
 resource "terrakube_workspace_cli" "tf_cloudflare" {
   organization_id = terrakube_organization.org.id
   name            = "tf-cloudflare"
+  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name["tf-cloudflare"]].id
   description     = "Cloudflare infrastructure as code"
   execution_mode  = "remote"
   iac_type        = "tofu"
@@ -130,6 +139,7 @@ resource "terrakube_workspace_cli" "tf_cloudflare" {
 resource "terrakube_workspace_cli" "tofu_aws_production" {
   organization_id = terrakube_organization.org.id
   name            = "tofu-aws-production"
+  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name["tofu-aws-production"]].id
   description     = "Production AWS infrastructure"
   execution_mode  = "remote"
   iac_type        = "tofu"
@@ -139,6 +149,7 @@ resource "terrakube_workspace_cli" "tofu_aws_production" {
 resource "terrakube_workspace_cli" "tofu_runs_on" {
   organization_id = terrakube_organization.org.id
   name            = "tofu-runs-on"
+  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name["tofu-runs-on"]].id
   description     = "RunsOn infrastructure for self-hosted GitHub Actions runners"
   execution_mode  = "remote"
   iac_type        = "tofu"
@@ -148,6 +159,7 @@ resource "terrakube_workspace_cli" "tofu_runs_on" {
 resource "terrakube_workspace_cli" "tofu_proxmox" {
   organization_id = terrakube_organization.org.id
   name            = "tofu-proxmox"
+  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name["tofu-proxmox"]].id
   description     = "Core Proxmox homelab infrastructure"
   execution_mode  = "remote"
   iac_type        = "tofu"
@@ -157,6 +169,7 @@ resource "terrakube_workspace_cli" "tofu_proxmox" {
 resource "terrakube_workspace_cli" "tofu_proxmox_aws_infra" {
   organization_id = terrakube_organization.org.id
   name            = "tofu-proxmox-aws-infra"
+  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name["tofu-proxmox-aws-infra"]].id
   description     = "Public AWS and Route53 resources supporting the Proxmox homelab"
   execution_mode  = "remote"
   iac_type        = "tofu"
@@ -166,6 +179,7 @@ resource "terrakube_workspace_cli" "tofu_proxmox_aws_infra" {
 resource "terrakube_workspace_cli" "tofu_proxmox_servarr_config" {
   organization_id = terrakube_organization.org.id
   name            = "tofu-proxmox-servarr-config"
+  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name["tofu-proxmox-servarr-config"]].id
   description     = "Servarr application configuration"
   execution_mode  = "remote"
   iac_type        = "tofu"
@@ -175,6 +189,7 @@ resource "terrakube_workspace_cli" "tofu_proxmox_servarr_config" {
 resource "terrakube_workspace_cli" "tf_smarthome" {
   organization_id = terrakube_organization.org.id
   name            = "tf-smarthome"
+  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name["tf-smarthome"]].id
   description     = "Home-automation guests"
   execution_mode  = "remote"
   iac_type        = "tofu"

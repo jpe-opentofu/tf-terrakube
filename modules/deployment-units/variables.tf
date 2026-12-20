@@ -163,3 +163,17 @@ variable "workspace_variables" {
     error_message = "Each workspace must be a declared deployment unit or catalog area workspace, and each variable name must be a valid identifier."
   }
 }
+
+variable "workspace_agent_keys" {
+  description = "Executor key assigned to each managed workspace name."
+  type        = map(string)
+  default     = {}
+  nullable    = false
+}
+
+variable "executor_agent_ids" {
+  description = "Terrakube agent IDs keyed by executor key."
+  type        = map(string)
+  default     = {}
+  nullable    = false
+}
