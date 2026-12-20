@@ -9,10 +9,9 @@ The root selects the existing `iac-platform` CLI workspace. That workspace store
 workspace declaration. Keep the workspace name, resource addresses, workspace IDs, imports, and variable assignments
 unchanged when moving this repository. Do not create a second manager workspace.
 
-The stack declares fixed CLI workspaces for this management root and its consumers, along with other fleet workspaces. It
-also manages two data-driven families: `tofu-github-<org>` and local workspaces supplied at runtime. These CLI
-workspaces have no repository URL, branch, or working-directory setting. Each repository selects its workspace through
-its `cloud` block.
+The stack declares fixed CLI workspaces for this manager, its consumers, and the fleet, plus runtime `tofu-github-<org>`
+and local workspace families. Consumers select these workspaces through their `cloud` block; they have no repository,
+branch, or directory setting.
 
 ## Scoped deployment units
 
@@ -73,8 +72,7 @@ Root inputs include:
 - `terrakube_endpoint`, `openbao_address`, `openbao_workload_audience`, and `openbao_workload_auth_path`.
 - `desired_state_repo`, `desired_state_ref`, and `clerk_workspaces`.
 
-Review changes that affect workspace names, identity, execution mode, provider versions, imports, or workspace variables
-before planning.
+Review plans for workspace names, identity, execution mode, providers, imports, and variable changes.
 
 The Terrakube API token is read ephemerally through OpenBao for provider configuration. The stack does not store the token
 as a workspace variable. Remote workspaces receive these non-secret identity controls:
@@ -120,6 +118,12 @@ Version:
 ### deployment\_workspaces
 
 Source: ./modules/deployment-units
+
+Version:
+
+### proxmox\_workspace\_selection
+
+Source: ./modules/proxmox-workspace-selection
 
 Version:
 
@@ -369,9 +373,8 @@ The existing workspace tests plan an empty fixture module and read this stack's 
 on an ephemeral secret read that mock providers cannot serve. They check that every workspace runs OpenTofu at
 `var.tofu_version` and that each workspace's OpenBao role follows its name, without reading secrets or contacting Terrakube.
 
-Deployment-unit tests plan the reusable module with a mocked Terrakube provider. They cover the empty default, root and
-workspace wiring, the saved-plan approval flow, and rejected mappings. These checks validate configuration; they do not
-prove a live Terrakube run or an applied infrastructure change.
+Deployment-unit tests use a mocked Terrakube provider to cover defaults, workspace wiring, saved-plan approval, and rejected
+mappings. They validate configuration, not live runs or applied infrastructure.
 
 CLI workspace variable tests check input routing and reserved names.
 
