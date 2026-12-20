@@ -45,25 +45,34 @@ run "projects_and_workspace_project_ids_are_declared" {
 
   assert {
     condition = (
-      alltrue([for project in concat(
-        regexall(
-          "project_id\\s*=\\s*terrakube_project\\.([a-z_]+)\\.id",
-          file("${path.module}/../../../workspaces.tf")
-        ),
-        regexall(
-          "project_id\\s*=\\s*terrakube_project\\.([a-z_]+)\\.id",
-          file("${path.module}/../../../workspaces-tofu-github.tf")
-        ),
-        regexall(
-          "project_id\\s*=\\s*terrakube_project\\.([a-z_]+)\\.id",
-          file("${path.module}/../../../workspaces-deployment-units.tf")
-        )
-      ) : contains(["proxmox", "platform", "github", "network", "cloud", "apps"], project)]) &&
-      can(regex(
-        "module\\s+\"deployment_units\"\\s*\\{[^}]*project_id\\s*=\\s*terrakube_project\\.[a-z_]+\\.id",
+      length(regexall(
+        "project_id\\s*=\\s*terrakube_project\\.[a-z0-9_-]+\\.id",
+        file("${path.module}/../../../workspaces.tf")
+        )) + length(regexall(
+        "project_id\\s*=\\s*terrakube_project\\.[a-z0-9_-]+\\.id",
+        file("${path.module}/../../../workspaces-tofu-github.tf")
+        )) + length(regexall(
+        "project_id\\s*=\\s*terrakube_project\\.[a-z0-9_-]+\\.id",
+        file("${path.module}/../../../workspaces-deployment-units.tf")
+        )) == length(regexall(
+        "project_id\\s*=\\s*terrakube_project\\.(proxmox|platform|github|network|cloud|apps)\\.id",
+        file("${path.module}/../../../workspaces.tf")
+        )) + length(regexall(
+        "project_id\\s*=\\s*terrakube_project\\.(proxmox|platform|github|network|cloud|apps)\\.id",
+        file("${path.module}/../../../workspaces-tofu-github.tf")
+        )) + length(regexall(
+        "project_id\\s*=\\s*terrakube_project\\.(proxmox|platform|github|network|cloud|apps)\\.id",
         file("${path.module}/../../../workspaces-deployment-units.tf")
       ))
     )
-    error_message = "Workspace and deployment-unit project IDs must reference one of the declared Terrakube projects."
+    error_message = "Every project ID reference must use one of the declared Terrakube projects."
+  }
+
+  assert {
+    condition = can(regex(
+      "module\\s+\"deployment_workspaces\"\\s*\\{[^}]*project_id\\s*=\\s*terrakube_project\\.[a-z0-9_-]+\\.id",
+      file("${path.module}/../../../workspaces-deployment-units.tf")
+    ))
+    error_message = "The deployment workspaces module must receive a Terrakube project ID."
   }
 }
