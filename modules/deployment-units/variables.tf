@@ -46,6 +46,7 @@ variable "deployment_units" {
   }
 
   validation {
+    # Stage 1 may require only stage 0, so a missing, self or cyclic prerequisite fails here.
     condition = alltrue([
       for key, unit in var.deployment_units : alltrue([
         for dependency in unit.requires :
