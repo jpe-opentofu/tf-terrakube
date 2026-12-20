@@ -17,6 +17,7 @@ run "shared_openbao_settings_use_one_collection" {
 
   assert {
     condition = (
+      terrakube_collection.openbao.name == "openbao" &&
       terrakube_collection_item.openbao_dynamic_credentials.key == "ENABLE_DYNAMIC_CREDENTIALS_VAULT" &&
       terrakube_collection_item.openbao_dynamic_credentials.value == "1" &&
       terrakube_collection_item.openbao_dynamic_credentials.category == "ENV" &&
@@ -37,7 +38,8 @@ run "shared_openbao_settings_use_one_collection" {
       terrakube_collection_item.openbao_auth_path.category == "ENV" &&
       !terrakube_collection_item.openbao_auth_path.sensitive &&
       !terrakube_collection_item.openbao_auth_path.hcl &&
-      length(terrakube_collection_reference.openbao) == length(var.workspace_ids)
+      length(terrakube_collection_reference.openbao) == length(var.workspace_ids) &&
+      terrakube_collection_reference.openbao["test"].workspace_id == var.workspace_ids["test"]
     )
     error_message = "The shared OpenBao collection must expose the configured non-secret ENV items and reference every workspace."
   }

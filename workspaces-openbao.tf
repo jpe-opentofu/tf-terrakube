@@ -41,6 +41,3 @@ resource "terrakube_workspace_variable" "semaphore_recurring_jobs_enabled" {
   sensitive       = false
   hcl             = false
 }
-
-# OpenTofu 1.7+ supports for_each in import blocks:
-# https://opentofu.org/docs/v1.7/language/import/

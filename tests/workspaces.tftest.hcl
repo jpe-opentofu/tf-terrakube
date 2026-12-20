@@ -52,6 +52,22 @@ run "deployment_workspaces_join_shared_openbao_identity_variables" {
   }
 }
 
+run "openbao_collection_receives_the_full_workspace_id_map" {
+  command = plan
+
+  module {
+    source = "./tests/fixtures/noop"
+  }
+
+  assert {
+    condition = can(regex(
+      "module\\s+\\\"variable_collection_openbao\\\"\\s*\\{[^}]*workspace_ids\\s*=\\s*local\\.workspace_ids",
+      file("${path.module}/../../../collections-openbao.tf")
+    ))
+    error_message = "The OpenBao collection module must receive the full local.workspace_ids map."
+  }
+}
+
 run "cli_workspace_variables_are_removed_before_deployment_module_input" {
   command = plan
 
