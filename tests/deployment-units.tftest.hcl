@@ -3,6 +3,15 @@ mock_provider "terrakube" {}
 variables {
   organization_id = "00000000-0000-0000-0000-000000000001"
   tofu_version    = "1.12.2"
+  workspace_agent_keys = {
+    "tf-homelab-apps-biz-docker"       = "executor-3"
+    "tf-homelab-apps-synthetic-docker" = "executor-3"
+  }
+  executor_agent_ids = {
+    "executor-1" = "executor-1-id"
+    "executor-2" = "executor-2-id"
+    "executor-3" = "executor-3-id"
+  }
 }
 
 run "disabled_by_default" {
@@ -52,6 +61,7 @@ run "scoped_saved_plan" {
       terrakube_workspace_vcs.unit["biz_docker"].name == "tf-homelab-apps-biz-docker" &&
       terrakube_workspace_vcs.unit["biz_docker"].repository == var.deployment_repository &&
       terrakube_workspace_vcs.unit["biz_docker"].branch == "main" &&
+      terrakube_workspace_vcs.unit["biz_docker"].agent_id == "executor-3-id" &&
       terrakube_workspace_vcs.unit["biz_docker"].iac_type == "tofu" &&
       terrakube_workspace_vcs.unit["biz_docker"].iac_version == var.tofu_version &&
       terrakube_workspace_vcs.unit["biz_docker"].require_approve_to_apply &&
@@ -66,6 +76,7 @@ run "scoped_saved_plan" {
       terrakube_workspace_vcs.unit["catalog_synthetic"].folder == "deployments/synthetic/docker" &&
       terrakube_workspace_vcs.unit["catalog_synthetic"].name == "tf-homelab-apps-synthetic-docker" &&
       terrakube_workspace_vcs.unit["catalog_synthetic"].repository == "https://github.com/jpe-opentofu/tf-homelab-apps-synthetic.git" &&
+      terrakube_workspace_vcs.unit["catalog_synthetic"].agent_id == "executor-3-id" &&
       output.deployment_units["catalog_synthetic"].workspace_id == terrakube_workspace_vcs.unit["catalog_synthetic"].id &&
       contains(keys(output.workspace_ids), "tf-homelab-apps-synthetic-docker")
     )
@@ -80,6 +91,37 @@ run "scoped_saved_plan" {
       output.apply_template_name == "Deployment unit plan and apply"
     )
     error_message = "The v2 template must approve and apply the saved plan in the same job."
+  }
+}
+
+run "proxmox_workspace_uses_executor_one" {
+  command = plan
+
+  module {
+    source = "./modules/deployment-units"
+  }
+
+  variables {
+    deployment_repository    = "https://github.com/example/tofu-proxmox.git"
+    deployment_approval_team = "example-apply-team"
+    deployment_units = {
+      proxmox = {
+        root      = "deployments/tofu-proxmox"
+        workspace = "tf-proxmox-fixture"
+        stage     = 0
+      }
+    }
+    workspace_agent_keys = {
+      "tf-proxmox-fixture" = "executor-1"
+    }
+    executor_agent_ids = {
+      "executor-1" = "executor-1-id"
+    }
+  }
+
+  assert {
+    condition     = terrakube_workspace_vcs.unit["proxmox"].agent_id == "executor-1-id"
+    error_message = "A Proxmox deployment workspace must use the selected executor agent ID."
   }
 }
 

@@ -39,4 +39,6 @@ module "deployment_workspaces" {
   deployment_vcs_id        = var.deployment_vcs_id
   deployment_approval_team = var.deployment_approval_team
   workspace_variables      = module.cli_workspace_variables.deployment_workspace_variables
+  workspace_agent_keys     = local.workspace_agent_key_by_name
+  executor_agent_ids       = { for key, agent in terrakube_self_hosted_agent.executor : key => agent.id }
 }
