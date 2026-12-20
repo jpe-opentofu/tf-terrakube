@@ -25,7 +25,7 @@ run "projects_and_workspace_project_ids_are_declared" {
       )) &&
       can(regex(
         "resource\\s+\"terrakube_workspace_cli\"\\s+\"tofu_github\"\\s*\\{[^}]*project_id\\s*=\\s*terrakube_project\\.github\\.id",
-        file("${path.module}/../../../workspaces-tofu-github.tf")
+        file("${path.module}/../../../workspaces.tf")
       ))
     )
     error_message = "The Proxmox and tofu-github workspaces must use their corresponding Terrakube project IDs."
