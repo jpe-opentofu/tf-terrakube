@@ -61,8 +61,8 @@ The stack supports OpenTofu and Terraform versions allowed by `required_version`
 | `azbuilder/terrakube` | `~> 0.35.0` | `0.35.1` |
 | `hashicorp/vault` | `~> 5.10` | `5.14.0` |
 
-The root cloud configuration selects `iac-platform`. Supply `TF_CLOUD_ORGANIZATION` and `TF_CLOUD_HOSTNAME` through the
-approved runtime environment. Keep both values out of this repository.
+The root cloud configuration selects `iac-platform`. Supply `TF_CLOUD_ORGANIZATION` and `TF_CLOUD_HOSTNAME` at runtime,
+never here.
 
 ## Inputs and outputs
 
@@ -130,6 +130,12 @@ Version:
 ### openbao\_collection
 
 Source: ./modules/openbao-collection
+
+Version:
+
+### organization\_templates
+
+Source: ./modules/organization-templates
 
 Version:
 
