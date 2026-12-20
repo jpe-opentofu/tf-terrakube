@@ -32,6 +32,13 @@ run "root_templates_and_drift_schedules_are_defined" {
     ]
   }
 
+  override_resource {
+    target = terrakube_workspace_cli.slack_apps
+    values = {
+      id = "test-slack-apps-id"
+    }
+  }
+
   variables {
     terrakube_endpoint = "https://terrakube.example.invalid"
     openbao_address    = "https://openbao.example.invalid"
