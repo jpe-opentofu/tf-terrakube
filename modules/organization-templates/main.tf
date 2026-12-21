@@ -135,6 +135,16 @@ locals {
             step: 100
       EOF
     }
+    # CLI-driven runs (cloud block) resolve their template by this fixed
+    # organization-level name: the server looks up "Terraform-Plan/Apply-Cli"
+    # for every `tofu apply` run, and terrakube_workspace_cli exposes no
+    # per-workspace template attribute, so no dedicated template can be
+    # attached to a single CLI workspace. requireSavedPlan (Terrakube 2.34.0+)
+    # therefore binds every CLI-driven apply in the organization — the
+    # tofu-github-jpe-cribl-packs workspace included — to the plan its own run
+    # saved and approved, instead of re-planning at apply time, a plan OPA
+    # never evaluates. The step numbers and the template name must not change:
+    # the CLI backend depends on them.
     cli_plan_apply = {
       name        = "Terraform-Plan/Apply-Cli"
       description = "Running Terraform apply from Terraform CLI"
@@ -150,6 +160,7 @@ locals {
         - type: "terraformApply"
           name: "Terraform Apply from Terraform CLI"
           step: 200
+          requireSavedPlan: true
       EOF
     }
     cli_plan_destroy = {

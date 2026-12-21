@@ -25,11 +25,14 @@ run "workspace_roles_follow_workspace_names" {
   }
 
   assert {
-    condition = can(regex(
-      "key\\s*=\\s*\"WORKLOAD_IDENTITY_VAULT_ROLE\"\\s*\\n\\s*value\\s*=\\s*startswith\\(each\\.key, \"tofu-github-\"\\) \\? \"terrakube-tofu-github\" : \"terrakube-\\$\\{each\\.key\\}\"",
+    condition = length(regexall(
+      "each\\.key == \"tofu-github-jpe-cribl-packs\" \\? \"terrakube-tofu-github-jpe-cribl-packs\"",
       file("${path.module}/../../../workspaces-openbao.tf")
-    ))
-    error_message = "Each workspace's OpenBao role must be terrakube-<workspace>, shared by the tofu-github-<org> family."
+      )) == 1 && length(regexall(
+      "startswith\\(each\\.key, \"tofu-github-\"\\) \\? \"terrakube-tofu-github\"",
+      file("${path.module}/../../../workspaces-openbao.tf")
+    )) == 1
+    error_message = "The pack repository workspace must use its dedicated OpenBao role while the org workspaces keep their shared role."
   }
 }
 

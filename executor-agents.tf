@@ -8,6 +8,7 @@ locals {
     "tf-smarthome",
     "tofu-aws-production",
     "tofu-github",
+    "tofu-github-jpe-cribl-packs",
     "tofu-runs-on",
     "tofu-unifi",
   ])

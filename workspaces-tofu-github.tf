@@ -87,6 +87,37 @@ resource "terrakube_workspace_variable" "tofu_github_inputs" {
   hcl             = each.value.hcl
 }
 
+resource "terrakube_workspace_variable" "tofu_github_jpe_cribl_packs_names" {
+  organization_id = terrakube_organization.org.id
+  workspace_id    = terrakube_workspace_cli.tofu_github_jpe_cribl_packs.id
+  key             = "pack_repo_names"
+  value           = "[]"
+  description     = "Cribl pack repository names selected for this run"
+  category        = "TERRAFORM"
+  sensitive       = false
+  hcl             = true
+
+  lifecycle {
+    ignore_changes = [value]
+  }
+}
+
+resource "terrakube_policy_set" "tofu_github_jpe_cribl_packs_create_only" {
+  organization_id   = terrakube_organization.org.id
+  name              = "jpe-cribl-pack-repos-create-only"
+  description       = "Allow only repository creates from the pack-repos workspace root"
+  enforcement_level = "hard_mandatory"
+  opa_version       = "1.0.0"
+  repository        = "https://github.com/jpe-opentofu/tf-terrakube.git"
+  branch            = "main"
+  folder            = "policies/tofu-github-jpe-cribl-packs"
+}
+
+resource "terrakube_policy_attachment" "tofu_github_jpe_cribl_packs_create_only" {
+  policy_set_id = terrakube_policy_set.tofu_github_jpe_cribl_packs_create_only.id
+  workspace_id  = terrakube_workspace_cli.tofu_github_jpe_cribl_packs.id
+}
+
 # Adopts the variable that already exists on this owner's workspace.
 import {
   to = terrakube_workspace_variable.tofu_github_org_inputs["JacobPEvans-ai:merge_bypass_app_ids"]
