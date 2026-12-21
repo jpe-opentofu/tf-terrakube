@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.13.0...v0.14.0) (2026-12-21)
+
+
+### Features
+
+* **terrakube:** add Cribl pack repo workspace ([#29](https://github.com/jpe-opentofu/tf-terrakube/issues/29)) ([f9d3841](https://github.com/jpe-opentofu/tf-terrakube/commit/f9d3841cb88f2b35d2ad686a84ee277da4f6c11d))
+
 ## [0.13.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.12.0...v0.13.0) (2026-12-21)
 
 
