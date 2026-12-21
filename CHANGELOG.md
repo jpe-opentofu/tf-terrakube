@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.12.0...v0.13.0) (2026-12-21)
+
+
+### Features
+
+* **terrakube:** add read-only executor team token ([#28](https://github.com/jpe-opentofu/tf-terrakube/issues/28)) ([c7a11db](https://github.com/jpe-opentofu/tf-terrakube/commit/c7a11dbd19603145eb1dec60939d7b91e63d500a))
+
 ## [0.12.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.11.0...v0.12.0) (2026-12-20)
 
 
