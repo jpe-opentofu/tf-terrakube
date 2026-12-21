@@ -95,6 +95,8 @@ The following requirements are needed by this module:
 
 - terrakube (~> 0.35.0)
 
+- time (~> 0.13)
+
 - vault (~> 5.10)
 
 ## Providers
@@ -102,6 +104,8 @@ The following requirements are needed by this module:
 The following providers are used by this module:
 
 - terrakube (~> 0.35.0)
+
+- time (~> 0.13)
 
 - vault (~> 5.10)
 

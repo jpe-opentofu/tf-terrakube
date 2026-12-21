@@ -17,6 +17,10 @@ terraform {
       source  = "azbuilder/terrakube"
       version = "~> 0.35.0"
     }
+    time = {
+      source  = "hashicorp/time"
+      version = "~> 0.13"
+    }
     vault = {
       source  = "hashicorp/vault"
       version = "~> 5.10"
