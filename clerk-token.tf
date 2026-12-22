@@ -1,4 +1,4 @@
-# Token for the clerk team, which may start and approve jobs only in the clerk workspaces (see main.tf).
+# Token for the clerk team, which may start jobs only in the clerk workspaces and approve only its own template (see main.tf).
 # Rotate on the first apply after 25 days, before the 30-day token expires.
 resource "time_rotating" "clerk" {
   count = local.clerk_enabled ? 1 : 0

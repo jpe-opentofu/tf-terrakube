@@ -50,3 +50,32 @@ run "cli_apply_template_binds_the_saved_plan" {
     error_message = "The CLI apply template must set requireSavedPlan on its apply step so CLI-driven applies use the plan their own run saved and approved."
   }
 }
+
+run "clerk_template_rejects_deletes_before_its_own_approval" {
+  command = plan
+
+  module {
+    source = "./modules/organization-templates"
+  }
+
+  variables {
+    organization_id = "00000000-0000-0000-0000-000000000001"
+    workspace_ids   = { first = "workspace-id-1" }
+    clerk_team_name = "example:terrakube-clerk"
+  }
+
+  assert {
+    condition = [
+      for step in yamldecode(terrakube_organization_template.this["clerk_plan_apply"].content).flow : step.name
+    ] == ["Plan", "Reject delete actions", "Approve Apply", "Apply"]
+    error_message = "The clerk template must reject delete actions between its plan and its approval."
+  }
+
+  assert {
+    condition = [
+      for key, template in terrakube_organization_template.this : key
+      if anytrue([for step in yamldecode(template.content).flow : try(step.team, "") == "example:terrakube-clerk"])
+    ] == ["clerk_plan_apply"]
+    error_message = "Only the clerk template may name the clerk team as its approver."
+  }
+}
