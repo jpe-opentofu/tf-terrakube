@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.15.0...v0.16.0) (2026-12-22)
+
+
+### Features
+
+* **terrakube:** store the team tokens under their own leaves ([#35](https://github.com/jpe-opentofu/tf-terrakube/issues/35)) ([82182e6](https://github.com/jpe-opentofu/tf-terrakube/commit/82182e680af0813ad6a1c361c882795028c4ece1))
+
 ## [0.15.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.14.0...v0.15.0) (2026-12-22)
 
 
