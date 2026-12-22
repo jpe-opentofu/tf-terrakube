@@ -18,7 +18,7 @@ locals {
       hcl         = true
     }
     merge_bypass_app_ids = {
-      value       = "[]"
+      value       = "[2956476, 3923580]"
       description = "GitHub App IDs allowed to update repositories listed in merge-restriction.yml through pull requests"
       hcl         = true
     }
@@ -65,7 +65,7 @@ locals {
       value = (
         pair[1] == "github_owner" ? pair[0] :
         pair[1] == "automation_bypass_app_ids" ? lookup(local.tofu_github_org_bypass_app_ids, pair[0], local.tofu_github_org_overrides[pair[1]]) :
-        pair[1] == "merge_bypass_app_ids" ? lookup(local.tofu_github_org_merge_bypass_app_ids, pair[0], local.tofu_github_inputs[pair[1]].value) :
+        pair[1] == "merge_bypass_app_ids" ? lookup(local.tofu_github_org_merge_bypass_app_ids, pair[0], "[]") :
         lookup(local.tofu_github_org_overrides, pair[1], local.tofu_github_inputs[pair[1]].value)
       )
       description = local.tofu_github_inputs[pair[1]].description
