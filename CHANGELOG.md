@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.16.0...v0.17.0) (2026-12-22)
+
+
+### Features
+
+* **terrakube:** let the clerk team approve only its own template ([#37](https://github.com/jpe-opentofu/tf-terrakube/issues/37)) ([19d4d84](https://github.com/jpe-opentofu/tf-terrakube/commit/19d4d84b69867b267fc430932541ffb9ecd65325))
+
 ## [0.16.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.15.0...v0.16.0) (2026-12-22)
 
 
