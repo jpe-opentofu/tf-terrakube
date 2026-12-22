@@ -22,10 +22,11 @@ resource "terrakube_team_token" "executor_read" {
   }
 }
 
-# Store the token in the platform zone under its read-only path.
+# The workspace may write this leaf but not read it back.
 resource "vault_kv_secret_v2" "executor_read_token" {
-  mount = "platform"
-  name  = "terrakube/main/ro"
+  mount        = "int"
+  name         = "terrakube/main/ro"
+  disable_read = true
 
   data_json_wo = sensitive(jsonencode({
     token = terrakube_team_token.executor_read.value
