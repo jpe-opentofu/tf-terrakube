@@ -39,13 +39,13 @@ run "executor_team_is_read_only_and_token_is_stored_write_only" {
 
   assert {
     condition = (
-      strcontains(file("${path.module}/../../../executor-read.tf"), "mount = \"platform\"") &&
-      strcontains(file("${path.module}/../../../executor-read.tf"), "name  = \"terrakube/main/ro\"") &&
+      strcontains(file("${path.module}/../../../executor-read.tf"), "mount        = \"int\"") &&
+      strcontains(file("${path.module}/../../../executor-read.tf"), "name         = \"terrakube/main/ro\"") &&
       strcontains(file("${path.module}/../../../executor-read.tf"), "data_json_wo = sensitive(jsonencode({") &&
       strcontains(file("${path.module}/../../../executor-read.tf"), "token = terrakube_team_token.executor_read.value") &&
       strcontains(file("${path.module}/../../../executor-read.tf"), "data_json_wo_version = time_rotating.executor_read.unix")
     )
-    error_message = "The sensitive team token must be written to platform/terrakube/main/ro under token and rewritten on rotation."
+    error_message = "The sensitive team token must be written to int/terrakube/main/ro under token and rewritten on rotation."
   }
 
   assert {
