@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.14.0...v0.15.0) (2026-12-22)
+
+
+### Features
+
+* **terrakube:** declare the merge Apps for the dryvist workspace ([#33](https://github.com/jpe-opentofu/tf-terrakube/issues/33)) ([905b0f5](https://github.com/jpe-opentofu/tf-terrakube/commit/905b0f56946193e848ab3be5aba2b6bf12407733))
+
 ## [0.14.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.13.0...v0.14.0) (2026-12-21)
 
 
