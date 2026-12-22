@@ -68,7 +68,8 @@ resource "terrakube_workspace_access" "desired_state_apply" {
 }
 
 # This team has no organization-wide permissions; its only rights are the
-# manage_job grants on the configured workspaces below.
+# plan_job grants on the configured workspaces below. Without approve_job it can
+# approve only a step that names this team, which is the one in its own template.
 resource "terrakube_team" "clerk" {
   count = local.clerk_enabled ? 1 : 0
 
@@ -82,7 +83,9 @@ resource "terrakube_workspace_access" "clerk" {
   organization_id = terrakube_organization.org.id
   workspace_id    = local.workspace_ids[each.key]
   name            = terrakube_team.clerk[0].name
-  manage_job      = true
+  plan_job        = true
+  approve_job     = false
+  destroy_job     = false
 }
 
 # Trusts a GitHub Actions OIDC token; its name is the string match to the

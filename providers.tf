@@ -10,10 +10,6 @@ terraform {
       # OpenTofu registry serves this provider under the project's legacy
       # namespace (azbuilder), tracking the same releases as
       # terrakube-io/terrakube on the Terraform registry.
-      #
-      # Pinned at 0.29.0; this repo's team resources still avoid the RBAC-v2
-      # planJob/approveJob/role attributes, whether or not the deployed
-      # server now accepts them.
       source  = "azbuilder/terrakube"
       version = "~> 0.35.0"
     }

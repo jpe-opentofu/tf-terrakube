@@ -19,6 +19,24 @@ locals {
   desired_state_enabled = var.desired_state_team_name != null
   clerk_enabled         = var.clerk_team_name != null
 
+  # One step for every template that must never apply a delete.
+  reject_deletes_step = chomp(<<-EOF
+      - type: "customScripts"
+        name: "Reject delete actions"
+        step: 150
+        commands:
+          - runtime: "BASH"
+            priority: 100
+            after: true
+            script: |
+              set -euo pipefail
+              cd "$workingDirectory"
+              tofu show -json terraformLibrary.tfPlan | bash -c '
+              ${indent(16, file("${path.module}/../../templates/scripts/plan-has-no-deletes.sh"))}
+              '
+      EOF
+  )
+
   templates = merge({
     plan = {
       name        = "Plan"
@@ -51,19 +69,7 @@ locals {
           - type: "terraformPlan"
             name: "Plan"
             step: 100
-          - type: "customScripts"
-            name: "Reject delete actions"
-            step: 150
-            commands:
-              - runtime: "BASH"
-                priority: 100
-                after: true
-                script: |
-                  set -euo pipefail
-                  cd "$workingDirectory"
-                  tofu show -json terraformLibrary.tfPlan | bash -c '
-                  ${indent(18, file("${path.module}/../../templates/scripts/plan-has-no-deletes.sh"))}
-                  '
+          ${indent(2, local.reject_deletes_step)}
           - type: "approval"
             name: "Approve Apply"
             step: 175
@@ -203,15 +209,16 @@ locals {
     # The clerk approves this job's plan before the saved plan is applied.
     clerk_plan_apply = {
       name        = "Clerk plan and apply"
-      description = "Running Terraform plan and apply with clerk-team approval"
+      description = "Plan, reject delete actions, then apply the saved plan with clerk-team approval"
       content     = <<-EOF
         flow:
           - type: "terraformPlan"
             name: "Plan"
             step: 100
+          ${indent(2, local.reject_deletes_step)}
           - type: "approval"
             name: "Approve Apply"
-            step: 150
+            step: 175
             team: "${var.clerk_team_name}"
           - type: "terraformApply"
             name: "Apply"
