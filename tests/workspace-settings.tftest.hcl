@@ -3,12 +3,13 @@ mock_provider "terrakube" {}
 variables {
   organization_id   = "00000000-0000-0000-0000-000000000001"
   check_template_id = "00000000-0000-0000-0000-000000000002"
-  workspace_ids     = { base = "id-base", app = "id-app", governance = "id-governance" }
+  workspace_ids     = { base = "id-base", app = "id-app", governance = "id-governance", unapplied = "id-unapplied" }
   attributes = {
     base       = { runner = "executor-1", proxmox_api = true }
     app        = { runner = null, proxmox_api = null, requires = ["base"] }
     governance = { runner = "executor-2", daily_check = true }
     local_only = {}
+    unapplied  = { weekly_check = false }
   }
 }
 
@@ -20,7 +21,7 @@ run "settings_follow_from_attributes_and_not_from_names" {
   }
 
   assert {
-    condition     = output.runners == { base = "executor-1", app = "executor-3", governance = "executor-2", local_only = "executor-3" }
+    condition     = output.runners == { base = "executor-1", app = "executor-3", governance = "executor-2", local_only = "executor-3", unapplied = "executor-3" }
     error_message = "A workspace takes the runner of its attributes, or executor-3."
   }
 
@@ -35,7 +36,7 @@ run "settings_follow_from_attributes_and_not_from_names" {
       app        = "0 17 5 ? * SAT *"
       governance = "0 17 5 ? * MON-SAT *"
     }
-    error_message = "Every workspace needs a weekly check, or a daily one if its attributes say so."
+    error_message = "Every workspace needs a weekly check, or a daily one, unless its attributes switch it off."
   }
 
   assert {
@@ -60,6 +61,7 @@ run "an_unknown_requirement_is_refused" {
       base       = { requires = ["missing"] }
       app        = {}
       governance = {}
+      unapplied  = {}
     }
   }
 

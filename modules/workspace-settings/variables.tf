@@ -16,14 +16,15 @@ variable "check_template_id" {
 variable "attributes" {
   description = <<-EOT
     What is special about a workspace, keyed by its name. runner: executor that takes its runs. proxmox_api: it writes to
-    the Proxmox API. daily_check: compare code and live state every day instead of once a week. requires: workspaces whose
-    apply starts a run here.
+    the Proxmox API. daily_check: compare code and live state every day instead of once a week. weekly_check: false leaves
+    the workspace without a scheduled check. requires: workspaces whose apply starts a run here.
   EOT
   type = map(object({
-    runner      = optional(string, "executor-3")
-    proxmox_api = optional(bool, false)
-    daily_check = optional(bool, false)
-    requires    = optional(set(string), [])
+    runner       = optional(string, "executor-3")
+    proxmox_api  = optional(bool, false)
+    daily_check  = optional(bool, false)
+    weekly_check = optional(bool, true)
+    requires     = optional(set(string), [])
   }))
 
   validation {

@@ -6,11 +6,12 @@ locals {
 
   workspace_attributes = merge(
     {
-      github-org-secrets          = { runner = "executor-2" }
-      iac-platform                = { daily_check = true }
-      iac-platform-semaphore      = { daily_check = true }
-      slack-apps                  = { runner = "executor-2" }
-      tf-cloudflare               = { runner = "executor-2" }
+      github-org-secrets     = { runner = "executor-2" }
+      iac-platform           = { daily_check = true }
+      iac-platform-semaphore = { daily_check = true }
+      # A scheduled check needs the code that an apply stores, and these two have no apply.
+      slack-apps                  = { runner = "executor-2", weekly_check = false }
+      tf-cloudflare               = { runner = "executor-2", weekly_check = false }
       tf-smarthome                = {}
       tofu-aws-production         = { runner = "executor-2" }
       tofu-github                 = local.github_attributes
