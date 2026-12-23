@@ -19,13 +19,25 @@ locals {
   ]...)
 }
 
-# A plan reads ten objects at a time, OpenTofu's default. Writes to Proxmox go one at a time, because the firewall rules
-# of a cluster share one file.
+# A plan reads four objects at a time: with OpenTofu's default of ten, Proxmox drops some reads that one node passes on
+# to another, and the provider does not repeat them. Writes go one at a time, because the firewall rules of a cluster
+# share one file.
 resource "terrakube_collection" "proxmox_api" {
   organization_id = var.organization_id
   name            = "proxmox-api"
   description     = "Limits for workspaces that write to the Proxmox API"
   priority        = 10
+}
+
+resource "terrakube_collection_item" "proxmox_api_plan" {
+  organization_id = var.organization_id
+  collection_id   = terrakube_collection.proxmox_api.id
+  key             = "TF_CLI_ARGS_plan"
+  value           = "-parallelism=4"
+  description     = "Limit Proxmox plan concurrency."
+  category        = "ENV"
+  sensitive       = false
+  hcl             = false
 }
 
 resource "terrakube_collection_item" "proxmox_api_apply" {
