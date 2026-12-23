@@ -1,5 +1,43 @@
 # Changelog
 
+## [0.19.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.18.1...v0.19.0) (2026-12-23)
+
+
+### Features
+
+* add guarded run templates and drift schedules ([#23](https://github.com/jpe-opentofu/tf-terrakube/issues/23)) ([068c30e](https://github.com/jpe-opentofu/tf-terrakube/commit/068c30e5becc19792b8af2c12e338808b0ea1126))
+* **deployment-units:** read workspace variables from OpenBao ([#13](https://github.com/jpe-opentofu/tf-terrakube/issues/13)) ([1140958](https://github.com/jpe-opentofu/tf-terrakube/commit/1140958b746eae44d175dca494f9b85e1913299c))
+* **deployment-units:** set Terraform variables on each unit workspace ([#11](https://github.com/jpe-opentofu/tf-terrakube/issues/11)) ([f2e6e30](https://github.com/jpe-opentofu/tf-terrakube/commit/f2e6e30c67558a4d05aa13054d69e4157b45e37b))
+* import Terrakube stack from iac-platform ([#1](https://github.com/jpe-opentofu/tf-terrakube/issues/1)) ([8bd5d24](https://github.com/jpe-opentofu/tf-terrakube/commit/8bd5d244a8b98f4b585974ed796d933b1d191357))
+* **projects:** group Terrakube workspaces into projects ([#21](https://github.com/jpe-opentofu/tf-terrakube/issues/21)) ([3777034](https://github.com/jpe-opentofu/tf-terrakube/commit/37770345bb180200796cac14585f5c9227440bd5))
+* route Terrakube workspaces to executors by domain ([#18](https://github.com/jpe-opentofu/tf-terrakube/issues/18)) ([e3f8b47](https://github.com/jpe-opentofu/tf-terrakube/commit/e3f8b4756fcd368992085275d2adb05a554824c3))
+* run Proxmox workspaces at parallelism 2 ([#17](https://github.com/jpe-opentofu/tf-terrakube/issues/17)) ([83f77b6](https://github.com/jpe-opentofu/tf-terrakube/commit/83f77b626f4629b7d8258f666db3943989ff3451))
+* share OpenBao settings through a variable collection ([#22](https://github.com/jpe-opentofu/tf-terrakube/issues/22)) ([34c4ef2](https://github.com/jpe-opentofu/tf-terrakube/commit/34c4ef22519c6b1466a3aaf750c768e15eeaca1a))
+* **terrakube:** add catalog-backed apps workspaces ([#9](https://github.com/jpe-opentofu/tf-terrakube/issues/9)) ([7846fc5](https://github.com/jpe-opentofu/tf-terrakube/commit/7846fc50fa0c569055e46c56a6dec7c6c0d32961))
+* **terrakube:** add Cribl pack repo workspace ([#29](https://github.com/jpe-opentofu/tf-terrakube/issues/29)) ([f9d3841](https://github.com/jpe-opentofu/tf-terrakube/commit/f9d3841cb88f2b35d2ad686a84ee277da4f6c11d))
+* **terrakube:** add read-only executor team token ([#28](https://github.com/jpe-opentofu/tf-terrakube/issues/28)) ([c7a11db](https://github.com/jpe-opentofu/tf-terrakube/commit/c7a11dbd19603145eb1dec60939d7b91e63d500a))
+* **terrakube:** declare the merge Apps for the dryvist workspace ([#33](https://github.com/jpe-opentofu/tf-terrakube/issues/33)) ([905b0f5](https://github.com/jpe-opentofu/tf-terrakube/commit/905b0f56946193e848ab3be5aba2b6bf12407733))
+* **terrakube:** let the clerk team approve only its own template ([#37](https://github.com/jpe-opentofu/tf-terrakube/issues/37)) ([19d4d84](https://github.com/jpe-opentofu/tf-terrakube/commit/19d4d84b69867b267fc430932541ffb9ecd65325))
+* **terrakube:** let the release App merge in two more restricted organizations ([#43](https://github.com/jpe-opentofu/tf-terrakube/issues/43)) ([ccdae64](https://github.com/jpe-opentofu/tf-terrakube/commit/ccdae6434dffd45a1ee238ebd52e8d90ec68b3b1))
+* **terrakube:** store the team tokens under their own leaves ([#35](https://github.com/jpe-opentofu/tf-terrakube/issues/35)) ([82182e6](https://github.com/jpe-opentofu/tf-terrakube/commit/82182e680af0813ad6a1c361c882795028c4ece1))
+* wire deployment unit workspace dependencies ([#24](https://github.com/jpe-opentofu/tf-terrakube/issues/24)) ([e4a0013](https://github.com/jpe-opentofu/tf-terrakube/commit/e4a0013e3ca78e8058baf9eb3ee0637c2fc25ee0))
+* **workspaces:** add tf-cloudflare workspace ([#4](https://github.com/jpe-opentofu/tf-terrakube/issues/4)) ([db223f1](https://github.com/jpe-opentofu/tf-terrakube/commit/db223f14b48db7b9bb4274bf1626a048e099185a))
+* **workspaces:** add the tf-smarthome workspace ([#6](https://github.com/jpe-opentofu/tf-terrakube/issues/6)) ([0395568](https://github.com/jpe-opentofu/tf-terrakube/commit/0395568060ad593dbff58826ec3b09dbc18b2520))
+* **workspaces:** feed stored variables to the Semaphore CLI workspace ([#15](https://github.com/jpe-opentofu/tf-terrakube/issues/15)) ([38fe454](https://github.com/jpe-opentofu/tf-terrakube/commit/38fe454d85fd29ed962d446632fa2258815a8d5a))
+* **workspaces:** support optional deployment units with gated saved plans ([#7](https://github.com/jpe-opentofu/tf-terrakube/issues/7)) ([f27d8cb](https://github.com/jpe-opentofu/tf-terrakube/commit/f27d8cb05c3d413d468545553442aba8b63e9725))
+* **workspaces:** take settings from attributes and report failed checks ([#48](https://github.com/jpe-opentofu/tf-terrakube/issues/48)) ([b5a19e6](https://github.com/jpe-opentofu/tf-terrakube/commit/b5a19e69d1033a8935c0c74c4dad7e2912641ca9))
+
+
+### Bug Fixes
+
+* adopt the existing slack-apps workspace instead of creating it ([#3](https://github.com/jpe-opentofu/tf-terrakube/issues/3)) ([f7471c7](https://github.com/jpe-opentofu/tf-terrakube/commit/f7471c737afafd8a8690d82b4c248aad6c31aa65))
+* **proxmox:** read in parallel, write one at a time ([#45](https://github.com/jpe-opentofu/tf-terrakube/issues/45)) ([0db66c6](https://github.com/jpe-opentofu/tf-terrakube/commit/0db66c6016fbf0a828d2a66aca3c976034d9e483))
+
+
+### CI
+
+* run the shared disclosure scan on pull requests ([#41](https://github.com/jpe-opentofu/tf-terrakube/issues/41)) ([2aea98c](https://github.com/jpe-opentofu/tf-terrakube/commit/2aea98cb1c1506370611890daf95b054a367e913))
+
 ## [0.18.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.18.0...v0.18.1) (2026-12-23)
 
 
