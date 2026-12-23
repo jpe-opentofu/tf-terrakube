@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.19.0...v0.19.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **terrakube:** remove the read-only executor team ([#49](https://github.com/jpe-opentofu/tf-terrakube/issues/49)) ([01b5bac](https://github.com/jpe-opentofu/tf-terrakube/commit/01b5bac1ddce6daac775caa7d1c3cc110e7b74cc))
+
 ## [0.19.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.18.1...v0.19.0) (2026-12-23)
 
 
