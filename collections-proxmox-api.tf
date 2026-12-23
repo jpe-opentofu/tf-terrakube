@@ -21,7 +21,7 @@ locals {
 resource "terrakube_collection" "proxmox_api" {
   organization_id = terrakube_organization.org.id
   name            = "proxmox-api"
-  description     = "Limit Proxmox API runs to two concurrent operations."
+  description     = "Limit concurrent Proxmox API operations: plans read in parallel, applies write one at a time."
   priority        = 10
 }
 
@@ -29,7 +29,7 @@ resource "terrakube_collection_item" "proxmox_api_plan" {
   organization_id = terrakube_organization.org.id
   collection_id   = terrakube_collection.proxmox_api.id
   key             = "TF_CLI_ARGS_plan"
-  value           = "-parallelism=2"
+  value           = "-parallelism=10"
   description     = "Limit Proxmox plan concurrency."
   category        = "ENV"
   sensitive       = false
@@ -40,7 +40,7 @@ resource "terrakube_collection_item" "proxmox_api_apply" {
   organization_id = terrakube_organization.org.id
   collection_id   = terrakube_collection.proxmox_api.id
   key             = "TF_CLI_ARGS_apply"
-  value           = "-parallelism=2"
+  value           = "-parallelism=1"
   description     = "Limit Proxmox apply concurrency."
   category        = "ENV"
   sensitive       = false
