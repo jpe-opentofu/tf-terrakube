@@ -62,7 +62,7 @@ resource "terrakube_collection_reference" "proxmox_api" {
 
 # No check runs on Sunday, when the nodes restart.
 resource "terrakube_workspace_schedule" "drift" {
-  for_each = var.workspace_ids
+  for_each = { for name, id in var.workspace_ids : name => id if var.attributes[name].weekly_check }
 
   workspace_id = each.value
   template_id  = var.check_template_id
