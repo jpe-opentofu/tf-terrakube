@@ -1,6 +1,6 @@
 mock_provider "terrakube" {}
 
-run "templates_and_drift_schedules_are_defined" {
+run "templates_are_defined" {
   command = plan
 
   module {
@@ -9,7 +9,6 @@ run "templates_and_drift_schedules_are_defined" {
 
   variables {
     organization_id = "00000000-0000-0000-0000-000000000001"
-    workspace_ids   = { first = "workspace-id-1", second = "workspace-id-2" }
   }
 
   assert {
@@ -21,12 +20,23 @@ run "templates_and_drift_schedules_are_defined" {
     error_message = "The templates module must define plan-pr, apply-no-destroy, and drift templates."
   }
 
+}
+
+run "a_check_that_fails_or_finds_a_difference_is_reported" {
+  command = plan
+
+  module {
+    source = "./modules/organization-templates"
+  }
+
+  variables {
+    organization_id = "00000000-0000-0000-0000-000000000001"
+    drift_alert_url = "https://alerts.example.com/topic"
+  }
+
   assert {
-    condition = (
-      length(terrakube_workspace_schedule.drift) == length(local.workspace_ids) &&
-      toset(keys(terrakube_workspace_schedule.drift)) == toset(keys(local.workspace_ids))
-    )
-    error_message = "Each configured workspace must have exactly one drift schedule."
+    condition     = toset(terrakube_organization_notification_configuration.drift[0].trigger_statuses) == toset(["completed", "failed", "cancelled"])
+    error_message = "A check that finds a difference or fails must be reported; noChanges must not."
   }
 }
 
@@ -39,7 +49,6 @@ run "cli_apply_template_binds_the_saved_plan" {
 
   variables {
     organization_id = "00000000-0000-0000-0000-000000000001"
-    workspace_ids   = { first = "workspace-id-1" }
   }
 
   assert {
@@ -60,7 +69,6 @@ run "clerk_template_rejects_deletes_before_its_own_approval" {
 
   variables {
     organization_id = "00000000-0000-0000-0000-000000000001"
-    workspace_ids   = { first = "workspace-id-1" }
     clerk_team_name = "example:terrakube-clerk"
   }
 

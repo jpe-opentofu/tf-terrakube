@@ -78,6 +78,9 @@ variable "deployment_units" {
     workspace = string
     stage     = number
     requires  = optional(set(string), [])
+    # Settings of the workspace, see modules/workspace-settings.
+    runner      = optional(string)
+    proxmox_api = optional(bool)
   }))
   default = {
     biz_docker = {
@@ -95,6 +98,9 @@ variable "catalog_areas" {
     tofu_repo = string
     tofu_root = string
     workspace = string
+    # Settings of the workspace, see modules/workspace-settings.
+    runner      = optional(string)
+    proxmox_api = optional(bool)
   }))
   default  = {}
   nullable = false

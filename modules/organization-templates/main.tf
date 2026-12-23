@@ -7,15 +7,17 @@
 # hand-kept summary — so an edit to a template's flow that drops its
 # approval step fails plan.
 terraform {
+  required_version = ">= 1.11"
+
   required_providers {
     terrakube = {
-      source = "azbuilder/terrakube"
+      source  = "azbuilder/terrakube"
+      version = "~> 0.35.0"
     }
   }
 }
 
 locals {
-  workspace_ids         = var.workspace_ids
   desired_state_enabled = var.desired_state_team_name != null
   clerk_enabled         = var.clerk_team_name != null
 
@@ -266,10 +268,16 @@ resource "terrakube_organization_template" "this" {
   }
 }
 
-resource "terrakube_workspace_schedule" "drift" {
-  for_each = local.workspace_ids
+# A drift plan ends as noChanges when code and live state agree, so completed means that they differ.
+resource "terrakube_organization_notification_configuration" "drift" {
+  count = var.drift_alert_url == null ? 0 : 1
 
-  workspace_id = each.value
-  template_id  = terrakube_organization_template.this["drift"].id
-  schedule     = "0 17 5 ? * MON *"
+  organization_id  = var.organization_id
+  name             = "drift"
+  description      = "Reports a scheduled check that failed or found a difference between code and live state"
+  channel_type     = "WEBHOOK"
+  destination_url  = var.drift_alert_url
+  active           = true
+  trigger_statuses = ["completed", "failed", "cancelled"]
+  template_ids     = [terrakube_organization_template.this["drift"].id]
 }

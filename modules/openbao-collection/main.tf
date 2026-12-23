@@ -1,7 +1,10 @@
 terraform {
+  required_version = ">= 1.11"
+
   required_providers {
     terrakube = {
-      source = "azbuilder/terrakube"
+      source  = "azbuilder/terrakube"
+      version = "~> 0.35.0"
     }
   }
 }
