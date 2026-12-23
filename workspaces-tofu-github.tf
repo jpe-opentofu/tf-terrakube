@@ -54,8 +54,9 @@ locals {
   # The seat App and the release bot may merge into the restricted repositories of these owners.
   tofu_github_org_merge_bypass_app_ids = {
     JacobPEvans    = "[2956476, 3923580]"
-    JacobPEvans-ai = "[2956476]"
+    JacobPEvans-ai = "[2956476, 3923580]"
     jpe-ansible    = "[2956476, 3923580]"
+    jpe-nix        = "[2956476, 3923580]"
   }
 
   tofu_github_org_inputs = {
