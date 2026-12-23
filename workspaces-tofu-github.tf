@@ -142,7 +142,7 @@ resource "terrakube_workspace_cli" "github_org_secrets" {
   organization_id = terrakube_organization.org.id
   project_id      = terrakube_project.github.id
   name            = "github-org-secrets"
-  agent_id        = terrakube_self_hosted_agent.executor[local.workspace_agent_key_by_name["github-org-secrets"]].id
+  agent_id        = terrakube_self_hosted_agent.executor[module.workspace_settings.runners["github-org-secrets"]].id
   description     = "GitHub organization Actions secrets from OpenBao"
   execution_mode  = "remote"
   iac_type        = "tofu"

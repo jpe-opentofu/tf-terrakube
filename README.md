@@ -13,6 +13,11 @@ The stack declares fixed CLI workspaces for this manager, its consumers, and the
 and local workspace families. Consumers select these workspaces through their `cloud` block; they have no repository,
 branch, or directory setting.
 
+## Workspace settings
+
+`workspace-settings.tf` names what is special about each workspace: runner, Proxmox write limit, daily check, run
+triggers. The rest follows from the defaults in [`modules/workspace-settings`](modules/workspace-settings/README.md).
+
 ## Scoped deployment units
 
 The default `biz_docker` unit uses repository `jpe-opentofu/tf-homelab-apps`, root `deployments/biz/docker`, and
@@ -53,13 +58,6 @@ enforce the deployment branch. The module disables CLI remote apply and requires
 [action-v2]: https://github.com/terrakube-io/terrakube-action-github/blob/24949fa3198871bc89baf25c3433ed9414489514/README.md
 
 ## Engines and providers
-
-The stack supports OpenTofu and Terraform versions allowed by `required_version` in the root configuration. Provider constraints and selected versions remain:
-
-| Provider | Constraint | Locked version |
-| --- | --- | --- |
-| `azbuilder/terrakube` | `~> 0.35.0` | `0.35.1` |
-| `hashicorp/vault` | `~> 5.10` | `5.14.0` |
 
 The root cloud configuration selects `iac-platform`. Supply `TF_CLOUD_ORGANIZATION` and `TF_CLOUD_HOSTNAME` at runtime,
 never here.
@@ -125,27 +123,21 @@ Source: ./modules/deployment-units
 
 Version:
 
-### executor\_agent\_selection
-
-Source: ./modules/executor-agent-selection
-
-Version:
-
 ### organization\_templates
 
 Source: ./modules/organization-templates
 
 Version:
 
-### proxmox\_workspace\_selection
-
-Source: ./modules/proxmox-workspace-selection
-
-Version:
-
 ### variable\_collection\_openbao
 
 Source: ./modules/openbao-collection
+
+Version:
+
+### workspace\_settings
+
+Source: ./modules/workspace-settings
 
 Version:
 
@@ -198,6 +190,9 @@ map(object({
     tofu_repo = string
     tofu_root = string
     workspace = string
+    # Settings of the workspace, see modules/workspace-settings.
+    runner      = optional(string)
+    proxmox_api = optional(bool)
   }))
 ```
 
@@ -247,6 +242,9 @@ map(object({
     workspace = string
     stage     = number
     requires  = optional(set(string), [])
+    # Settings of the workspace, see modules/workspace-settings.
+    runner      = optional(string)
+    proxmox_api = optional(bool)
   }))
 ```
 
