@@ -5,6 +5,7 @@ provider "registry.opentofu.org/azbuilder/terrakube" {
   version     = "0.35.1"
   constraints = "~> 0.35.0"
   hashes = [
+    "h1:haekU6voPpXpg70tGa6kZwAFG+mgwP6QhjhfWuzkXcU=",
     "h1:k6mf3YN/nhxUmqdfRPBt7/LgkJN2ZIrzu/2o2CO0y1I=",
     "zh:0d768862331ac63f46cd9c7502eb04eb404202c953d984978d22755f2e3dc8f5",
     "zh:1631225aaf6000552a477fdc7e52e5beb649e838f8cfdc5ccac9f9e59a10c518",
