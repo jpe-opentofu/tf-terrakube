@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.17.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.17.0...v0.17.1) (2026-12-23)
+
+
+### CI
+
+* run the shared disclosure scan on pull requests ([#41](https://github.com/jpe-opentofu/tf-terrakube/issues/41)) ([2aea98c](https://github.com/jpe-opentofu/tf-terrakube/commit/2aea98cb1c1506370611890daf95b054a367e913))
+
 ## [0.17.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.16.0...v0.17.0) (2026-12-22)
 
 
