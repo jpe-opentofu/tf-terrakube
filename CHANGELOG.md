@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.17.1...v0.18.0) (2026-12-23)
+
+
+### Features
+
+* **terrakube:** let the release App merge in two more restricted organizations ([#43](https://github.com/jpe-opentofu/tf-terrakube/issues/43)) ([ccdae64](https://github.com/jpe-opentofu/tf-terrakube/commit/ccdae6434dffd45a1ee238ebd52e8d90ec68b3b1))
+
 ## [0.17.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.17.0...v0.17.1) (2026-12-23)
 
 
