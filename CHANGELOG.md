@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.19.2...v0.20.0) (2026-12-23)
+
+
+### Features
+
+* **workspaces:** let a workspace switch its weekly check off ([#53](https://github.com/jpe-opentofu/tf-terrakube/issues/53)) ([f6bd9d4](https://github.com/jpe-opentofu/tf-terrakube/commit/f6bd9d4278dbc0832339dc792ba85e71cb5f9142))
+
 ## [0.19.2](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.19.1...v0.19.2) (2026-12-23)
 
 
