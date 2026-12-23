@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.2](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.19.1...v0.19.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **proxmox:** read four objects at a time in a plan ([#51](https://github.com/jpe-opentofu/tf-terrakube/issues/51)) ([cfd05bf](https://github.com/jpe-opentofu/tf-terrakube/commit/cfd05bfe4c64ad578ca2a6fd411118b2a7c12162))
+
 ## [0.19.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.19.0...v0.19.1) (2026-12-23)
 
 
