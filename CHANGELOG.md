@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.18.0...v0.18.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **proxmox:** read in parallel, write one at a time ([#45](https://github.com/jpe-opentofu/tf-terrakube/issues/45)) ([0db66c6](https://github.com/jpe-opentofu/tf-terrakube/commit/0db66c6016fbf0a828d2a66aca3c976034d9e483))
+
 ## [0.18.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.17.1...v0.18.0) (2026-12-23)
 
 
