@@ -25,8 +25,8 @@ run "settings_follow_from_attributes_and_not_from_names" {
   }
 
   assert {
-    condition     = keys(terrakube_collection_reference.proxmox_api) == ["base"] && terrakube_collection_item.proxmox_api_apply.value == "-parallelism=1"
-    error_message = "Exactly the workspaces that write to the Proxmox API apply one change at a time."
+    condition     = keys(terrakube_collection_reference.proxmox_api) == ["base"] && [terrakube_collection_item.proxmox_api_plan.value, terrakube_collection_item.proxmox_api_apply.value] == ["-parallelism=4", "-parallelism=1"]
+    error_message = "Exactly the workspaces that write to the Proxmox API read four objects and write one at a time."
   }
 
   assert {
