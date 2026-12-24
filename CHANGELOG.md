@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.20.1...v0.21.0) (2026-12-24)
+
+
+### Features
+
+* add the tf-agents workspace in its own project ([#57](https://github.com/jpe-opentofu/tf-terrakube/issues/57)) ([51b8efb](https://github.com/jpe-opentofu/tf-terrakube/commit/51b8efbe3f7270b734883c0f21fe97c50b6e5eac))
+
 ## [0.20.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.20.0...v0.20.1) (2026-12-24)
 
 
