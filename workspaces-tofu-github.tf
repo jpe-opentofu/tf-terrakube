@@ -18,7 +18,7 @@ locals {
       hcl         = true
     }
     merge_bypass_app_ids = {
-      value       = "[2956476, 3923580]"
+      value       = "[2740, 2956476, 3923580, 4282473]"
       description = "GitHub App IDs allowed to update repositories listed in merge-restriction.yml through pull requests"
       hcl         = true
     }
@@ -44,6 +44,7 @@ locals {
     org_automerge_manual_enforcement = "evaluate"
     dryvist_org_extras               = "false"
     automation_bypass_app_ids        = "[2956476, 3923580, 4282473]"
+    merge_bypass_app_ids             = "[2956476, 3923580, 4282473]"
   }
 
   # GitHub rejects a bypass actor whose app is not installed in the org.
@@ -51,12 +52,10 @@ locals {
     JacobPEvans = "[2956476, 3923580, 4241562, 4282473]"
   }
 
-  # The seat App and the release bot may merge into the restricted repositories of these owners.
+  # Renovate (2740) also merges its own pull requests for these owners.
   tofu_github_org_merge_bypass_app_ids = {
-    JacobPEvans    = "[2956476, 3923580]"
-    JacobPEvans-ai = "[2956476, 3923580]"
-    jpe-ansible    = "[2956476, 3923580]"
-    jpe-nix        = "[2956476, 3923580]"
+    for org in ["JacobPEvans-ai", "jpe-ai-agents", "jpe-ansible", "jpe-nix", "jpe-openbao-plugin-secrets"] :
+    org => "[2740, 2956476, 3923580, 4282473]"
   }
 
   tofu_github_org_inputs = {
@@ -66,7 +65,7 @@ locals {
       value = (
         pair[1] == "github_owner" ? pair[0] :
         pair[1] == "automation_bypass_app_ids" ? lookup(local.tofu_github_org_bypass_app_ids, pair[0], local.tofu_github_org_overrides[pair[1]]) :
-        pair[1] == "merge_bypass_app_ids" ? lookup(local.tofu_github_org_merge_bypass_app_ids, pair[0], "[]") :
+        pair[1] == "merge_bypass_app_ids" ? lookup(local.tofu_github_org_merge_bypass_app_ids, pair[0], local.tofu_github_org_overrides[pair[1]]) :
         lookup(local.tofu_github_org_overrides, pair[1], local.tofu_github_inputs[pair[1]].value)
       )
       description = local.tofu_github_inputs[pair[1]].description
