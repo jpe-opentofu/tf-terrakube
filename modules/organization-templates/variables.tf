@@ -19,4 +19,10 @@ variable "drift_alert_url" {
   description = "Webhook that receives drift results; null sends none."
   type        = string
   default     = null
+
+  # Terrakube encodes the address once more when it sends, so an encoded character arrives broken.
+  validation {
+    condition     = !strcontains(coalesce(var.drift_alert_url, "none"), "%")
+    error_message = "drift_alert_url must not hold percent-encoded characters."
+  }
 }
