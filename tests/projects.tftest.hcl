@@ -9,7 +9,7 @@ run "projects_and_workspace_project_ids_are_declared" {
 
   assert {
     condition = alltrue([
-      for project in ["proxmox", "platform", "github", "network", "cloud", "apps"] : can(regex(
+      for project in ["proxmox", "platform", "github", "network", "cloud", "apps", "agents"] : can(regex(
         "resource\\s+\"terrakube_project\"\\s+\"${project}\"\\s*\\{[^}]*name\\s*=\\s*\"${project}\"",
         file("${path.module}/../../../projects.tf")
       ))
@@ -55,13 +55,13 @@ run "projects_and_workspace_project_ids_are_declared" {
         "project_id\\s*=\\s*terrakube_project\\.[a-z0-9_-]+\\.id",
         file("${path.module}/../../../workspaces-deployment-units.tf")
         )) == length(regexall(
-        "project_id\\s*=\\s*terrakube_project\\.(proxmox|platform|github|network|cloud|apps)\\.id",
+        "project_id\\s*=\\s*terrakube_project\\.(proxmox|platform|github|network|cloud|apps|agents)\\.id",
         file("${path.module}/../../../workspaces.tf")
         )) + length(regexall(
-        "project_id\\s*=\\s*terrakube_project\\.(proxmox|platform|github|network|cloud|apps)\\.id",
+        "project_id\\s*=\\s*terrakube_project\\.(proxmox|platform|github|network|cloud|apps|agents)\\.id",
         file("${path.module}/../../../workspaces-tofu-github.tf")
         )) + length(regexall(
-        "project_id\\s*=\\s*terrakube_project\\.(proxmox|platform|github|network|cloud|apps)\\.id",
+        "project_id\\s*=\\s*terrakube_project\\.(proxmox|platform|github|network|cloud|apps|agents)\\.id",
         file("${path.module}/../../../workspaces-deployment-units.tf")
       ))
     )

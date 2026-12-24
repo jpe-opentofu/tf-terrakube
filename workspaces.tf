@@ -221,6 +221,17 @@ resource "terrakube_workspace_cli" "tf_smarthome" {
   iac_version     = var.tofu_version
 }
 
+resource "terrakube_workspace_cli" "tf_agents" {
+  organization_id = terrakube_organization.org.id
+  project_id      = terrakube_project.agents.id
+  name            = "tf-agents"
+  agent_id        = terrakube_self_hosted_agent.executor[module.workspace_settings.runners["tf-agents"]].id
+  description     = "Agents group: Slack apps of the agents"
+  execution_mode  = "remote"
+  iac_type        = "tofu"
+  iac_version     = var.tofu_version
+}
+
 locals {
   workspace_ids = merge(local.existing_workspace_ids, module.deployment_workspaces.workspace_ids)
 
@@ -239,6 +250,7 @@ locals {
     tofu-proxmox-aws-infra      = terrakube_workspace_cli.tofu_proxmox_aws_infra.id
     tofu-proxmox-servarr-config = terrakube_workspace_cli.tofu_proxmox_servarr_config.id
     tf-smarthome                = terrakube_workspace_cli.tf_smarthome.id
+    tf-agents                   = terrakube_workspace_cli.tf_agents.id
     }, {
     for org, workspace in terrakube_workspace_cli.tofu_github_org : "tofu-github-${org}" => workspace.id
   })

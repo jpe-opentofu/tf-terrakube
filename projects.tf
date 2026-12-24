@@ -33,3 +33,9 @@ resource "terrakube_project" "apps" {
   name            = "apps"
   description     = "Application and smart-home workspaces"
 }
+
+resource "terrakube_project" "agents" {
+  organization_id = terrakube_organization.org.id
+  name            = "agents"
+  description     = "Coding agents, their sandboxes and their chat apps"
+}
