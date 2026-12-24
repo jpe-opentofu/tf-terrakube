@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.22.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.21.0...v0.22.0) (2026-12-24)
+
+
+### Features
+
+* **tofu-github:** name the merge Apps for every owner ([#59](https://github.com/jpe-opentofu/tf-terrakube/issues/59)) ([31ead90](https://github.com/jpe-opentofu/tf-terrakube/commit/31ead90ca83b530a49a1958ae357cfc832a8b92c))
+
 ## [0.21.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.20.1...v0.21.0) (2026-12-24)
 
 
