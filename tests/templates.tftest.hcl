@@ -40,6 +40,21 @@ run "a_check_that_fails_or_finds_a_difference_is_reported" {
   }
 }
 
+run "an_encoded_alert_address_is_refused" {
+  command = plan
+
+  module {
+    source = "./modules/organization-templates"
+  }
+
+  variables {
+    organization_id = "00000000-0000-0000-0000-000000000001"
+    drift_alert_url = "https://alerts.example.com/topic?message=%7B"
+  }
+
+  expect_failures = [var.drift_alert_url]
+}
+
 run "cli_apply_template_binds_the_saved_plan" {
   command = plan
 

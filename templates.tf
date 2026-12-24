@@ -1,10 +1,6 @@
 locals {
-  # The alert hub is served under the same domain as the Terrakube API and renders the webhook's JSON with this template.
-  drift_alert_message = "{{.workspace}}: {{if eq .status \"completed\"}}live state and code differ{{else}}check {{.status}}{{with .failureReason}} ({{.}}){{end}}{{end}} {{.runUrl}}"
-  drift_alert_url = join("", [
-    replace(var.terrakube_endpoint, "terrakube-api.", "ntfy."),
-    "/observability?template=yes&priority=high&title=${urlencode("Terrakube check")}&message=${urlencode(local.drift_alert_message)}",
-  ])
+  # The alert hub is served under the same domain as the Terrakube API and renders the webhook's JSON with its template "terrakube".
+  drift_alert_url = "${replace(var.terrakube_endpoint, "terrakube-api.", "ntfy.")}/observability?template=terrakube"
 }
 
 # Template resources live in a child module so their plan can be tested without
