@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.20.0...v0.20.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **templates:** let the alert hub render the text of a check alert ([#55](https://github.com/jpe-opentofu/tf-terrakube/issues/55)) ([b382ada](https://github.com/jpe-opentofu/tf-terrakube/commit/b382adaa66170c3fc50a0539df0bc0bf275e863e))
+
 ## [0.20.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.19.2...v0.20.0) (2026-12-23)
 
 
