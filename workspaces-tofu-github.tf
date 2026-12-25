@@ -44,7 +44,7 @@ locals {
     org_automerge_manual_enforcement = "evaluate"
     dryvist_org_extras               = "false"
     automation_bypass_app_ids        = "[2956476, 3923580, 4282473]"
-    merge_bypass_app_ids             = "[2956476, 3923580, 4282473]"
+    merge_bypass_app_ids             = "[2956476, 3923580]"
   }
 
   # GitHub rejects a bypass actor whose app is not installed in the org.
@@ -53,10 +53,13 @@ locals {
   }
 
   # Renovate (2740) also merges its own pull requests for these owners.
-  tofu_github_org_merge_bypass_app_ids = {
+  # App 4282473 merges its own pull requests in JacobPEvans.
+  tofu_github_org_merge_bypass_app_ids = merge({
     for org in ["JacobPEvans-ai", "jpe-ai-agents", "jpe-ansible", "jpe-nix", "jpe-openbao-plugin-secrets"] :
-    org => "[2740, 2956476, 3923580, 4282473]"
-  }
+    org => "[2740, 2956476, 3923580]"
+    }, {
+    JacobPEvans = "[2956476, 3923580, 4282473]"
+  })
 
   tofu_github_org_inputs = {
     for pair in setproduct(local.tofu_github_orgs, keys(local.tofu_github_inputs)) : "${pair[0]}:${pair[1]}" => {
