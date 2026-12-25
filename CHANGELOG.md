@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.22.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.22.0...v0.22.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **tofu-github:** scope one merge App to the owner that uses it ([#61](https://github.com/jpe-opentofu/tf-terrakube/issues/61)) ([1c35268](https://github.com/jpe-opentofu/tf-terrakube/commit/1c352689cad97f260bd8d2678575eb76d2615de7))
+
 ## [0.22.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.21.0...v0.22.0) (2026-12-24)
 
 
