@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.22.1...v0.23.0) (2026-12-26)
+
+
+### Features
+
+* add the package cache workspaces ([#63](https://github.com/jpe-opentofu/tf-terrakube/issues/63)) ([971b7b6](https://github.com/jpe-opentofu/tf-terrakube/commit/971b7b6aeb00a031d246d537d36f7e96996e0bff))
+
 ## [0.22.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.22.0...v0.22.1) (2026-12-25)
 
 
