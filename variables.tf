@@ -88,6 +88,17 @@ variable "deployment_units" {
       workspace = "tf-homelab-apps-biz-docker"
       stage     = 0
     }
+    biz_nexus = {
+      root      = "deployments/biz/nexus"
+      workspace = "tf-homelab-apps-biz-nexus"
+      stage     = 0
+    }
+    biz_nexus_repositories = {
+      root      = "deployments/biz/nexus-repositories"
+      workspace = "tf-homelab-apps-biz-nexus-repositories"
+      stage     = 1
+      requires  = ["biz_nexus"]
+    }
   }
   nullable = false
 }
