@@ -20,8 +20,7 @@ triggers. The rest follows from the defaults in [`modules/workspace-settings`](m
 
 ## Scoped deployment units
 
-The default `biz_docker` unit uses repository `jpe-opentofu/tf-homelab-apps`, root `deployments/biz/docker`, and
-workspace `tf-homelab-apps-biz-docker`. The approval team defaults to `TERRAFORM_CLI`.
+Default units use repository `jpe-opentofu/tf-homelab-apps`. The approval team defaults to `TERRAFORM_CLI`.
 
 `catalog_areas` defaults to `{}` and maps each area to its repository slug or HTTPS URL, OpenTofu root, and workspace:
 
@@ -63,12 +62,6 @@ The root cloud configuration selects `iac-platform`. Supply `TF_CLOUD_ORGANIZATI
 never here.
 
 ## Inputs and outputs
-
-Root inputs include:
-
-- `organization_name`, `admin_group`, and `tofu_version`.
-- `terrakube_endpoint`, `openbao_address`, `openbao_workload_audience`, and `openbao_workload_auth_path`.
-- `desired_state_repo`, `desired_state_ref`, and `clerk_workspaces`.
 
 Review plans for workspace names, identity, execution mode, providers, imports, and variable changes.
 
@@ -256,6 +249,19 @@ Default:
     "root": "deployments/biz/docker",
     "stage": 0,
     "workspace": "tf-homelab-apps-biz-docker"
+  },
+  "biz_nexus": {
+    "root": "deployments/biz/nexus",
+    "stage": 0,
+    "workspace": "tf-homelab-apps-biz-nexus"
+  },
+  "biz_nexus_repositories": {
+    "requires": [
+      "biz_nexus"
+    ],
+    "root": "deployments/biz/nexus-repositories",
+    "stage": 1,
+    "workspace": "tf-homelab-apps-biz-nexus-repositories"
   }
 }
 ```
