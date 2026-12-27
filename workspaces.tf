@@ -235,7 +235,9 @@ resource "terrakube_workspace_cli" "tf_agents" {
 locals {
   workspace_ids = merge(local.existing_workspace_ids, module.deployment_workspaces.workspace_ids)
 
-  existing_workspace_ids = merge({
+  github_events_ids = { for name, workspace in terrakube_workspace_cli.github_events : name => workspace.id }
+
+  existing_workspace_ids = merge(local.github_events_ids, {
     iac-platform                = terrakube_workspace_cli.iac_platform.id
     iac-platform-semaphore      = terrakube_workspace_cli.iac_platform_semaphore.id
     tofu-github                 = terrakube_workspace_cli.tofu_github.id

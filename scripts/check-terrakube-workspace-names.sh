@@ -3,9 +3,9 @@
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-allowed='^(iac-platform|iac-platform-semaphore|tofu-aws-production|tofu-github|tofu-github-jpe-cribl-packs|tofu-proxmox|tofu-proxmox-aws-infra|tofu-proxmox-servarr-config|tofu-runs-on|tofu-unifi)$'
+allowed='^(aws-github-events|aws-github-events-role|iac-platform|iac-platform-semaphore|tofu-aws-production|tofu-github|tofu-github-jpe-cribl-packs|tofu-proxmox|tofu-proxmox-aws-infra|tofu-proxmox-servarr-config|tofu-runs-on|tofu-unifi)$'
 
-hits=$({ grep -rnoE --include='*.tf' '"(tofu|iac)-[a-z0-9-]*[a-z0-9]"' "$repo_root" || true; } \
+hits=$({ grep -rnoE --include='*.tf' '"(aws|tofu|iac)-[a-z0-9-]*[a-z0-9]"' "$repo_root" || true; } \
   | while IFS= read -r hit; do
       name=${hit##*:\"}; name=${name%\"}
       [[ $name =~ $allowed ]] || printf '%s\n' "${hit%%:\"*}: workspace-shaped literal outside the public allowlist"

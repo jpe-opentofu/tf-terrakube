@@ -11,16 +11,25 @@ locals {
     for workspace in setunion(keys(local.stored_workspace_variables), keys(var.workspace_variables)) :
     workspace => merge(try(local.stored_workspace_variables[workspace], {}), try(var.workspace_variables[workspace], {}))
   }
+  # The bootstrap workspace also takes broker_user_name. Only the region and boundary apply to both roots.
+  github_events_shared = {
+    for key, input in try(local.workspace_variables["aws-github-events-role"], {}) :
+    key => input if contains(["aws_region", "boundary_policy_name"], key)
+  }
 }
 
 module "cli_workspace_variables" {
   source = "./modules/cli-workspace-variables"
 
   organization_id = terrakube_organization.org.id
-  workspace_ids = {
+  workspace_ids = merge(local.github_events_ids, {
     iac-platform-semaphore = terrakube_workspace_cli.iac_platform_semaphore.id
-  }
-  workspace_variables = local.workspace_variables
+  })
+  workspace_variables = merge(local.workspace_variables, {
+    aws-github-events = merge(local.github_events_shared, {
+      vault_secret_path = { value = "apps/github-events" }
+    })
+  })
   reserved_variable_names = {
     iac-platform-semaphore = ["openbao_address", "recurring_jobs_enabled"]
   }
