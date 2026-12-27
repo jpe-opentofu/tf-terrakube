@@ -6,6 +6,8 @@ locals {
 
   workspace_attributes = merge(
     {
+      aws-github-events      = { runner = "executor-2" }
+      aws-github-events-role = { runner = "executor-2", weekly_check = false }
       github-org-secrets     = { runner = "executor-2" }
       iac-platform           = { daily_check = true }
       iac-platform-semaphore = { daily_check = true }

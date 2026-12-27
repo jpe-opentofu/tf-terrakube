@@ -80,12 +80,20 @@ run "cli_workspace_variables_are_removed_before_deployment_module_input" {
 
   assert {
     condition = can(regex(
-      "workspace_ids\\s*=\\s*\\{\\s*iac-platform-semaphore\\s*=\\s*terrakube_workspace_cli\\.iac_platform_semaphore\\.id\\s*\\}",
+      "workspace_ids\\s*=\\s*merge\\(local\\.github_events_ids,\\s*\\{\\s*iac-platform-semaphore\\s*=\\s*terrakube_workspace_cli\\.iac_platform_semaphore\\.id\\s*\\}\\)",
       file("${path.module}/../../../workspaces-deployment-units.tf")
       )) && can(regex(
       "workspace_variables\\s*=\\s*module\\.cli_workspace_variables\\.deployment_workspace_variables",
       file("${path.module}/../../../workspaces-deployment-units.tf")
     ))
     error_message = "Only explicitly mapped CLI workspaces receive their variables, and deployment-units gets the filtered map."
+  }
+
+  assert {
+    condition = alltrue([
+      for setting in ["aws-github-events-role", "aws_region", "boundary_policy_name", "apps/github-events"] :
+      strcontains(file("${path.module}/../../../workspaces-deployment-units.tf"), "\"${setting}\"")
+    ])
+    error_message = "The event queue takes its region and boundary from bootstrap and publishes to its own path."
   }
 }
