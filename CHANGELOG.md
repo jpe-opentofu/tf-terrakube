@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.24.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.23.0...v0.24.0) (2026-12-27)
+
+
+### Features
+
+* add the workspaces of the GitHub event queue ([#65](https://github.com/jpe-opentofu/tf-terrakube/issues/65)) ([4300603](https://github.com/jpe-opentofu/tf-terrakube/commit/4300603ea9cfde5cddcb7a9cbb1bc546d3e3efe3))
+
 ## [0.23.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.22.1...v0.23.0) (2026-12-26)
 
 
