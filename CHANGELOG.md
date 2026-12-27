@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.24.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.24.0...v0.24.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* run the events role workspace by hand ([#67](https://github.com/jpe-opentofu/tf-terrakube/issues/67)) ([7db4375](https://github.com/jpe-opentofu/tf-terrakube/commit/7db43753a85cdf0cbcdeb7ce0b8ad16d89313cbc))
+
 ## [0.24.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.23.0...v0.24.0) (2026-12-27)
 
 
