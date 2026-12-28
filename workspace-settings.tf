@@ -15,6 +15,7 @@ locals {
       slack-apps                  = { runner = "executor-2", weekly_check = false }
       tf-agents                   = { runner = "executor-2", weekly_check = false }
       tf-cloudflare               = { runner = "executor-2", weekly_check = false }
+      tf-hermes                   = merge(local.proxmox_attributes, { weekly_check = false })
       tf-smarthome                = {}
       tofu-aws-production         = { runner = "executor-2" }
       tofu-github                 = local.github_attributes

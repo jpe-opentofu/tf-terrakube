@@ -253,6 +253,7 @@ locals {
     tofu-proxmox-servarr-config = terrakube_workspace_cli.tofu_proxmox_servarr_config.id
     tf-smarthome                = terrakube_workspace_cli.tf_smarthome.id
     tf-agents                   = terrakube_workspace_cli.tf_agents.id
+    tf-hermes                   = terrakube_workspace_cli.tf_hermes.id
     }, {
     for org, workspace in terrakube_workspace_cli.tofu_github_org : "tofu-github-${org}" => workspace.id
   })
