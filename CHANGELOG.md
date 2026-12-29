@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.27.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.26.0...v0.27.0) (2026-12-29)
+
+
+### Features
+
+* add the tf-proxmox-ai workspace ([#75](https://github.com/jpe-opentofu/tf-terrakube/issues/75)) ([af73b8d](https://github.com/jpe-opentofu/tf-terrakube/commit/af73b8d7d10a80c2173eec4899df68b78e66a330))
+
 ## [0.26.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.25.0...v0.26.0) (2026-12-29)
 
 
