@@ -326,7 +326,7 @@ Description: OpenTofu version pinned across all workspaces.
 
 Type: `string`
 
-Default: `"1.12.2"`
+Default: `"1.13.14"`
 
 ### workspace\_variables
 

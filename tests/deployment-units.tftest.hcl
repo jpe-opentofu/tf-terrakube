@@ -2,7 +2,7 @@ mock_provider "terrakube" {}
 
 variables {
   organization_id = "00000000-0000-0000-0000-000000000001"
-  tofu_version    = "1.12.2"
+  tofu_version    = "1.13.14"
   workspace_agent_keys = {
     "tf-homelab-apps-biz-docker"       = "executor-3"
     "tf-homelab-apps-synthetic-docker" = "executor-3"

@@ -13,11 +13,11 @@ variable "admin_group" {
 variable "tofu_version" {
   description = "OpenTofu version pinned across all workspaces."
   type        = string
-  default     = "1.12.2"
+  default     = "1.13.14"
 
   validation {
     condition     = can(regex("^\\d+\\.\\d+\\.\\d+$", var.tofu_version))
-    error_message = "tofu_version must be a plain semver like 1.12.2."
+    error_message = "tofu_version must be a plain semver like 1.13.14."
   }
 }
 
