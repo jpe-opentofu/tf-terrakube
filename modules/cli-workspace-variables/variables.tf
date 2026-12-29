@@ -9,10 +9,11 @@ variable "workspace_ids" {
 }
 
 variable "workspace_variables" {
-  description = "Non-secret Terraform variables keyed by workspace, then variable name."
+  description = "Terraform variables keyed by workspace, then variable name."
   type = map(map(object({
     value       = string
     hcl         = optional(bool, false)
+    sensitive   = optional(bool, false)
     description = optional(string, "")
   })))
 }

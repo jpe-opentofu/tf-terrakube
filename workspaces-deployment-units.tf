@@ -1,12 +1,16 @@
-# Private, non-secret workspace inputs live in OpenBao KV mount `config`, path
+# Private workspace inputs live in OpenBao KV mount `config`, path
 # `terrakube/workspace-variables`, field `workspaces`: a JSON object keyed by
-# workspace, then variable name. Committed `workspace_variables` entries win.
+# workspace, then variable name. Committed `workspace_variables` entries win. A stored entry is
+# sensitive in Terrakube unless it says `"sensitive": false`.
 data "vault_generic_secret" "workspace_variables" {
   path = "config/terrakube/workspace-variables"
 }
 
 locals {
-  stored_workspace_variables = jsondecode(nonsensitive(data.vault_generic_secret.workspace_variables.data_json)).workspaces
+  stored_workspace_variables = {
+    for workspace, inputs in jsondecode(nonsensitive(data.vault_generic_secret.workspace_variables.data_json)).workspaces :
+    workspace => { for name, input in inputs : name => merge({ sensitive = true }, input) }
+  }
   workspace_variables = {
     for workspace in setunion(keys(local.stored_workspace_variables), keys(var.workspace_variables)) :
     workspace => merge(try(local.stored_workspace_variables[workspace], {}), try(var.workspace_variables[workspace], {}))
@@ -23,7 +27,7 @@ module "cli_workspace_variables" {
 
   organization_id = terrakube_organization.org.id
   workspace_ids = merge(local.github_events_ids, {
-    iac-platform-semaphore = terrakube_workspace_cli.config["iac-platform-semaphore"].id
+    for name in ["iac-platform-semaphore", "tofu-proxmox-aws-infra"] : name => terrakube_workspace_cli.config[name].id
   })
   workspace_variables = merge(local.workspace_variables, {
     aws-github-events = merge(local.github_events_shared, {
