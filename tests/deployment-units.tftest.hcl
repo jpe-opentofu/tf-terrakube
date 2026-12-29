@@ -354,13 +354,15 @@ run "workspace_variables_reach_their_workspace" {
       example-workspace = {
         deployment_section = { value = "example_section" }
         network_key        = { value = "example", hcl = false }
+        alarm_address      = { value = "alarm@example.invalid", sensitive = true }
       }
     }
   }
 
   assert {
     condition = (
-      length(terrakube_workspace_variable.unit) == 2 &&
+      length(terrakube_workspace_variable.unit) == 3 &&
+      terrakube_workspace_variable.unit["example-workspace:alarm_address"].sensitive &&
       terrakube_workspace_variable.unit["example-workspace:deployment_section"].value == "example_section" &&
       terrakube_workspace_variable.unit["example-workspace:deployment_section"].category == "TERRAFORM" &&
       !terrakube_workspace_variable.unit["example-workspace:deployment_section"].hcl &&

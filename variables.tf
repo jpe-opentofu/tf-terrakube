@@ -146,6 +146,7 @@ variable "workspace_variables" {
   type = map(map(object({
     value       = string
     hcl         = optional(bool, false)
+    sensitive   = optional(bool, false)
     description = optional(string, "")
   })))
   default  = {}

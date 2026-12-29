@@ -107,6 +107,6 @@ resource "terrakube_workspace_variable" "unit" {
   value           = each.value.value
   description     = each.value.description
   category        = "TERRAFORM"
-  sensitive       = false
+  sensitive       = each.value.sensitive
   hcl             = each.value.hcl
 }
