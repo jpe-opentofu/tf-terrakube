@@ -1,0 +1,88 @@
+projects:
+  agents: Coding agents, their sandboxes and their chat apps
+  apps: Application and smart-home workspaces
+  cloud: Cloud provider infrastructure
+  github: GitHub organization governance
+  network: Network and DNS configuration
+  platform: Terrakube and infrastructure platform services
+  proxmox: Proxmox infrastructure and its supporting services
+
+# weekly_check: a scheduled check needs the code that an apply stores, so a workspace without an apply turns it off.
+workspaces:
+  aws-github-events:
+    project: cloud
+    description: GitHub event queue and deployment role
+    runner: executor-2
+  aws-github-events-role:
+    project: cloud
+    description: GitHub event queue and deployment role
+    # This root runs by hand; Terrakube keeps only its state.
+    execution_mode: local
+    runner: executor-2
+    weekly_check: false
+  github-org-secrets:
+    project: github
+    description: GitHub organization Actions secrets from OpenBao
+    runner: executor-2
+  iac-platform:
+    project: platform
+    description: Terrakube workspaces-as-code for this instance (self-hosted state)
+    daily_check: true
+  iac-platform-semaphore:
+    project: platform
+    description: Semaphore project, repositories, inventories, templates and schedules
+    daily_check: true
+  slack-apps:
+    project: apps
+    description: Slack app manifests as code
+    runner: executor-2
+    weekly_check: false
+  tf-agents:
+    project: agents
+    description: "Agents group: Slack apps of the agents"
+    runner: executor-2
+    weekly_check: false
+  tf-cloudflare:
+    project: network
+    description: Cloudflare infrastructure as code
+    runner: executor-2
+    weekly_check: false
+  tf-smarthome:
+    project: apps
+    description: Home-automation guests
+  tofu-aws-production:
+    project: cloud
+    description: Production AWS infrastructure
+    runner: executor-2
+  tofu-github:
+    project: github
+    description: GitHub org governance as code (rulesets, labels, repo settings)
+    runner: executor-2
+    daily_check: true
+  tofu-github-jpe-cribl-packs:
+    project: github
+    description: Create-only GitHub pack repositories in the jpe-cribl organization
+    runner: executor-2
+    daily_check: true
+  tofu-proxmox:
+    project: proxmox
+    description: Core Proxmox homelab infrastructure
+    runner: executor-1
+    proxmox_api: true
+  tofu-proxmox-aws-infra:
+    project: cloud
+    description: Public AWS and Route53 resources supporting the Proxmox homelab
+    runner: executor-1
+    proxmox_api: true
+  tofu-proxmox-servarr-config:
+    project: apps
+    description: Servarr application configuration
+    runner: executor-1
+    proxmox_api: true
+  tofu-runs-on:
+    project: platform
+    description: RunsOn infrastructure for self-hosted GitHub Actions runners
+    runner: executor-2
+  tofu-unifi:
+    project: network
+    description: UniFi network configuration and policy

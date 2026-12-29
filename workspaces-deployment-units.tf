@@ -23,7 +23,7 @@ module "cli_workspace_variables" {
 
   organization_id = terrakube_organization.org.id
   workspace_ids = merge(local.github_events_ids, {
-    iac-platform-semaphore = terrakube_workspace_cli.iac_platform_semaphore.id
+    iac-platform-semaphore = terrakube_workspace_cli.config["iac-platform-semaphore"].id
   })
   workspace_variables = merge(local.workspace_variables, {
     aws-github-events = merge(local.github_events_shared, {
@@ -39,7 +39,7 @@ module "deployment_workspaces" {
   source = "./modules/deployment-units"
 
   organization_id          = terrakube_organization.org.id
-  project_id               = terrakube_project.apps.id
+  project_id               = terrakube_project.config["apps"].id
   tofu_version             = var.tofu_version
   existing_workspace_names = concat(keys(local.existing_workspace_ids), tolist(local.terrakube_local_workspaces))
   deployment_units         = var.deployment_units

@@ -81,7 +81,7 @@ resource "terrakube_workspace_variable" "tofu_github_inputs" {
   for_each = local.tofu_github_inputs
 
   organization_id = terrakube_organization.org.id
-  workspace_id    = terrakube_workspace_cli.tofu_github.id
+  workspace_id    = terrakube_workspace_cli.config["tofu-github"].id
   key             = each.key
   value           = each.value.value
   description     = each.value.description
@@ -92,7 +92,7 @@ resource "terrakube_workspace_variable" "tofu_github_inputs" {
 
 resource "terrakube_workspace_variable" "tofu_github_jpe_cribl_packs_names" {
   organization_id = terrakube_organization.org.id
-  workspace_id    = terrakube_workspace_cli.tofu_github_jpe_cribl_packs.id
+  workspace_id    = terrakube_workspace_cli.config["tofu-github-jpe-cribl-packs"].id
   key             = "pack_repo_names"
   value           = "[]"
   description     = "Cribl pack repository names selected for this run"
@@ -118,7 +118,7 @@ resource "terrakube_policy_set" "tofu_github_jpe_cribl_packs_create_only" {
 
 resource "terrakube_policy_attachment" "tofu_github_jpe_cribl_packs_create_only" {
   policy_set_id = terrakube_policy_set.tofu_github_jpe_cribl_packs_create_only.id
-  workspace_id  = terrakube_workspace_cli.tofu_github_jpe_cribl_packs.id
+  workspace_id  = terrakube_workspace_cli.config["tofu-github-jpe-cribl-packs"].id
 }
 
 # Adopts the variable that already exists on this owner's workspace.
@@ -138,15 +138,4 @@ resource "terrakube_workspace_variable" "tofu_github_org_inputs" {
   category        = "TERRAFORM"
   sensitive       = false
   hcl             = each.value.hcl
-}
-
-resource "terrakube_workspace_cli" "github_org_secrets" {
-  organization_id = terrakube_organization.org.id
-  project_id      = terrakube_project.github.id
-  name            = "github-org-secrets"
-  agent_id        = terrakube_self_hosted_agent.executor[module.workspace_settings.runners["github-org-secrets"]].id
-  description     = "GitHub organization Actions secrets from OpenBao"
-  execution_mode  = "remote"
-  iac_type        = "tofu"
-  iac_version     = var.tofu_version
 }
