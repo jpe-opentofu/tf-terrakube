@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.25.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.24.1...v0.25.0) (2026-12-29)
+
+
+### Features
+
+* run every workspace on OpenTofu 1.13.14 ([#71](https://github.com/jpe-opentofu/tf-terrakube/issues/71)) ([45cd0b4](https://github.com/jpe-opentofu/tf-terrakube/commit/45cd0b40bdb522c7bc76c983c9308f98263f612f))
+
 ## [0.24.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.24.0...v0.24.1) (2026-12-27)
 
 
