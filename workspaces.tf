@@ -22,6 +22,11 @@ import {
   id = "${terrakube_organization.org.id},${data.terrakube_workspace.tf_proxmox_ai.id}"
 }
 
+import {
+  to = terrakube_workspace_variable.openbao_role["tf-proxmox-ai"]
+  id = "${terrakube_organization.org.id},${data.terrakube_workspace.tf_proxmox_ai.id},00f3ab48-a4e4-45f9-94e6-6b9e927e0ef5"
+}
+
 data "vault_generic_secret" "local_workspaces" {
   path = "config/terrakube/local-workspaces"
 }
