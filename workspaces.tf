@@ -12,14 +12,19 @@ resource "terrakube_workspace_cli" "config" {
   iac_version     = var.tofu_version
 }
 
-data "terrakube_workspace" "slack_apps" {
-  name         = "slack-apps"
+data "terrakube_workspace" "tf_proxmox_ai" {
+  name         = "tf-proxmox-ai"
   organization = var.organization_name
 }
 
 import {
-  to = terrakube_workspace_cli.config["slack-apps"]
-  id = "${terrakube_organization.org.id},${data.terrakube_workspace.slack_apps.id}"
+  to = terrakube_workspace_cli.config["tf-proxmox-ai"]
+  id = "${terrakube_organization.org.id},${data.terrakube_workspace.tf_proxmox_ai.id}"
+}
+
+import {
+  to = terrakube_workspace_variable.openbao_role["tf-proxmox-ai"]
+  id = "${terrakube_organization.org.id},${data.terrakube_workspace.tf_proxmox_ai.id},00f3ab48-a4e4-45f9-94e6-6b9e927e0ef5"
 }
 
 data "vault_generic_secret" "local_workspaces" {
