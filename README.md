@@ -15,8 +15,9 @@ branch, or directory setting.
 
 ## Workspace settings
 
-`workspace-settings.tf` names what is special about each workspace: runner, Proxmox write limit, daily check, run
-triggers. The rest follows from the defaults in [`modules/workspace-settings`](modules/workspace-settings/README.md).
+`config/workspaces.yml` declares the projects and the fixed workspaces, and names what is special about each workspace:
+runner, Proxmox write limit, daily check, run triggers. The rest follows from the defaults in
+[`modules/workspace-settings`](modules/workspace-settings/README.md).
 
 ## Scoped deployment units
 
@@ -56,10 +57,15 @@ enforce the deployment branch. The module disables CLI remote apply and requires
 
 [action-v2]: https://github.com/terrakube-io/terrakube-action-github/blob/24949fa3198871bc89baf25c3433ed9414489514/README.md
 
-## Engines and providers
+## Installation
 
 The root cloud configuration selects `iac-platform`. Supply `TF_CLOUD_ORGANIZATION` and `TF_CLOUD_HOSTNAME` at runtime,
 never here.
+
+```sh
+tofu login
+tofu init
+```
 
 ## Inputs and outputs
 
@@ -379,7 +385,7 @@ Description: Workspace id for the tofu-github consumer
 Description: Workspace ids keyed by the fleet-wide Terrakube workspace name
 <!-- END_TF_DOCS -->
 
-## Run and approve
+## Usage
 
 1. Prepare the CLI environment using the approved runtime so the cloud organization and hostname are supplied without committing them.
 2. Authenticate with `tofu login`, then run `tofu init` and `tofu plan` from this repository.

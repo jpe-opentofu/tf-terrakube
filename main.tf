@@ -62,7 +62,7 @@ resource "terrakube_workspace_access" "desired_state_apply" {
   count = local.desired_state_enabled ? 1 : 0
 
   organization_id = terrakube_organization.org.id
-  workspace_id    = terrakube_workspace_cli.tofu_proxmox.id
+  workspace_id    = terrakube_workspace_cli.config["tofu-proxmox"].id
   name            = terrakube_team.desired_state_apply[0].name
   manage_job      = true
 }
