@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.26.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.25.0...v0.26.0) (2026-12-29)
+
+
+### Features
+
+* **workspaces:** keep stored workspace values sensitive ([#72](https://github.com/jpe-opentofu/tf-terrakube/issues/72)) ([689096b](https://github.com/jpe-opentofu/tf-terrakube/commit/689096b8dd5a7f37602dc34619549e09fa89a21e))
+
 ## [0.25.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.24.1...v0.25.0) (2026-12-29)
 
 
