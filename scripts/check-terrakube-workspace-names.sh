@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Fails when any quoted, workspace-shaped literal in this root is not a public workspace name.
+# Fails when a workspace in config/workspaces.yml, or a quoted literal shaped like one, is not a public name.
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-allowed='^(aws-github-events|aws-github-events-role|iac-platform|iac-platform-semaphore|tofu-aws-production|tofu-github|tofu-github-jpe-cribl-packs|tofu-proxmox|tofu-proxmox-aws-infra|tofu-proxmox-servarr-config|tofu-runs-on|tofu-unifi)$'
+allowed='^(aws-github-events|aws-github-events-role|github-org-secrets|iac-platform|iac-platform-semaphore|slack-apps|tf-agents|tf-cloudflare|tf-smarthome|tofu-aws-production|tofu-github|tofu-github-jpe-cribl-packs|tofu-proxmox|tofu-proxmox-aws-infra|tofu-proxmox-servarr-config|tofu-runs-on|tofu-unifi)$'
 
 hits=$({
   grep -rnoE --include='*.tf' '"(aws|tofu|iac)-[a-z0-9-]*[a-z0-9]"' "$repo_root" || true
-  sed -nE 's/^  ((aws|tofu|iac)-[a-z0-9-]*):.*/config\/workspaces.yml:"\1"/p' "$repo_root/config/workspaces.yml"
+  sed -nE '/^workspaces:/,$ s/^  ([^ #][^:]*):.*/config\/workspaces.yml:"\1"/p' "$repo_root/config/workspaces.yml"
 } \
   | while IFS= read -r hit; do
       name=${hit##*:\"}; name=${name%\"}

@@ -1,6 +1,6 @@
 # Workspace settings
 
-`workspace-settings.tf` names what is special about each workspace. Everything else follows from the defaults of this
+`config/workspaces.yml` names what is special about each workspace. Everything else follows from the defaults of this
 module, never from a workspace's name:
 
 | Attribute | Default | Effect |
