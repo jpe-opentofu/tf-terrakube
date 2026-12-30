@@ -62,7 +62,7 @@ run "scoped_saved_plan" {
       terrakube_workspace_vcs.unit["biz_docker"].name == "tf-homelab-apps-biz-docker" &&
       terrakube_workspace_vcs.unit["biz_docker"].repository == var.deployment_repository &&
       terrakube_workspace_vcs.unit["biz_docker"].project_id == var.project_id &&
-      terrakube_workspace_vcs.unit["biz_docker"].branch == "main" &&
+      terrakube_workspace_vcs.unit["biz_docker"].branch == "remote-content" &&
       terrakube_workspace_vcs.unit["biz_docker"].agent_id == "executor-3-id" &&
       terrakube_workspace_vcs.unit["biz_docker"].iac_type == "tofu" &&
       terrakube_workspace_vcs.unit["biz_docker"].iac_version == var.tofu_version &&
