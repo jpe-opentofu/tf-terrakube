@@ -9,6 +9,13 @@ projects:
 
 # weekly_check: a scheduled check needs the code that an apply stores, so a workspace without an apply turns it off.
 workspaces:
+  aws-account-audit-log:
+    project: cloud
+    description: Locked archive of the AWS account's audit log
+    # This root runs by hand; Terrakube keeps only its state.
+    execution_mode: local
+    runner: executor-2
+    weekly_check: false
   aws-github-audit-log:
     project: cloud
     description: Locked archive of the GitHub enterprise audit log
