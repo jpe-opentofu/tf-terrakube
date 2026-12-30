@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.28.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.27.1...v0.28.0) (2026-12-30)
+
+
+### Features
+
+* **workspaces:** add the state workspace of the audit log archive ([#83](https://github.com/jpe-opentofu/tf-terrakube/issues/83)) ([3231a5c](https://github.com/jpe-opentofu/tf-terrakube/commit/3231a5c8ea3ef5b415cd54f75c6c0f0d2ff9bbe5))
+
 ## [0.27.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.27.0...v0.27.1) (2026-12-29)
 
 
