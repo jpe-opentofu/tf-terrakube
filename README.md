@@ -84,28 +84,6 @@ The role convention is `terrakube-<workspace>`. The `tofu-github-<org>` family u
 `terrakube-tofu-github` role.
 
 <!-- BEGIN_TF_DOCS -->
-## Requirements
-
-The following requirements are needed by this module:
-
-- terraform (>= 1.11)
-
-- terrakube (~> 0.35.0)
-
-- time (~> 0.13)
-
-- vault (~> 5.10)
-
-## Providers
-
-The following providers are used by this module:
-
-- terrakube (~> 0.35.0)
-
-- time (~> 0.13)
-
-- vault (~> 5.10)
-
 ## Modules
 
 The following Modules are called:
