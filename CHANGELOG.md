@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.29.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.29.0...v0.29.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deployment-units:** plan the uploaded code ([#82](https://github.com/jpe-opentofu/tf-terrakube/issues/82)) ([773a627](https://github.com/jpe-opentofu/tf-terrakube/commit/773a6272b036a055388a8be621f0cc604a28d3f9))
+
 ## [0.29.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.28.0...v0.29.0) (2026-12-30)
 
 
