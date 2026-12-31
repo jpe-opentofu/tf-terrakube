@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.29.2](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.29.1...v0.29.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **tofu-github:** name only Apps that belong to the organization ([ad32b4a](https://github.com/jpe-opentofu/tf-terrakube/commit/ad32b4a935baae81e3c57a8f01106a5f2e2e7fbb))
+* **tofu-github:** remove an App that GitHub refuses from the dryvist list ([#88](https://github.com/jpe-opentofu/tf-terrakube/issues/88)) ([ad32b4a](https://github.com/jpe-opentofu/tf-terrakube/commit/ad32b4a935baae81e3c57a8f01106a5f2e2e7fbb))
+
 ## [0.29.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.29.0...v0.29.1) (2026-12-31)
 
 
