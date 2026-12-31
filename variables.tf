@@ -124,9 +124,9 @@ variable "deployment_repository" {
 }
 
 variable "deployment_branch" {
-  description = "Default repository branch for deployment units."
+  description = "Branch of the deployment workspaces; remote-content runs the uploaded code, main runs the repository."
   type        = string
-  default     = "main"
+  default     = "remote-content"
 }
 
 variable "deployment_vcs_id" {

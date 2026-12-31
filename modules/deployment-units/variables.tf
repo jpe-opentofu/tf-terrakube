@@ -124,9 +124,9 @@ variable "deployment_repository" {
 }
 
 variable "deployment_branch" {
-  description = "Default repository branch for deployment workspaces; the action can pin a job to a commit."
+  description = "Branch of the deployment workspaces; remote-content runs the uploaded code, main runs the repository."
   type        = string
-  default     = "main"
+  default     = "remote-content"
 
   validation {
     condition     = trimspace(var.deployment_branch) != ""

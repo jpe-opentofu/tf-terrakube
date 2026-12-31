@@ -42,7 +42,8 @@ Runtime `deployment_units` may override selector keys, roots, stages, and prereq
 workspace names use lowercase kebab case; roots are relative paths without dot segments. Names and roots must be unique,
 and workspace names cannot overlap existing ones. Stages are `0` or `1`; stage 1 prerequisites must name a stage 0 unit.
 
-`deployment_branch` defaults to `main`. Set `deployment_vcs_id` to an existing cloning connection when needed. Each unit
+`deployment_branch` defaults to `remote-content`: a run uses the uploaded code, as in every other workspace. For the
+GitHub action set it to `main`; without a `deployment_vcs_id` an upload is then ignored without a message. Each unit
 uses its own repository and root and joins the shared OpenBao identity variables. Provision workload roles, VCS access,
 and team permissions separately.
 
@@ -193,11 +194,11 @@ Default: `"TERRAFORM_CLI"`
 
 ### deployment\_branch
 
-Description: Default repository branch for deployment units.
+Description: Branch of the deployment workspaces; remote-content runs the uploaded code, main runs the repository.
 
 Type: `string`
 
-Default: `"main"`
+Default: `"remote-content"`
 
 ### deployment\_repository
 

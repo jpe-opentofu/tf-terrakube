@@ -71,6 +71,11 @@ resource "terrakube_workspace_vcs" "unit" {
   allow_remote_apply       = false
   require_approve_to_apply = true
   global_remote_state      = false
+
+  lifecycle {
+    # An apply of uploaded code stores the address of that upload here.
+    ignore_changes = [repository]
+  }
 }
 
 locals {
