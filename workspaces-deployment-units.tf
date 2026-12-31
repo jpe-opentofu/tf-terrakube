@@ -27,7 +27,7 @@ module "cli_workspace_variables" {
 
   organization_id = terrakube_organization.org.id
   workspace_ids = merge(local.github_events_ids, {
-    for name in ["iac-platform-semaphore", "tofu-proxmox-aws-infra"] : name => terrakube_workspace_cli.config[name].id
+    for name in ["iac-platform-semaphore", "tf-cloudflare", "tofu-proxmox-aws-infra"] : name => terrakube_workspace_cli.config[name].id
   })
   workspace_variables = merge(local.workspace_variables, {
     aws-github-events = merge(local.github_events_shared, {

@@ -80,7 +80,7 @@ run "cli_workspace_variables_are_removed_before_deployment_module_input" {
 
   assert {
     condition = can(regex(
-      "workspace_ids\\s*=\\s*merge\\(local\\.github_events_ids,\\s*\\{\\s*for name in \\[\"iac-platform-semaphore\", \"tofu-proxmox-aws-infra\"\\] : name => terrakube_workspace_cli\\.config\\[name\\]\\.id\\s*\\}\\)",
+      "workspace_ids\\s*=\\s*merge\\(local\\.github_events_ids,\\s*\\{\\s*for name in \\[\"iac-platform-semaphore\", \"tf-cloudflare\", \"tofu-proxmox-aws-infra\"\\] : name => terrakube_workspace_cli\\.config\\[name\\]\\.id\\s*\\}\\)",
       file("${path.module}/../../../workspaces-deployment-units.tf")
       )) && can(regex(
       "workspace_variables\\s*=\\s*module\\.cli_workspace_variables\\.deployment_workspace_variables",
