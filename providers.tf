@@ -11,7 +11,7 @@ terraform {
       # namespace (azbuilder), tracking the same releases as
       # terrakube-io/terrakube on the Terraform registry.
       source  = "azbuilder/terrakube"
-      version = "~> 0.35.0"
+      version = "~> 0.36.0"
     }
     time = {
       source  = "hashicorp/time"

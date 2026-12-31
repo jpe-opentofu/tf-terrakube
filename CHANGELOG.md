@@ -1,5 +1,47 @@
 # Changelog
 
+## [0.29.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.28.0...v0.29.0) (2026-12-30)
+
+
+### Features
+
+* **workspaces:** add the state workspace of the account audit log ([#85](https://github.com/jpe-opentofu/tf-terrakube/issues/85)) ([9f21111](https://github.com/jpe-opentofu/tf-terrakube/commit/9f2111163096207d30abc63ba37e3dd9f833a194))
+
+## [0.28.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.27.1...v0.28.0) (2026-12-30)
+
+
+### Features
+
+* **workspaces:** add the state workspace of the audit log archive ([#83](https://github.com/jpe-opentofu/tf-terrakube/issues/83)) ([3231a5c](https://github.com/jpe-opentofu/tf-terrakube/commit/3231a5c8ea3ef5b415cd54f75c6c0f0d2ff9bbe5))
+
+## [0.27.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.27.0...v0.27.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **workspaces:** adopt the existing tf-proxmox-ai workspace ([#77](https://github.com/jpe-opentofu/tf-terrakube/issues/77)) ([af2556a](https://github.com/jpe-opentofu/tf-terrakube/commit/af2556a48c93cb433a8b875d0ac05f802fcdd2be))
+
+## [0.27.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.26.0...v0.27.0) (2026-12-29)
+
+
+### Features
+
+* add the tf-proxmox-ai workspace ([#75](https://github.com/jpe-opentofu/tf-terrakube/issues/75)) ([af73b8d](https://github.com/jpe-opentofu/tf-terrakube/commit/af73b8d7d10a80c2173eec4899df68b78e66a330))
+
+## [0.26.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.25.0...v0.26.0) (2026-12-29)
+
+
+### Features
+
+* **workspaces:** keep stored workspace values sensitive ([#72](https://github.com/jpe-opentofu/tf-terrakube/issues/72)) ([689096b](https://github.com/jpe-opentofu/tf-terrakube/commit/689096b8dd5a7f37602dc34619549e09fa89a21e))
+
+## [0.25.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.24.1...v0.25.0) (2026-12-29)
+
+
+### Features
+
+* run every workspace on OpenTofu 1.13.14 ([#71](https://github.com/jpe-opentofu/tf-terrakube/issues/71)) ([45cd0b4](https://github.com/jpe-opentofu/tf-terrakube/commit/45cd0b40bdb522c7bc76c983c9308f98263f612f))
+
 ## [0.24.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.24.0...v0.24.1) (2026-12-27)
 
 

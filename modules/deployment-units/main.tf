@@ -4,7 +4,7 @@ terraform {
   required_providers {
     terrakube = {
       source  = "azbuilder/terrakube"
-      version = "~> 0.35.0"
+      version = "~> 0.36.0"
     }
   }
 }
@@ -107,6 +107,6 @@ resource "terrakube_workspace_variable" "unit" {
   value           = each.value.value
   description     = each.value.description
   category        = "TERRAFORM"
-  sensitive       = false
+  sensitive       = each.value.sensitive
   hcl             = each.value.hcl
 }

@@ -12,7 +12,7 @@ terraform {
   required_providers {
     terrakube = {
       source  = "azbuilder/terrakube"
-      version = "~> 0.35.0"
+      version = "~> 0.36.0"
     }
   }
 }
@@ -39,74 +39,56 @@ locals {
       EOF
   )
 
+  reject_deletes_block = "  ${indent(2, local.reject_deletes_step)}\n"
+
+  plan_flow = <<-EOF
+    flow:
+      - type: "terraformPlan"
+        name: "Plan"
+        step: 100
+  EOF
+
+  # In order: steps between plan and approval, then name, step number and team of the approval.
+  plan_and_apply_flow = <<-EOF
+    flow:
+      - type: "terraformPlan"
+        name: "Plan"
+        step: 100
+    %s  - type: "approval"
+        name: "%s"
+        step: %d
+        team: "%s"
+      - type: "terraformApply"
+        name: "Apply"
+        step: 200
+  EOF
+
   templates = merge({
     plan = {
       name        = "Plan"
       description = "Running Terraform plan"
-      # chomp(): the live template has no trailing newline (single-step
-      # flows only) — every other template below does.
-      content = chomp(<<-EOF
-        flow:
-          - type: "terraformPlan"
-            name: "Plan"
-            step: 100
-      EOF
-      )
+      # chomp(): the live template has no trailing newline; every other template has one.
+      content = chomp(local.plan_flow)
     }
     plan_pr = {
       name        = "plan-pr"
       description = "Running Terraform plan for a pull request"
-      content     = <<-EOF
-        flow:
-          - type: "terraformPlan"
-            name: "Plan"
-            step: 100
-      EOF
+      content     = local.plan_flow
     }
     apply_no_destroy = {
       name        = "apply-no-destroy"
       description = "Plan, reject delete actions, then apply the saved plan"
-      content     = <<-EOF
-        flow:
-          - type: "terraformPlan"
-            name: "Plan"
-            step: 100
-          ${indent(2, local.reject_deletes_step)}
-          - type: "approval"
-            name: "Approve Apply"
-            step: 175
-            team: "TERRAFORM_CLI"
-          - type: "terraformApply"
-            name: "Apply"
-            step: 200
-      EOF
+      content     = format(local.plan_and_apply_flow, local.reject_deletes_block, "Approve Apply", 175, "TERRAFORM_CLI")
     }
     drift = {
       name        = "drift"
       description = "Running a scheduled Terraform plan for drift detection"
-      content     = <<-EOF
-        flow:
-          - type: "terraformPlan"
-            name: "Plan"
-            step: 100
-      EOF
+      content     = local.plan_flow
     }
     plan_and_apply = {
       name        = "Plan and apply"
       description = "Running Terraform plan and apply"
-      content     = <<-EOF
-        flow:
-          - type: "terraformPlan"
-            name: "Plan"
-            step: 100
-          - type: "approval"
-            name: "Approve Apply"
-            step: 150
-            team: "TERRAFORM_CLI"
-          - type: "terraformApply"
-            name: "Apply"
-            step: 200
-      EOF
+      content     = format(local.plan_and_apply_flow, "", "Approve Apply", 150, "TERRAFORM_CLI")
     }
     # Same flow as plan_and_apply, run with a per-job target list (the job's
     # `targetAddrs`, see docs/targeted-apply.md). The template carries no targets
@@ -115,19 +97,7 @@ locals {
     plan_and_apply_targeted = {
       name        = "Plan and apply (targeted)"
       description = "Running Terraform plan and apply limited to the job's target addresses"
-      content     = <<-EOF
-        flow:
-          - type: "terraformPlan"
-            name: "Plan"
-            step: 100
-          - type: "approval"
-            name: "Approve Targeted Apply"
-            step: 150
-            team: "TERRAFORM_CLI"
-          - type: "terraformApply"
-            name: "Apply"
-            step: 200
-      EOF
+      content     = format(local.plan_and_apply_flow, "", "Approve Targeted Apply", 150, "TERRAFORM_CLI")
     }
     destroy = {
       name        = "Destroy"
@@ -193,39 +163,14 @@ locals {
     desired_state_apply = {
       name        = "Desired state apply"
       description = "Running Terraform plan and apply for the desired-state gated apply workload"
-      content     = <<-EOF
-        flow:
-          - type: "terraformPlan"
-            name: "Plan"
-            step: 100
-          - type: "approval"
-            name: "Approve Apply"
-            step: 150
-            team: "${var.desired_state_team_name}"
-          - type: "terraformApply"
-            name: "Apply"
-            step: 200
-      EOF
+      content     = format(local.plan_and_apply_flow, "", "Approve Apply", 150, var.desired_state_team_name)
     }
     } : {}, local.clerk_enabled ? {
     # The clerk approves this job's plan before the saved plan is applied.
     clerk_plan_apply = {
       name        = "Clerk plan and apply"
       description = "Plan, reject delete actions, then apply the saved plan with clerk-team approval"
-      content     = <<-EOF
-        flow:
-          - type: "terraformPlan"
-            name: "Plan"
-            step: 100
-          ${indent(2, local.reject_deletes_step)}
-          - type: "approval"
-            name: "Approve Apply"
-            step: 175
-            team: "${var.clerk_team_name}"
-          - type: "terraformApply"
-            name: "Apply"
-            step: 200
-      EOF
+      content     = format(local.plan_and_apply_flow, local.reject_deletes_block, "Approve Apply", 175, var.clerk_team_name)
     }
   } : {})
 

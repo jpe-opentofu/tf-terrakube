@@ -15,8 +15,9 @@ branch, or directory setting.
 
 ## Workspace settings
 
-`workspace-settings.tf` names what is special about each workspace: runner, Proxmox write limit, daily check, run
-triggers. The rest follows from the defaults in [`modules/workspace-settings`](modules/workspace-settings/README.md).
+`config/workspaces.yml` declares the projects and the fixed workspaces, and names what is special about each workspace:
+runner, Proxmox write limit, daily check, run triggers. The rest follows from the defaults in
+[`modules/workspace-settings`](modules/workspace-settings/README.md).
 
 ## Scoped deployment units
 
@@ -56,10 +57,15 @@ enforce the deployment branch. The module disables CLI remote apply and requires
 
 [action-v2]: https://github.com/terrakube-io/terrakube-action-github/blob/24949fa3198871bc89baf25c3433ed9414489514/README.md
 
-## Engines and providers
+## Installation
 
 The root cloud configuration selects `iac-platform`. Supply `TF_CLOUD_ORGANIZATION` and `TF_CLOUD_HOSTNAME` at runtime,
 never here.
+
+```sh
+tofu login
+tofu init
+```
 
 ## Inputs and outputs
 
@@ -78,28 +84,6 @@ The role convention is `terrakube-<workspace>`. The `tofu-github-<org>` family u
 `terrakube-tofu-github` role.
 
 <!-- BEGIN_TF_DOCS -->
-## Requirements
-
-The following requirements are needed by this module:
-
-- terraform (>= 1.11)
-
-- terrakube (~> 0.35.0)
-
-- time (~> 0.13)
-
-- vault (~> 5.10)
-
-## Providers
-
-The following providers are used by this module:
-
-- terrakube (~> 0.35.0)
-
-- time (~> 0.13)
-
-- vault (~> 5.10)
-
 ## Modules
 
 The following Modules are called:
@@ -139,7 +123,7 @@ Version:
 The following resources are used by this module:
 
 - [terrakube_workspace.local](https://registry.terraform.io/providers/azbuilder/terrakube/latest/docs/data-sources/workspace) (data source)
-- [terrakube_workspace.slack_apps](https://registry.terraform.io/providers/azbuilder/terrakube/latest/docs/data-sources/workspace) (data source)
+- [terrakube_workspace.tf_proxmox_ai](https://registry.terraform.io/providers/azbuilder/terrakube/latest/docs/data-sources/workspace) (data source)
 - [vault_generic_secret.github_orgs](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) (data source)
 - [vault_generic_secret.local_workspaces](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) (data source)
 - [vault_generic_secret.workspace_variables](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) (data source)
@@ -320,7 +304,7 @@ Description: OpenTofu version pinned across all workspaces.
 
 Type: `string`
 
-Default: `"1.12.2"`
+Default: `"1.13.14"`
 
 ### workspace\_variables
 
@@ -332,6 +316,7 @@ Type:
 map(map(object({
     value       = string
     hcl         = optional(bool, false)
+    sensitive   = optional(bool, false)
     description = optional(string, "")
   })))
 ```
@@ -379,7 +364,7 @@ Description: Workspace id for the tofu-github consumer
 Description: Workspace ids keyed by the fleet-wide Terrakube workspace name
 <!-- END_TF_DOCS -->
 
-## Run and approve
+## Usage
 
 1. Prepare the CLI environment using the approved runtime so the cloud organization and hostname are supplied without committing them.
 2. Authenticate with `tofu login`, then run `tofu init` and `tofu plan` from this repository.

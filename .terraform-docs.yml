@@ -19,4 +19,6 @@ settings:
 
 sections:
   hide:
+    - requirements
+    - providers
     - resources
