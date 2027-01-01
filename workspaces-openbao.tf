@@ -32,16 +32,3 @@ resource "terrakube_workspace_variable" "semaphore_openbao_address" {
   sensitive       = false
   hcl             = false
 }
-
-# Turns on the Semaphore schedules gated by the root's recurring_jobs_enabled
-# variable. Set on the workspace for the same reason as openbao_address above.
-resource "terrakube_workspace_variable" "semaphore_recurring_jobs_enabled" {
-  organization_id = terrakube_organization.org.id
-  workspace_id    = terrakube_workspace_cli.config["iac-platform-semaphore"].id
-  key             = "recurring_jobs_enabled"
-  value           = "true"
-  description     = "Enables the Semaphore schedules gated by recurring_jobs_enabled"
-  category        = "TERRAFORM"
-  sensitive       = false
-  hcl             = false
-}

@@ -62,12 +62,11 @@ run "reject_semaphore_reserved_variables" {
     }
     workspace_variables = {
       iac-platform-semaphore = {
-        openbao_address        = { value = "https://example.invalid" }
-        recurring_jobs_enabled = { value = "false" }
+        openbao_address = { value = "https://example.invalid" }
       }
     }
     reserved_variable_names = {
-      iac-platform-semaphore = ["openbao_address", "recurring_jobs_enabled"]
+      iac-platform-semaphore = ["openbao_address"]
     }
   }
 
