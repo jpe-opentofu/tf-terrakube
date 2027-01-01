@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.30.0...v0.31.0) (2027-01-01)
+
+
+### Features
+
+* **workspaces:** declare the states of the Proxmox split ([#93](https://github.com/jpe-opentofu/tf-terrakube/issues/93)) ([645f9af](https://github.com/jpe-opentofu/tf-terrakube/commit/645f9af309c3031a16ebbd98fb47b7e63a57be48))
+
 ## [0.30.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.29.2...v0.30.0) (2027-01-01)
 
 
