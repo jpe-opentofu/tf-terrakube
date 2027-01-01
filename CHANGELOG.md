@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.29.2...v0.30.0) (2027-01-01)
+
+
+### Features
+
+* **github:** apply GitHub changes one at a time ([#91](https://github.com/jpe-opentofu/tf-terrakube/issues/91)) ([a2231c9](https://github.com/jpe-opentofu/tf-terrakube/commit/a2231c9d49ffa647adea3b4f14f4d98afcb9adea))
+
 ## [0.29.2](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.29.1...v0.29.2) (2026-12-31)
 
 
