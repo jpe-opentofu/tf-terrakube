@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.32.0...v0.32.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **tofu-github:** list only installed Apps for the dryvist bypass ([#98](https://github.com/jpe-opentofu/tf-terrakube/issues/98)) ([b7527e7](https://github.com/jpe-opentofu/tf-terrakube/commit/b7527e752f571b5df37cc8938acefa9fc5711ea2))
+
 ## [0.32.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.31.0...v0.32.0) (2027-01-01)
 
 
