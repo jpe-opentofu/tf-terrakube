@@ -93,7 +93,7 @@ workspaces:
     weekly_check: false
   tf-proxmox-media:
     project: proxmox
-    description: Proxmox guests of the media and apps groups
+    description: Proxmox guests of the automation, media, productivity, smarthome and workstation groups
     runner: executor-1
     proxmox_api: true
     weekly_check: false
