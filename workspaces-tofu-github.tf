@@ -13,7 +13,7 @@ locals {
       hcl         = false
     }
     automation_bypass_app_ids = {
-      value       = "[2740, 29110, 1144995, 1210556, 1236702, 2956476, 3509510, 3923580, 4241562, 4282473, 4952939]"
+      value       = "[2740, 29110, 1144995, 1236702, 2956476, 3509510, 3923580, 4241562, 4282473, 4952939]"
       description = "GitHub App IDs allowed to bypass automation rules"
       hcl         = true
     }
