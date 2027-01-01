@@ -90,6 +90,20 @@ resource "terrakube_workspace_variable" "tofu_github_inputs" {
   hcl             = each.value.hcl
 }
 
+# GitHub asks for writes one after the other. Plans only read, so they keep OpenTofu's default.
+resource "terrakube_workspace_variable" "tofu_github_apply" {
+  for_each = { for name, id in local.existing_workspace_ids : name => id if startswith(name, "tofu-github") }
+
+  organization_id = terrakube_organization.org.id
+  workspace_id    = each.value
+  key             = "TF_CLI_ARGS_apply"
+  value           = "-parallelism=1"
+  description     = "Limit GitHub apply concurrency."
+  category        = "ENV"
+  sensitive       = false
+  hcl             = false
+}
+
 resource "terrakube_workspace_variable" "tofu_github_jpe_cribl_packs_names" {
   organization_id = terrakube_organization.org.id
   workspace_id    = terrakube_workspace_cli.config["tofu-github-jpe-cribl-packs"].id
