@@ -1,9 +1,9 @@
 # The part of the Proxmox configuration that each state owns. tofu-proxmox keeps the rest.
 locals {
   proxmox_scopes = {
-    tf-proxmox-ai             = ["agents", "hermes", "llm"]
     tf-proxmox-firewall       = []
     tf-proxmox-infrastructure = ["cicd", "database", "networking", "proxmox", "security", "storage"]
+    tf-proxmox-llm            = ["agents", "hermes", "llm"]
     tf-proxmox-logging        = ["observability"]
     tf-proxmox-media          = ["automation", "media", "productivity", "smarthome", "workstation"]
   }

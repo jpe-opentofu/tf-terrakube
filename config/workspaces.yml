@@ -63,7 +63,7 @@ workspaces:
     weekly_check: false
   tf-proxmox-ai:
     project: proxmox
-    description: Proxmox guests of the AI groups
+    description: Proxmox guests of the AI group
     runner: executor-1
     proxmox_api: true
     weekly_check: false
@@ -76,6 +76,12 @@ workspaces:
   tf-proxmox-infrastructure:
     project: proxmox
     description: Proxmox guests of the infrastructure groups
+    runner: executor-1
+    proxmox_api: true
+    weekly_check: false
+  tf-proxmox-llm:
+    project: proxmox
+    description: Proxmox guests of the agents, hermes and llm groups
     runner: executor-1
     proxmox_api: true
     weekly_check: false
