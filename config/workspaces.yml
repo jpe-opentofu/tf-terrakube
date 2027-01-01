@@ -61,6 +61,12 @@ workspaces:
     description: Cloudflare infrastructure as code
     runner: executor-2
     weekly_check: false
+  tf-hermes:
+    project: agents
+    description: "Hermes group: guests and firewall"
+    runner: executor-1
+    proxmox_api: true
+    weekly_check: false
   tf-proxmox-ai:
     project: proxmox
     description: Proxmox guests of the AI group
