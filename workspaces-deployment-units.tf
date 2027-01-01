@@ -35,7 +35,7 @@ module "cli_workspace_variables" {
     })
   })
   reserved_variable_names = {
-    iac-platform-semaphore = ["openbao_address", "recurring_jobs_enabled"]
+    iac-platform-semaphore = ["openbao_address"]
   }
 }
 
