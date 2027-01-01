@@ -67,6 +67,36 @@ workspaces:
     runner: executor-1
     proxmox_api: true
     weekly_check: false
+  tf-proxmox-firewall:
+    project: proxmox
+    description: Security groups and the cluster and node firewall
+    runner: executor-1
+    proxmox_api: true
+    weekly_check: false
+  tf-proxmox-infrastructure:
+    project: proxmox
+    description: Proxmox guests of the infrastructure groups
+    runner: executor-1
+    proxmox_api: true
+    weekly_check: false
+  tf-proxmox-llm:
+    project: proxmox
+    description: Proxmox guests of the agents, hermes and llm groups
+    runner: executor-1
+    proxmox_api: true
+    weekly_check: false
+  tf-proxmox-logging:
+    project: proxmox
+    description: Proxmox guests of the observability group
+    runner: executor-1
+    proxmox_api: true
+    weekly_check: false
+  tf-proxmox-media:
+    project: proxmox
+    description: Proxmox guests of the automation, media, productivity, smarthome and workstation groups
+    runner: executor-1
+    proxmox_api: true
+    weekly_check: false
   tf-smarthome:
     project: apps
     description: Home-automation guests
