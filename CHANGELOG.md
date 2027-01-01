@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.31.0...v0.32.0) (2027-01-01)
+
+
+### Features
+
+* **workspaces:** share inputs between the Proxmox states ([#95](https://github.com/jpe-opentofu/tf-terrakube/issues/95)) ([855963a](https://github.com/jpe-opentofu/tf-terrakube/commit/855963a9a19333dee9250baa550550e8905596d9))
+
 ## [0.31.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.30.0...v0.31.0) (2027-01-01)
 
 
