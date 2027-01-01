@@ -107,6 +107,12 @@ Source: ./modules/organization-templates
 
 Version:
 
+### proxmox\_scope
+
+Source: ./modules/cli-workspace-variables
+
+Version:
+
 ### variable\_collection\_openbao
 
 Source: ./modules/openbao-collection
@@ -123,8 +129,8 @@ Version:
 
 The following resources are used by this module:
 
+- [terrakube_workspace.adopted](https://registry.terraform.io/providers/azbuilder/terrakube/latest/docs/data-sources/workspace) (data source)
 - [terrakube_workspace.local](https://registry.terraform.io/providers/azbuilder/terrakube/latest/docs/data-sources/workspace) (data source)
-- [terrakube_workspace.tf_proxmox_ai](https://registry.terraform.io/providers/azbuilder/terrakube/latest/docs/data-sources/workspace) (data source)
 - [vault_generic_secret.github_orgs](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) (data source)
 - [vault_generic_secret.local_workspaces](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) (data source)
 - [vault_generic_secret.workspace_variables](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) (data source)

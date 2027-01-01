@@ -12,19 +12,34 @@ resource "terrakube_workspace_cli" "config" {
   iac_version     = var.tofu_version
 }
 
-data "terrakube_workspace" "tf_proxmox_ai" {
-  name         = "tf-proxmox-ai"
+# Workspaces that exist on the server already, with the id of their login role variable.
+locals {
+  adopted_workspaces = {
+    tf-proxmox-infrastructure = "eab64be9-8af3-4062-947e-ed379a9e751a"
+    tf-proxmox-logging        = "9f00db09-9717-4e66-af58-99191776e3d4"
+    tf-proxmox-media          = "0b7195ef-12b1-4845-96b7-a5d69233f0c8"
+  }
+}
+
+data "terrakube_workspace" "adopted" {
+  for_each = local.adopted_workspaces
+
+  name         = each.key
   organization = var.organization_name
 }
 
 import {
-  to = terrakube_workspace_cli.config["tf-proxmox-ai"]
-  id = "${terrakube_organization.org.id},${data.terrakube_workspace.tf_proxmox_ai.id}"
+  for_each = local.adopted_workspaces
+
+  to = terrakube_workspace_cli.config[each.key]
+  id = "${terrakube_organization.org.id},${data.terrakube_workspace.adopted[each.key].id}"
 }
 
 import {
-  to = terrakube_workspace_variable.openbao_role["tf-proxmox-ai"]
-  id = "${terrakube_organization.org.id},${data.terrakube_workspace.tf_proxmox_ai.id},00f3ab48-a4e4-45f9-94e6-6b9e927e0ef5"
+  for_each = local.adopted_workspaces
+
+  to = terrakube_workspace_variable.openbao_role[each.key]
+  id = "${terrakube_organization.org.id},${data.terrakube_workspace.adopted[each.key].id},${each.value}"
 }
 
 data "vault_generic_secret" "local_workspaces" {

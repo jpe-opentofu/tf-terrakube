@@ -63,7 +63,31 @@ workspaces:
     weekly_check: false
   tf-proxmox-ai:
     project: proxmox
-    description: Proxmox guests of the AI group
+    description: Proxmox guests of the AI groups
+    runner: executor-1
+    proxmox_api: true
+    weekly_check: false
+  tf-proxmox-firewall:
+    project: proxmox
+    description: Security groups and the cluster and node firewall
+    runner: executor-1
+    proxmox_api: true
+    weekly_check: false
+  tf-proxmox-infrastructure:
+    project: proxmox
+    description: Proxmox guests of the infrastructure groups
+    runner: executor-1
+    proxmox_api: true
+    weekly_check: false
+  tf-proxmox-logging:
+    project: proxmox
+    description: Proxmox guests of the observability group
+    runner: executor-1
+    proxmox_api: true
+    weekly_check: false
+  tf-proxmox-media:
+    project: proxmox
+    description: Proxmox guests of the media and apps groups
     runner: executor-1
     proxmox_api: true
     weekly_check: false
