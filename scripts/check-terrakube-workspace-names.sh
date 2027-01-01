@@ -3,7 +3,7 @@
 set -euo pipefail
 
 repo_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-allowed='^(aws-account-audit-log|aws-github-audit-log|aws-github-events|aws-github-events-role|github-org-secrets|iac-platform|iac-platform-semaphore|slack-apps|tf-agents|tf-cloudflare|tf-proxmox-ai|tf-smarthome|tofu-aws-production|tofu-github|tofu-github-jpe-cribl-packs|tofu-proxmox|tofu-proxmox-aws-infra|tofu-proxmox-servarr-config|tofu-runs-on|tofu-unifi)$'
+allowed='^(aws-account-audit-log|aws-github-audit-log|aws-github-events|aws-github-events-role|github-org-secrets|iac-platform|iac-platform-semaphore|slack-apps|tf-agents|tf-cloudflare|tf-proxmox-ai|tf-proxmox-firewall|tf-proxmox-infrastructure|tf-proxmox-logging|tf-proxmox-media|tf-smarthome|tofu-aws-production|tofu-github|tofu-github-jpe-cribl-packs|tofu-proxmox|tofu-proxmox-aws-infra|tofu-proxmox-servarr-config|tofu-runs-on|tofu-unifi)$'
 
 hits=$({
   grep -rnoE --include='*.tf' '"(aws|tofu|iac)-[a-z0-9-]*[a-z0-9]"' "$repo_root" || true
