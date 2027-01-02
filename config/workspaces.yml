@@ -16,6 +16,13 @@ workspaces:
     execution_mode: local
     runner: executor-2
     weekly_check: false
+  aws-website-redirect:
+    project: cloud
+    description: Redirects the other website hosts to the website
+    # This root runs by hand; Terrakube keeps only its state.
+    execution_mode: local
+    runner: executor-2
+    weekly_check: false
   aws-github-audit-log:
     project: cloud
     description: Locked archive of the GitHub enterprise audit log
