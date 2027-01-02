@@ -54,11 +54,14 @@ locals {
 
   # Renovate (2740) also merges its own pull requests for these owners.
   # App 4282473 merges its own pull requests in JacobPEvans.
+  # App 6385878 merges the pull requests of the work loop.
   tofu_github_org_merge_bypass_app_ids = merge({
-    for org in ["JacobPEvans-ai", "jpe-ai-agents", "jpe-ansible", "jpe-nix", "jpe-openbao-plugin-secrets"] :
+    for org in ["JacobPEvans-ai", "jpe-ai-agents", "jpe-nix", "jpe-openbao-plugin-secrets"] :
     org => "[2740, 2956476, 3923580]"
     }, {
-    JacobPEvans = "[2956476, 3923580, 4282473]"
+    jpe-ansible            = "[2740, 2956476, 3923580, 6385878]"
+    jpe-siem-observability = "[2956476, 3923580, 6385878]"
+    JacobPEvans            = "[2956476, 3923580, 4282473, 6385878]"
   })
 
   tofu_github_org_inputs = {
