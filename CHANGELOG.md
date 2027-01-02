@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.32.1...v0.33.0) (2027-01-02)
+
+
+### Features
+
+* **tofu-github:** list the work loop's App for three owners ([#101](https://github.com/jpe-opentofu/tf-terrakube/issues/101)) ([6bbf62d](https://github.com/jpe-opentofu/tf-terrakube/commit/6bbf62d993654d9fda1eaf720d790ceff8510c16))
+
 ## [0.32.1](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.32.0...v0.32.1) (2027-01-01)
 
 
