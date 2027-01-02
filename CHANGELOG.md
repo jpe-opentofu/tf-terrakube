@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.33.0...v0.34.0) (2027-01-02)
+
+
+### Features
+
+* **workspaces:** add the website redirect workspace ([#103](https://github.com/jpe-opentofu/tf-terrakube/issues/103)) ([bb4c9f8](https://github.com/jpe-opentofu/tf-terrakube/commit/bb4c9f8114e00c970892e5c825d19d2d6f66929e))
+
 ## [0.33.0](https://github.com/jpe-opentofu/tf-terrakube/compare/v0.32.1...v0.33.0) (2027-01-02)
 
 
